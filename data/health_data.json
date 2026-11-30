@@ -2,7 +2,7 @@
   "meta": {
     "title": "XT 个人健康与营养仪表盘",
     "subtitle": "身体目标测算 · 每日饮食追踪 · 体检指标随访",
-    "lastUpdated": "2026-11-30 14:45",
+    "lastUpdated": "2026-11-30 19:28",
     "version": "v1.2",
     "githubRepo": "xietao0078-netizen/health",
     "githubBranch": "main",
@@ -96,7 +96,7 @@
     {
       "date": "2026-11-30",
       "weekday": "周一",
-      "updatedAt": "2026-11-30 12:58",
+      "updatedAt": "2026-11-30 19:28",
       "meals": [
         {
           "id": "breakfast",
@@ -142,28 +142,50 @@
             { "name": "油炸酥黄豆/脆豆", "portion": "约5g（约14颗）", "calories": 23, "protein": 1.5, "fat": 1.2, "carbs": 1.6, "fiber": 0.5 },
             { "name": "芹菜碎/葱花/香菜", "portion": "约20g", "calories": 4, "protein": 0.3, "fat": 0.0, "carbs": 0.8, "fiber": 0.4 }
           ]
+        },
+        {
+          "id": "dinner",
+          "type": "晚餐",
+          "time": "19:25",
+          "title": "无酱咸味烤鸡肉沙拉",
+          "calories": 269,
+          "protein": 28.9,
+          "fat": 8.0,
+          "carbs": 20.4,
+          "fiber": 4.7,
+          "rating": "优秀",
+          "comment": "满分收尾餐！无沙拉酱直接省下 120～180 kcal 隐形油脂，高蛋白低脂，红腰豆与黑橄榄对降 LDL、护肝非常友好，完美平衡了午餐偏高的油脂。",
+          "items": [
+            { "name": "咸味烤鸡肉条", "portion": "约90g熟重（无酱）", "calories": 158, "protein": 23.9, "fat": 5.9, "carbs": 2.3, "fiber": 0.0 },
+            { "name": "球生菜丝", "portion": "约90g", "calories": 15, "protein": 1.0, "fat": 0.2, "carbs": 2.5, "fiber": 1.3 },
+            { "name": "黄瓜片", "portion": "约50g", "calories": 9, "protein": 0.4, "fat": 0.1, "carbs": 1.6, "fiber": 0.4 },
+            { "name": "圣女果", "portion": "约35g（3颗）", "calories": 8, "protein": 0.3, "fat": 0.1, "carbs": 1.4, "fiber": 0.4 },
+            { "name": "熟红腰豆", "portion": "约25g（约18~20颗）", "calories": 33, "protein": 2.2, "fat": 0.1, "carbs": 5.7, "fiber": 1.6 },
+            { "name": "甜玉米粒", "portion": "约30g", "calories": 33, "protein": 1.0, "fat": 0.5, "carbs": 6.3, "fiber": 0.7 },
+            { "name": "黑橄榄", "portion": "约10g（3颗）", "calories": 13, "protein": 0.1, "fat": 1.1, "carbs": 0.6, "fiber": 0.3 }
+          ]
         }
       ],
       "curatedAdvice": [
         {
-          "tag": "晚餐控油",
-          "tone": "warn",
-          "text": "午餐油炸花生与粉蒸肉油脂较高（单餐 31.6g 脂肪），晚餐务必选白灼、清蒸或少油快炒，保护肝脏并控制 LDL 胆固醇。"
-        },
-        {
-          "tag": "重点补纤维",
-          "tone": "info",
-          "text": "截至午餐膳食纤维仅 7.7g，晚餐建议安排 250～300g 深色绿叶菜/菌菇（如西兰花、菠菜、木耳、秋葵）+ 少量燕麦或杂粮，有助于结合胆汁酸降低 LDL。"
-        },
-        {
-          "tag": "蛋白收尾",
+          "tag": "全天控油满分",
           "tone": "ok",
-          "text": "早午餐已摄入 94.8g 优质蛋白，晚餐只需再补 120～150g 低脂蛋白（虾仁、清蒸鱼、鸡胸肉或卤瘦牛肉）即可轻松守住 36.8kg 骨骼肌。"
+          "text": "晚餐果断选择无酱烤鸡肉沙拉（仅 8.0g 脂肪），直接把全天总脂肪完美拉回 59.0g 以内，对逆转脂肪肝和控制 LDL 非常加分！"
         },
         {
-          "tag": "护胃补水",
+          "tag": "蛋白稳步达标",
+          "tone": "ok",
+          "text": "全天摄入 123.7g 优质蛋白（占总能量 31.6%），有效保护现有 36.8kg 骨骼肌。"
+        },
+        {
+          "tag": "明日补足纤维",
+          "tone": "info",
+          "text": "今日总膳食纤维 12.4g（距 25g 仍有缺口），生菜黄瓜含水高、纤维密度偏低；明天可多加西兰花/菠菜/木耳/燕麦把纤维拉上去。"
+        },
+        {
+          "tag": "晚间加餐与护胃",
           "tone": "muted",
-          "text": "午餐钠偏高且带辣油，下午记得足量饮水；幽门螺旋杆菌尚未根除，外食尽量避免额外重辣刺激胃黏膜。"
+          "text": "今日总热量 1567 kcal 缺口较足，若睡前饿了可放心补 1 个苹果或 1 杯无糖酸奶（约 100 kcal）；烤鸡偏咸且沙拉偏凉，晚上多喝温水暖胃排钠。"
         }
       ]
     }
