@@ -1703,3 +1703,230 @@ input[type="range"] {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+/* ==================== v1.3 CALORIE CALENDAR & PERIOD DIFFS ==================== */
+.cal-nav-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.cal-month-label {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--ink);
+  min-width: 92px;
+  text-align: center;
+}
+
+.period-diff-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.period-diff-tile {
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.period-diff-tile.tone-ok {
+  background: var(--primary-soft);
+  border-color: #c5e3d2;
+}
+
+.period-diff-tile.tone-warn {
+  background: var(--warn-soft);
+  border-color: #f3d79e;
+}
+
+.period-diff-tile.tone-over {
+  background: var(--err-soft);
+  border-color: #f0c2c2;
+}
+
+.period-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.period-val {
+  font-size: 1.24rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.period-diff-tile.tone-ok .period-val { color: var(--primary); }
+.period-diff-tile.tone-warn .period-val { color: var(--warn); }
+.period-diff-tile.tone-over .period-val { color: var(--err); }
+
+.period-sub {
+  font-size: 0.73rem;
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+
+.cal-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.cal-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  margin-right: 5px;
+  vertical-align: -1px;
+}
+
+.cal-dot.ok { background: var(--primary); }
+.cal-dot.warn { background: var(--warn); }
+.cal-dot.over { background: var(--err); }
+.cal-dot.empty { background: var(--bg-subtle); border: 1px solid var(--border-strong); }
+
+.cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  text-align: center;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.cal-cell {
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--bg);
+  min-height: 68px;
+  padding: 6px 5px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+  font-variant-numeric: tabular-nums;
+}
+
+.cal-cell.blank {
+  background: transparent;
+  border-color: transparent;
+  cursor: default;
+  pointer-events: none;
+}
+
+.cal-cell:not(.blank):hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.cal-cell.status-ok {
+  background: var(--primary-soft);
+  border-color: #bfe2ce;
+}
+
+.cal-cell.status-warn {
+  background: var(--warn-soft);
+  border-color: #f0d093;
+}
+
+.cal-cell.status-over {
+  background: var(--err-soft);
+  border-color: #eebbbb;
+}
+
+.cal-cell.is-today {
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+
+.cal-cell.is-selected {
+  box-shadow: 0 0 0 2px var(--ink);
+  border-color: var(--ink);
+}
+
+.cal-day-num {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+  line-height: 1;
+}
+
+.cal-cell.is-today .cal-day-num {
+  color: var(--accent);
+}
+
+.cal-kcal {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.cal-diff {
+  font-size: 0.69rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.cal-cell.status-ok .cal-diff { color: var(--primary); }
+.cal-cell.status-warn .cal-diff { color: var(--warn); }
+.cal-cell.status-over .cal-diff { color: var(--err); }
+
+.cal-empty-dash {
+  font-size: 0.72rem;
+  color: #bfb8aa;
+}
+
+@media (max-width: 640px) {
+  .period-diff-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .cal-grid,
+  .cal-weekdays {
+    gap: 4px;
+  }
+
+  .cal-cell {
+    min-height: 58px;
+    padding: 5px 2px;
+    border-radius: 9px;
+  }
+
+  .cal-kcal {
+    font-size: 0.7rem;
+  }
+
+  .cal-diff {
+    font-size: 0.64rem;
+  }
+}

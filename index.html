@@ -212,7 +212,40 @@
         <div class="meals-stack" id="meals-list"></div>
       </section>
 
-      <!-- 3. Dynamic & Curated Diet Advice -->
+      <!-- 3. Calorie Calendar & 7/15/30-Day Balance Summary -->
+      <section class="card calendar-card">
+        <div class="card-head">
+          <div>
+            <h2>热量日历与周期总差异</h2>
+            <p class="section-desc">对比每日实际摄入与当前目标热量（点击有记录的日期可直接查看当天明细）</p>
+          </div>
+          <div class="cal-nav-bar">
+            <button class="btn-ghost btn-xs" id="cal-prev-btn" type="button" aria-label="上个月">‹ 上月</button>
+            <strong class="cal-month-label" id="cal-month-label">--</strong>
+            <button class="btn-ghost btn-xs" id="cal-next-btn" type="button" aria-label="下个月">下月 ›</button>
+            <button class="btn-ghost btn-xs" id="cal-today-btn" type="button">本月</button>
+          </div>
+        </div>
+
+        <!-- 7d / 15d / 30d Cumulative Difference Cards -->
+        <div class="period-diff-grid" id="period-diff-grid"></div>
+
+        <!-- Legend -->
+        <div class="cal-legend">
+          <span><i class="cal-dot ok"></i>低于/达标（≤目标）</span>
+          <span><i class="cal-dot warn"></i>略微超出（+1%～10%）</span>
+          <span><i class="cal-dot over"></i>明显超出（&gt;10%）</span>
+          <span><i class="cal-dot empty"></i>无记录（不计入差异）</span>
+        </div>
+
+        <!-- Calendar Grid -->
+        <div class="cal-weekdays" aria-hidden="true">
+          <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+        </div>
+        <div class="cal-grid" id="calorie-calendar-grid"></div>
+      </section>
+
+      <!-- 4. Dynamic & Curated Diet Advice -->
       <section class="card">
         <div class="card-head">
           <div>

@@ -15,6 +15,8 @@
   let userGoals = null;
   let savedChecks = {};
   let expandedMealIds = new Set();
+  let calendarYear = new Date().getFullYear();
+  let calendarMonth = new Date().getMonth();
   let cloudSyncTimer = null;
   let isSyncing = false;
   let toastTimer = null;
@@ -1218,8 +1220,186 @@
 
     sel.onchange = (e) => {
       currentDate = e.target.value;
+      syncCalendarMonthToDate(currentDate);
       renderAllDynamic();
     };
+  }
+
+  function syncCalendarMonthToDate(dateStr) {
+    if (!dateStr) return;
+    const [y, m] = dateStr.split("-").map(Number);
+    if (y && m) {
+      calendarYear = y;
+      calendarMonth = m - 1;
+    }
+  }
+
+  function formatDateYMD(dateObj) {
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${dateObj.getFullYear()}-${pad(dateObj.getMonth() + 1)}-${pad(dateObj.getDate())}`;
+  }
+
+  function renderCalorieCalendar(targets) {
+    const targetKcal = targets.targetCalories;
+    const logs = healthData.dietLogs || [];
+    const dayTotalsMap = {};
+
+    logs.forEach((day) => {
+      if (!day.meals || day.meals.length === 0) return;
+      const sumKcal = Math.round(summarizeDayMeals(day).calories);
+      if (sumKcal > 0) {
+        dayTotalsMap[day.date] = {
+          calories: sumKcal,
+          diff: sumKcal - targetKcal,
+          mealsCount: day.meals.length,
+        };
+      }
+    });
+
+    // 1. Render 7 / 15 / 30 days cumulative diff cards (counting logged days only)
+    const today = new Date();
+    const todayMidnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    const todayStr = formatDateYMD(todayMidnight);
+
+    const windows = [7, 15, 30];
+    $("#period-diff-grid").innerHTML = windows
+      .map((days) => {
+        const startDate = new Date(todayMidnight);
+        startDate.setDate(startDate.getDate() - (days - 1));
+        const startStr = formatDateYMD(startDate);
+
+        let loggedCount = 0;
+        let totalDiff = 0;
+        let totalIntake = 0;
+        Object.entries(dayTotalsMap).forEach(([dateStr, info]) => {
+          if (dateStr >= startStr && dateStr <= todayStr) {
+            loggedCount += 1;
+            totalDiff += info.diff;
+            totalIntake += info.calories;
+          }
+        });
+
+        if (loggedCount === 0) {
+          return `
+            <div class="period-diff-tile">
+              <div class="period-top"><span>近 ${days} 天总差异</span><span class="pill-tag muted">0 天</span></div>
+              <div class="period-val">暂无记录</div>
+              <div class="period-sub">记录饮食后自动累计与目标热量之差</div>
+            </div>
+          `;
+        }
+
+        const avgDiff = Math.round(totalDiff / loggedCount);
+        const avgIntake = Math.round(totalIntake / loggedCount);
+        const isUnder = totalDiff < 0;
+        const isOver = totalDiff > 0;
+        const tone = isUnder ? "tone-ok" : isOver ? (totalDiff / (targetKcal * loggedCount) > 0.1 ? "tone-over" : "tone-warn") : "tone-ok";
+        const badgeCls = isUnder ? "ok" : isOver ? (tone === "tone-over" ? "err" : "warn") : "ok";
+        const badgeText = isUnder ? "低于目标" : isOver ? "超出目标" : "刚好持平";
+        const sign = totalDiff > 0 ? "+" : "";
+        const avgSign = avgDiff > 0 ? "+" : "";
+        const fatEq = (Math.abs(totalDiff) / 7700).toFixed(2);
+        const fatNote = Math.abs(totalDiff) >= 80 ? ` · 约合 ${fatEq}kg 脂肪` : "";
+
+        return `
+          <div class="period-diff-tile ${tone}">
+            <div class="period-top">
+              <span>近 ${days} 天总差异</span>
+              <span class="pill-tag ${badgeCls}">${badgeText}</span>
+            </div>
+            <div class="period-val">${sign}${totalDiff} kcal</div>
+            <div class="period-sub">已记 ${loggedCount} 天 · 日均 ${avgIntake} kcal（${avgSign}${avgDiff}）${fatNote}</div>
+          </div>
+        `;
+      })
+      .join("");
+
+    // 2. Render monthly calendar grid (Monday-start)
+    $("#cal-month-label").textContent = `${calendarYear} 年 ${calendarMonth + 1} 月`;
+
+    const firstDay = new Date(calendarYear, calendarMonth, 1);
+    const daysInMonth = new Date(calendarYear, calendarMonth + 1, 0).getDate();
+    const leadingBlanks = (firstDay.getDay() + 6) % 7;
+
+    let cellsHtml = "";
+    for (let i = 0; i < leadingBlanks; i++) {
+      cellsHtml += `<div class="cal-cell blank" aria-hidden="true"></div>`;
+    }
+
+    const pad = (n) => String(n).padStart(2, "0");
+    for (let dayNum = 1; dayNum <= daysInMonth; dayNum++) {
+      const dateStr = `${calendarYear}-${pad(calendarMonth + 1)}-${pad(dayNum)}`;
+      const info = dayTotalsMap[dateStr];
+      const isToday = dateStr === todayStr;
+      const isSelected = dateStr === currentDate;
+
+      let statusCls = "";
+      let bodyHtml = `<span class="cal-empty-dash">—</span>`;
+      if (info) {
+        const ratio = info.calories / targetKcal;
+        statusCls = ratio <= 1.0 ? "status-ok" : ratio <= 1.1 ? "status-warn" : "status-over";
+        const diffSign = info.diff > 0 ? "+" : "";
+        bodyHtml = `
+          <span class="cal-kcal">${info.calories}</span>
+          <span class="cal-diff">${diffSign}${info.diff}</span>
+        `;
+      }
+
+      const classes = ["cal-cell", statusCls, isToday ? "is-today" : "", isSelected ? "is-selected" : ""].filter(Boolean).join(" ");
+      const titleText = info
+        ? `${dateStr}：摄入 ${info.calories} kcal，目标 ${targetKcal} kcal（${info.diff > 0 ? "超出 " + info.diff : "低于 " + Math.abs(info.diff)} kcal）`
+        : `${dateStr}：暂无饮食记录`;
+
+      cellsHtml += `
+        <button class="${classes}" type="button" data-cal-date="${dateStr}" title="${titleText}">
+          <span class="cal-day-num">${dayNum}</span>
+          ${bodyHtml}
+        </button>
+      `;
+    }
+
+    $("#calorie-calendar-grid").innerHTML = cellsHtml;
+
+    $$("[data-cal-date]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const clickedDate = btn.getAttribute("data-cal-date");
+        if (dayTotalsMap[clickedDate]) {
+          currentDate = clickedDate;
+          $("#diet-date-select").value = clickedDate;
+          renderAllDynamic();
+          showToast(`已切换查看 ${clickedDate} 饮食记录`, "info");
+        } else {
+          showToast(`${clickedDate} 暂无饮食记录，可点「📷 拍照 / 记一餐」补录`, "info");
+        }
+      });
+    });
+  }
+
+  function bindCalendarControls() {
+    $("#cal-prev-btn").addEventListener("click", () => {
+      calendarMonth -= 1;
+      if (calendarMonth < 0) {
+        calendarMonth = 11;
+        calendarYear -= 1;
+      }
+      renderCalorieCalendar(calculateNutritionTargets());
+    });
+
+    $("#cal-next-btn").addEventListener("click", () => {
+      calendarMonth += 1;
+      if (calendarMonth > 11) {
+        calendarMonth = 0;
+        calendarYear += 1;
+      }
+      renderCalorieCalendar(calculateNutritionTargets());
+    });
+
+    $("#cal-today-btn").addEventListener("click", () => {
+      const now = new Date();
+      calendarYear = now.getFullYear();
+      calendarMonth = now.getMonth();
+      renderCalorieCalendar(calculateNutritionTargets());
+    });
   }
 
   function renderAllDynamic() {
@@ -1231,6 +1411,7 @@
     renderAchievement(dayLog, totals, targets);
     renderDietAdvice(dayLog, totals, targets);
     renderMeals(dayLog);
+    renderCalorieCalendar(targets);
     renderWeightTrendChart();
   }
 
@@ -1913,6 +2094,7 @@
 
     renderBodyMetrics();
     populateDateSelector();
+    syncCalendarMonthToDate(currentDate);
     syncGoalInputsUI();
     renderMedicalPage();
     renderAllDynamic();
@@ -1922,6 +2104,7 @@
     bindNavigation();
     bindFilters();
     bindGoalControls();
+    bindCalendarControls();
     bindCloudModal();
     bindMealModal();
     bindWeightModal();
