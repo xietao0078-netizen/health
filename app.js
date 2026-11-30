@@ -1,12 +1,18 @@
 (() => {
   const STORAGE_GOALS_KEY = "xt_health_goals_v1";
   const STORAGE_CHECKS_KEY = "xt_health_followups_v1";
+  const STORAGE_GH_TOKEN_KEY = "xt_health_github_pat_v1";
+  const STORAGE_LAST_SYNC_KEY = "xt_health_last_cloud_sync_v1";
 
   let healthData = null;
   let currentDate = null;
   let currentFilter = "all";
   let userGoals = null;
   let savedChecks = {};
+  let expandedMealIds = new Set(); // Default: all meals collapsed!
+  let cloudSyncTimer = null;
+  let isSyncing = false;
+  let toastTimer = null;
 
   const $ = (sel) => document.querySelector(sel);
   const $$ = (sel) => Array.from(document.querySelectorAll(sel));
@@ -19,7 +25,238 @@
     return Math.min(max, Math.max(min, val));
   }
 
-  function loadSavedGoals(defaults) {
+  /**
+   * Compute exact real age from birthDate ("YYYY-MM-DD") based on today's local date
+   */
+  function calculateRealAge(birthDateStr) {
+    if (!birthDateStr) return null;
+    const parts = birthDateStr.split("-").map(Number);
+    if (parts.length !== 3 || parts.some(Number.isNaN)) return null;
+    const [y, m, d] = parts;
+    const now = new Date();
+    let age = now.getFullYear() - y;
+    const monthDiff = now.getMonth() + 1 - m;
+    if (monthDiff < 0 || (monthDiff === 0 && now.getDate() < d)) {
+      age -= 1;
+    }
+    return age;
+  }
+
+  function formatNowTimestamp() {
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+
+  function utf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let binary = "";
+    for (let i = 0; i < bytes.length; i++) {
+      binary += String.fromCharCode(bytes[i]);
+    }
+    return btoa(binary);
+  }
+
+  function base64ToUtf8(b64) {
+    const clean = b64.replace(/\s/g, "");
+    const binary = atob(clean);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) {
+      bytes[i] = binary.charCodeAt(i);
+    }
+    return new TextDecoder().decode(bytes);
+  }
+
+  function getGitHubToken() {
+    try {
+      return (localStorage.getItem(STORAGE_GH_TOKEN_KEY) || "").trim();
+    } catch {
+      return "";
+    }
+  }
+
+  function setGitHubToken(token) {
+    try {
+      if (token) localStorage.setItem(STORAGE_GH_TOKEN_KEY, token.trim());
+      else localStorage.removeItem(STORAGE_GH_TOKEN_KEY);
+    } catch {
+      // ignore
+    }
+  }
+
+  function showToast(msg, type = "info") {
+    const el = $("#sync-toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.className = `sync-toast ${type}`;
+    el.classList.remove("hidden");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add("hidden"), 3200);
+  }
+
+  function getRepoConfig() {
+    const meta = (healthData && healthData.meta) || {};
+    return {
+      repo: meta.githubRepo || "xietao0078-netizen/health",
+      branch: meta.githubBranch || "main",
+      path: meta.dataFilePath || "data/health_data.json",
+    };
+  }
+
+  function updateCloudUI(state = "idle", detail = "") {
+    const token = getGitHubToken();
+    const btn = $("#cloud-sync-btn");
+    const label = $("#cloud-sync-label");
+    const goalChip = $("#goal-save-state");
+    const checkChip = $("#checklist-save-state");
+    const clearBtn = $("#clear-token-btn");
+
+    btn.classList.remove("connected", "syncing", "error");
+    [goalChip, checkChip].forEach((c) => c && c.classList.remove("synced", "syncing"));
+
+    if (!token) {
+      label.textContent = "开启云端同步";
+      if (goalChip) goalChip.textContent = "仅本机保存";
+      if (checkChip) checkChip.textContent = "仅本机保存";
+      if (clearBtn) clearBtn.classList.add("hidden");
+    } else if (state === "syncing") {
+      btn.classList.add("syncing");
+      label.textContent = "云端同步中…";
+      [goalChip, checkChip].forEach((c) => {
+        if (c) {
+          c.textContent = "正在同步云端…";
+          c.classList.add("syncing");
+        }
+      });
+      if (clearBtn) clearBtn.classList.remove("hidden");
+    } else if (state === "error") {
+      btn.classList.add("error");
+      label.textContent = "云端同步失败";
+      [goalChip, checkChip].forEach((c) => {
+        if (c) c.textContent = "本机已存 · 云端失败";
+      });
+      if (clearBtn) clearBtn.classList.remove("hidden");
+    } else {
+      btn.classList.add("connected");
+      label.textContent = state === "synced" ? "已同步云端 ✓" : "云端已连接";
+      const chipText = state === "synced" ? "已同步到 GitHub 云端 ✓" : "云端自动同步已开启";
+      [goalChip, checkChip].forEach((c) => {
+        if (c) {
+          c.textContent = chipText;
+          c.classList.add("synced");
+        }
+      });
+      if (clearBtn) clearBtn.classList.remove("hidden");
+    }
+
+    const modalStatus = $("#cloud-modal-status");
+    if (modalStatus) {
+      const { repo, branch, path } = getRepoConfig();
+      const lastSync = localStorage.getItem(STORAGE_LAST_SYNC_KEY) || "尚未同步";
+      modalStatus.innerHTML = token
+        ? `<strong>状态：</strong>已连接 GitHub 云端（<code>${repo}@${branch}</code>）<br><strong>数据文件：</strong><code>${path}</code><br><strong>最近云端同步：</strong>${lastSync}${detail ? `<br><span style="color:var(--err)">${detail}</span>` : ""}`
+        : `<strong>状态：</strong>未连接云端（当前修改仅保存在本机浏览器）<br><strong>目标仓库：</strong><code>${repo}@${branch}</code> · <code>${path}</code>`;
+    }
+  }
+
+  async function fetchFromGitHubAPI(token) {
+    const { repo, branch, path } = getRepoConfig();
+    const url = `https://api.github.com/repos/${repo}/contents/${path}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`;
+    const res = await fetch(url, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+      },
+      cache: "no-store",
+    });
+    if (!res.ok) {
+      const errText = await res.text().catch(() => "");
+      throw new Error(`GitHub API ${res.status}${errText ? `: ${errText.slice(0, 120)}` : ""}`);
+    }
+    const payload = await res.json();
+    const parsed = JSON.parse(base64ToUtf8(payload.content));
+    return { data: parsed, sha: payload.sha };
+  }
+
+  async function pushUserStateToGitHub(reason = "update goals & checklist") {
+    const token = getGitHubToken();
+    if (!token || !healthData) return false;
+    if (isSyncing) return false;
+
+    isSyncing = true;
+    updateCloudUI("syncing");
+    try {
+      // 1. Always read latest remote file first so we never clobber new meals/metrics pushed from Mac
+      const { data: remoteData, sha } = await fetchFromGitHubAPI(token);
+
+      // 2. Patch only user-editable web fields
+      remoteData.profile = remoteData.profile || {};
+      remoteData.profile.defaultGoals = {
+        targetWeightKg: userGoals.targetWeightKg,
+        targetBodyFatPct: userGoals.targetBodyFatPct,
+        activityLevel: userGoals.activityLevel,
+        paceDeficit: userGoals.paceDeficit,
+      };
+
+      if (remoteData.medicalReport && Array.isArray(remoteData.medicalReport.followUpChecklist)) {
+        remoteData.medicalReport.followUpChecklist = remoteData.medicalReport.followUpChecklist.map((item) => ({
+          ...item,
+          done: savedChecks[item.id] !== undefined ? Boolean(savedChecks[item.id]) : Boolean(item.done),
+        }));
+      }
+
+      const nowStr = formatNowTimestamp();
+      remoteData.meta = remoteData.meta || {};
+      remoteData.meta.lastUpdated = nowStr;
+
+      const { repo, branch, path } = getRepoConfig();
+      const putUrl = `https://api.github.com/repos/${repo}/contents/${path}`;
+      const putRes = await fetch(putUrl, {
+        method: "PUT",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: "application/vnd.github+json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          message: `sync(web): ${reason} (${nowStr})`,
+          content: utf8ToBase64(JSON.stringify(remoteData, null, 2) + "\n"),
+          sha,
+          branch,
+        }),
+      });
+
+      if (!putRes.ok) {
+        const errBody = await putRes.text().catch(() => "");
+        throw new Error(`写入失败 HTTP ${putRes.status} ${errBody.slice(0, 120)}`);
+      }
+
+      healthData = remoteData;
+      $("#last-updated-chip").textContent = `更新：${nowStr}`;
+      localStorage.setItem(STORAGE_LAST_SYNC_KEY, nowStr);
+      updateCloudUI("synced");
+      showToast("已同步到 GitHub 云端 ✓", "ok");
+      return true;
+    } catch (err) {
+      updateCloudUI("error", err.message);
+      showToast(`云端同步失败：${err.message}`, "err");
+      return false;
+    } finally {
+      isSyncing = false;
+    }
+  }
+
+  function scheduleCloudSync(reason, delayMs = 1100) {
+    if (!getGitHubToken()) return;
+    updateCloudUI("syncing");
+    clearTimeout(cloudSyncTimer);
+    cloudSyncTimer = setTimeout(() => {
+      pushUserStateToGitHub(reason);
+    }, delayMs);
+  }
+
+  function loadSavedGoals(defaults, preferRemote = false) {
+    if (preferRemote) return { ...defaults };
     try {
       const raw = localStorage.getItem(STORAGE_GOALS_KEY);
       if (!raw) return { ...defaults };
@@ -35,34 +272,36 @@
     }
   }
 
-  function saveGoals() {
+  function saveGoalsLocal() {
     try {
       localStorage.setItem(STORAGE_GOALS_KEY, JSON.stringify(userGoals));
     } catch {
-      // ignore storage errors
+      // ignore
     }
   }
 
-  function loadSavedChecks() {
+  function loadSavedChecks(remoteList, preferRemote = false) {
+    const remoteMap = {};
+    (remoteList || []).forEach((it) => {
+      remoteMap[it.id] = Boolean(it.done);
+    });
+    if (preferRemote) return remoteMap;
     try {
       const raw = localStorage.getItem(STORAGE_CHECKS_KEY);
-      return raw ? JSON.parse(raw) : {};
+      return raw ? { ...remoteMap, ...JSON.parse(raw) } : remoteMap;
     } catch {
-      return {};
+      return remoteMap;
     }
   }
 
-  function saveChecks() {
+  function saveChecksLocal() {
     try {
       localStorage.setItem(STORAGE_CHECKS_KEY, JSON.stringify(savedChecks));
     } catch {
-      // ignore storage errors
+      // ignore
     }
   }
 
-  /**
-   * Scientific nutrition target calculator based on current metrics + user target weight & target body fat %
-   */
   function calculateNutritionTargets() {
     const latest = healthData.bodyMetrics.latest;
     const heightM = healthData.profile.heightCm / 100;
@@ -71,7 +310,6 @@
     const measuredBmr = latest.bmrKcal.value;
     const measuredBmrW = latest.bmrKcal.measuredWeightKg || curW;
 
-    // Adjust measured BMR slightly for current weight change (~10 kcal/kg per Mifflin-St Jeor slope)
     const estimatedBmr = Math.round(measuredBmr + (curW - measuredBmrW) * 10);
     const tdee = Math.round(estimatedBmr * userGoals.activityLevel);
 
@@ -79,7 +317,6 @@
     const tgtBf = userGoals.targetBodyFatPct;
     const weightDelta = round1(tgtW - curW);
 
-    // Estimate current fat mass using latest measured BF% (and also show baseline note)
     const curFatKg = round1(curW * (measuredBf / 100));
     const curLeanKg = round1(curW - curFatKg);
     const tgtFatKg = round1(tgtW * (tgtBf / 100));
@@ -106,32 +343,20 @@
       dailyDelta = -180;
     }
 
-    // Safe calorie floor: never below max(1500, 0.90 * estimatedBmr)
     const safeFloor = Math.max(1500, Math.round(estimatedBmr * 0.92));
     const targetCalories = Math.max(safeFloor, Math.round(tdee + dailyDelta));
     const actualDeficit = tdee - targetCalories;
 
-    // Protein: protect 36.8kg skeletal muscle; slightly higher if lower target body fat % or cutting
-    const proteinFactor =
-      mode === "cut" || mode === "recomp"
-        ? tgtBf <= 16
-          ? 2.0
-          : 1.8
-        : 1.7;
+    const proteinFactor = mode === "cut" || mode === "recomp" ? (tgtBf <= 16 ? 2.0 : 1.8) : 1.7;
     const proteinG = clamp(Math.round(tgtW * proteinFactor), 115, 175);
 
-    // Fat: blood-lipid & fatty-liver friendly (~25-27% of calories, floor 45g, ceiling 68g)
     const fatRatio = mode === "cut" ? 0.26 : 0.27;
     const fatG = clamp(Math.round((targetCalories * fatRatio) / 9), 45, 68);
 
-    // Carbs: remaining energy
     const remainingForCarbs = Math.max(240, targetCalories - proteinG * 4 - fatG * 9);
     const carbsG = Math.round(remainingForCarbs / 4);
-
-    // Fiber: >=25g/day for LDL reduction & satiety
     const fiberG = Math.max(25, Math.round((targetCalories / 1000) * 14));
 
-    // Weeks estimate based on ~7700 kcal per kg body fat
     let estWeeks = 0;
     if (mode === "cut" && actualDeficit > 0) {
       estWeeks = Math.max(1, Math.round((Math.abs(weightDelta) * 7700) / (actualDeficit * 7)));
@@ -153,9 +378,7 @@
       weightDelta,
       fatDeltaKg,
       leanDeltaKg,
-      curFatKg,
       tgtFatKg,
-      tgtLeanKg,
       tgtBmi,
       estWeeks,
     };
@@ -194,6 +417,8 @@
     const bmi = round1(weight / (heightM * heightM));
     const bmiStatus = getBmiBadge(bmi);
     const weightDiff = round1(weight - latest.weightKg.baselineValue);
+    const realAge = calculateRealAge(healthData.profile.birthDate);
+    const sexText = healthData.profile.sex === "female" ? "女" : "男";
 
     $("#weight-delta-badge").textContent =
       weightDiff <= 0
@@ -202,13 +427,13 @@
 
     const cards = [
       {
-        label: "身高",
+        label: "身高 / 年龄",
         value: `${heightCm}`,
         unit: "cm",
-        badge: { text: `${healthData.profile.age}岁 · 男`, cls: "muted" },
-        note: "正常成年身高基线",
+        badge: { text: `${realAge !== null ? realAge + "岁" : "--"} · ${sexText}`, cls: "muted" },
+        note: `出生日期 ${healthData.profile.birthDate}（自动计算）`,
         updatedAt: healthData.profile.heightUpdatedAt,
-        source: "体检测量",
+        source: "身高实测 · 年龄实时",
       },
       {
         label: "当前体重",
@@ -260,7 +485,7 @@
         value: `${latest.bmrKcal.value}`,
         unit: "kcal/天",
         badge: { text: "体成分实测", cls: "info" },
-        note: "按当前 82kg 折算约 1738 kcal",
+        note: `按当前 ${weight.toFixed(0)}kg 折算约 ${Math.round(latest.bmrKcal.value + (weight - (latest.bmrKcal.measuredWeightKg || weight)) * 10)} kcal`,
         updatedAt: latest.bmrKcal.updatedAt,
         source: latest.bmrKcal.source,
       },
@@ -316,7 +541,7 @@
 
     const leanHint =
       targets.leanDeltaKg > 1.0
-        ? `<br>提示：你的目标瘦体重较当前高约 ${targets.leanDeltaKg.toFixed(1)} kg，建议把蛋白质吃满并坚持每周 3 次抗阻训练。`
+        ? `<br>提示：目标瘦体重较当前高约 ${targets.leanDeltaKg.toFixed(1)} kg，建议吃足蛋白并坚持每周 3 次抗阻训练。`
         : "";
 
     $("#goal-calc-summary").innerHTML = `
@@ -358,6 +583,10 @@
         ${deltaText}，${fatText}${timeText}${leanHint}
       </div>
     `;
+
+    // Update Diet page compact goal strip
+    $("#diet-active-goal-strip").innerHTML =
+      `当前生效目标：体重 <strong>${userGoals.targetWeightKg.toFixed(1)} kg</strong> · 体脂 <strong>${userGoals.targetBodyFatPct.toFixed(1)}%</strong> → 每日推荐 <strong>${targets.targetCalories} kcal</strong>（蛋白 ${targets.proteinG}g / 脂肪 ${targets.fatG}g / 碳水 ${targets.carbsG}g）`;
   }
 
   function renderAchievement(dayLog, totals, targets) {
@@ -390,8 +619,8 @@
 
     $("#calorie-meta").innerHTML =
       remainKcal >= 0
-        ? `今日剩余额度 <strong>${remainKcal} kcal</strong><br><span class="muted">占推荐值 ${100 - kcalPctRaw > 0 ? 100 - kcalPctRaw : 0}%，留给后续餐次</span>`
-        : `已超出推荐目标 <strong style="color:var(--err)">${Math.abs(remainKcal)} kcal</strong><br><span class="muted">建议后续餐次清淡控量或增加步行消耗</span>`;
+        ? `今日剩余额度 <strong>${remainKcal} kcal</strong><br><span class="muted">占推荐值 ${Math.max(0, 100 - kcalPctRaw)}%，留给后续餐次</span>`
+        : `已超出推荐目标 <strong style="color:var(--err)">${Math.abs(remainKcal)} kcal</strong><br><span class="muted">建议后续清淡控量或增加步行消耗</span>`;
 
     const macroRows = [
       {
@@ -505,16 +734,26 @@
       .join("");
   }
 
+  function updateToggleAllMealsBtn(dayLog) {
+    const btn = $("#toggle-all-meals-btn");
+    if (!btn) return;
+    const allOpen = dayLog.meals.length > 0 && dayLog.meals.every((m) => expandedMealIds.has(`${dayLog.date}:${m.id}`));
+    btn.textContent = allOpen ? "全部收起" : "全部展开";
+  }
+
   function renderMeals(dayLog) {
     $("#meals-count-label").textContent = `共 ${dayLog.meals.length} 餐已记录`;
+    updateToggleAllMealsBtn(dayLog);
 
     const hasDinner = dayLog.meals.some((m) => m.id === "dinner" || m.type.includes("晚餐"));
     const mealHtml = dayLog.meals
       .map((meal, idx) => {
+        const mealKey = `${dayLog.date}:${meal.id}`;
+        const isExpanded = expandedMealIds.has(mealKey);
         const ratingCls = meal.rating === "优秀" ? "ok" : meal.rating.includes("注意") ? "warn" : "muted";
         return `
           <article class="meal-card">
-            <button class="meal-summary-btn" type="button" data-meal-toggle="${idx}" aria-expanded="true">
+            <button class="meal-summary-btn" type="button" data-meal-key="${mealKey}" data-meal-idx="${idx}" aria-expanded="${isExpanded}">
               <div class="meal-title-group">
                 <div class="meal-kicker">
                   <span>${meal.type}</span>
@@ -531,9 +770,10 @@
                   <span>碳水 ${meal.carbs.toFixed(1)}g</span>
                 </div>
                 <div class="meal-kcal">${meal.calories} kcal</div>
+                <span class="meal-chevron" aria-hidden="true">▾</span>
               </div>
             </button>
-            <div class="meal-details" id="meal-details-${idx}">
+            <div class="meal-details ${isExpanded ? "" : "hidden"}" id="meal-details-${idx}">
               <p class="meal-comment">${meal.comment}</p>
               <div class="table-scroll">
                 <table class="food-table">
@@ -582,12 +822,16 @@
 
     $("#meals-list").innerHTML = mealHtml + dinnerPlaceholder;
 
-    $$("[data-meal-toggle]").forEach((btn) => {
+    $$("[data-meal-key]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const idx = btn.getAttribute("data-meal-toggle");
+        const key = btn.getAttribute("data-meal-key");
+        const idx = btn.getAttribute("data-meal-idx");
         const panel = $(`#meal-details-${idx}`);
-        const isHidden = panel.classList.toggle("hidden");
-        btn.setAttribute("aria-expanded", String(!isHidden));
+        const nowExpanded = panel.classList.toggle("hidden") === false;
+        btn.setAttribute("aria-expanded", String(nowExpanded));
+        if (nowExpanded) expandedMealIds.add(key);
+        else expandedMealIds.delete(key);
+        updateToggleAllMealsBtn(dayLog);
       });
     });
   }
@@ -607,11 +851,11 @@
     const maxVal = Math.ceil(Math.max(...allVals) + 2);
     const span = Math.max(4, maxVal - minVal);
 
-    const W = 420;
-    const H = 178;
-    const padL = 42;
-    const padR = 26;
-    const padT = 20;
+    const W = 520;
+    const H = 185;
+    const padL = 44;
+    const padR = 30;
+    const padT = 22;
     const padB = 34;
     const plotW = W - padL - padR;
     const plotH = H - padT - padB;
@@ -659,17 +903,17 @@
 
   function renderMedicalPage() {
     const rep = healthData.medicalReport;
+    const realAge = calculateRealAge(healthData.profile.birthDate);
     $("#exam-meta-label").textContent = `${rep.institution} · 体检日期：${rep.examDate}`;
     $("#exam-summary-text").textContent = rep.summary;
 
     const p = healthData.profile;
     $("#exam-profile-chips").innerHTML = `
-      <span class="meta-chip">年龄：${p.age}岁（男）</span>
+      <span class="meta-chip">当前年龄：${realAge !== null ? realAge + "岁" : "--"}（出生 ${p.birthDate}）</span>
       <span class="meta-chip">家族史：${p.familyHistory}</span>
       <span class="meta-chip">${p.lifestyle}</span>
     `;
 
-    renderWeightTrendChart();
     renderAbnormalList();
 
     $("#normal-highlights-grid").innerHTML = rep.normalHighlights
@@ -718,7 +962,6 @@
     const items = healthData.medicalReport.abnormalItems.filter(
       (it) => currentFilter === "all" || it.priority === currentFilter
     );
-
     const priorityTagCls = { high: "err", medium: "warn", low: "muted" };
 
     $("#abnormal-list").innerHTML = items
@@ -762,8 +1005,9 @@
       cb.addEventListener("change", () => {
         const id = cb.getAttribute("data-check-id");
         savedChecks[id] = cb.checked;
-        saveChecks();
+        saveChecksLocal();
         cb.closest(".check-row").classList.toggle("checked", cb.checked);
+        scheduleCloudSync(`toggle checklist ${id}`, 600);
       });
     });
   }
@@ -795,8 +1039,9 @@
       if (!Number.isFinite(n)) return;
       userGoals.targetWeightKg = clamp(round1(n), 50, 110);
       syncGoalInputsUI();
-      saveGoals();
+      saveGoalsLocal();
       renderAllDynamic();
+      scheduleCloudSync("update target weight", 1200);
     };
 
     const updateBf = (val) => {
@@ -804,40 +1049,130 @@
       if (!Number.isFinite(n)) return;
       userGoals.targetBodyFatPct = clamp(round1(n), 8, 32);
       syncGoalInputsUI();
-      saveGoals();
+      saveGoalsLocal();
       renderAllDynamic();
+      scheduleCloudSync("update target body fat", 1200);
     };
 
     $("#goal-weight-range").addEventListener("input", (e) => updateWeight(e.target.value));
     $("#goal-weight-num").addEventListener("change", (e) => updateWeight(e.target.value));
-
     $("#goal-bf-range").addEventListener("input", (e) => updateBf(e.target.value));
     $("#goal-bf-num").addEventListener("change", (e) => updateBf(e.target.value));
 
     $("#activity-select").addEventListener("change", (e) => {
       userGoals.activityLevel = Number(e.target.value);
-      saveGoals();
+      saveGoalsLocal();
       renderAllDynamic();
+      scheduleCloudSync("update activity level", 800);
     });
 
     $("#pace-select").addEventListener("change", (e) => {
       userGoals.paceDeficit = Number(e.target.value);
-      saveGoals();
+      saveGoalsLocal();
       renderAllDynamic();
+      scheduleCloudSync("update cut pace", 800);
     });
 
     $("#reset-goals-btn").addEventListener("click", () => {
-      userGoals = { ...healthData.profile.defaultGoals };
+      userGoals = { targetWeightKg: 75.0, targetBodyFatPct: 17.0, activityLevel: 1.25, paceDeficit: 400 };
       syncGoalInputsUI();
-      saveGoals();
+      saveGoalsLocal();
       renderAllDynamic();
+      scheduleCloudSync("reset recommended goals", 600);
+    });
+
+    $("#toggle-all-meals-btn").addEventListener("click", () => {
+      const dayLog = getSelectedDayLog();
+      const allOpen = dayLog.meals.every((m) => expandedMealIds.has(`${dayLog.date}:${m.id}`));
+      dayLog.meals.forEach((m) => {
+        const key = `${dayLog.date}:${m.id}`;
+        if (allOpen) expandedMealIds.delete(key);
+        else expandedMealIds.add(key);
+      });
+      renderMeals(dayLog);
+    });
+  }
+
+  function bindCloudModal() {
+    const modal = $("#cloud-modal");
+    const tokenInput = $("#github-token-input");
+
+    const openModal = () => {
+      tokenInput.value = getGitHubToken();
+      updateCloudUI(getGitHubToken() ? "connected" : "idle");
+      modal.classList.remove("hidden");
+    };
+
+    const closeModal = () => modal.classList.add("hidden");
+
+    $("#cloud-sync-btn").addEventListener("click", openModal);
+    $("#close-cloud-modal").addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    $("#save-token-btn").addEventListener("click", async () => {
+      const val = tokenInput.value.trim();
+      if (!val) {
+        showToast("请先粘贴 GitHub Token", "err");
+        return;
+      }
+      updateCloudUI("syncing");
+      try {
+        const { data: remoteData } = await fetchFromGitHubAPI(val);
+        setGitHubToken(val);
+        applyLoadedData(remoteData, true);
+        localStorage.setItem(STORAGE_LAST_SYNC_KEY, formatNowTimestamp());
+        updateCloudUI("synced");
+        showToast("云端连接成功，已拉取最新数据 ✓", "ok");
+      } catch (err) {
+        updateCloudUI("error", err.message);
+        showToast(`Token 验证失败：${err.message}`, "err");
+      }
+    });
+
+    $("#pull-cloud-btn").addEventListener("click", async () => {
+      const token = getGitHubToken();
+      if (!token) {
+        showToast("请先输入并验证 Token", "err");
+        return;
+      }
+      updateCloudUI("syncing");
+      try {
+        const { data: remoteData } = await fetchFromGitHubAPI(token);
+        applyLoadedData(remoteData, true);
+        localStorage.setItem(STORAGE_LAST_SYNC_KEY, formatNowTimestamp());
+        updateCloudUI("synced");
+        showToast("已从云端拉取最新数据 ✓", "ok");
+      } catch (err) {
+        updateCloudUI("error", err.message);
+        showToast(`拉取失败：${err.message}`, "err");
+      }
+    });
+
+    $("#push-cloud-btn").addEventListener("click", async () => {
+      if (!getGitHubToken()) {
+        showToast("请先输入并验证 Token", "err");
+        return;
+      }
+      await pushUserStateToGitHub("manual sync from web");
+    });
+
+    $("#clear-token-btn").addEventListener("click", () => {
+      setGitHubToken("");
+      tokenInput.value = "";
+      updateCloudUI("idle");
+      showToast("已断开本机云端连接", "info");
     });
   }
 
   function switchPage(pageName, updateHash = true) {
-    const targetPage = pageName === "health" ? "health" : "diet";
+    const valid = ["body", "diet", "health"];
+    const targetPage = valid.includes(pageName) ? pageName : "body";
     $$(".page-view").forEach((el) => el.classList.toggle("active", el.id === `page-${targetPage}`));
-    $$("[data-page]").forEach((btn) => btn.classList.toggle("active", btn.getAttribute("data-page") === targetPage));
+    $$(".desktop-nav [data-page], .bottom-nav [data-page]").forEach((btn) =>
+      btn.classList.toggle("active", btn.getAttribute("data-page") === targetPage)
+    );
     if (updateHash && window.location.hash !== `#${targetPage}`) {
       history.replaceState(null, "", `#${targetPage}`);
     }
@@ -851,12 +1186,12 @@
 
     window.addEventListener("hashchange", () => {
       const hash = window.location.hash.replace("#", "");
-      switchPage(hash === "health" ? "health" : "diet", false);
+      switchPage(hash || "body", false);
     });
 
     const initialHash = window.location.hash.replace("#", "");
-    if (initialHash === "health") {
-      switchPage("health", false);
+    if (initialHash) {
+      switchPage(initialHash, false);
     }
   }
 
@@ -878,40 +1213,74 @@
     currentDate = healthData.dietLogs[0].date;
     sel.value = currentDate;
 
-    sel.addEventListener("change", (e) => {
+    sel.onchange = (e) => {
       currentDate = e.target.value;
       renderAllDynamic();
-    });
+    };
+  }
+
+  function applyLoadedData(data, preferRemoteState = false) {
+    healthData = data;
+    $("#app-title").textContent = healthData.meta.title;
+    $("#app-subtitle").textContent = healthData.meta.subtitle;
+    $("#last-updated-chip").textContent = `更新：${healthData.meta.lastUpdated}`;
+
+    userGoals = loadSavedGoals(healthData.profile.defaultGoals, preferRemoteState);
+    savedChecks = loadSavedChecks(healthData.medicalReport.followUpChecklist, preferRemoteState);
+    if (preferRemoteState) {
+      saveGoalsLocal();
+      saveChecksLocal();
+    }
+
+    renderBodyMetrics();
+    populateDateSelector();
+    syncGoalInputsUI();
+    renderMedicalPage();
+    renderAllDynamic();
   }
 
   async function init() {
     bindNavigation();
     bindFilters();
+    bindGoalControls();
+    bindCloudModal();
+
+    const token = getGitHubToken();
+    let loadedFromCloud = false;
 
     try {
+      // First load static file (fast & always gives repo config)
       const res = await fetch(`./data/health_data.json?t=${Date.now()}`, { cache: "no-store" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      healthData = await res.json();
+      const staticData = await res.json();
+      healthData = staticData;
+
+      // If user already configured GitHub token, immediately fetch freshest cloud state (no CDN delay)
+      if (token) {
+        updateCloudUI("syncing");
+        try {
+          const { data: remoteData } = await fetchFromGitHubAPI(token);
+          applyLoadedData(remoteData, true);
+          loadedFromCloud = true;
+          updateCloudUI("connected");
+        } catch {
+          applyLoadedData(staticData, false);
+          updateCloudUI("error", "初始化拉取云端失败，已回退展示本地部署版本");
+        }
+      } else {
+        applyLoadedData(staticData, false);
+        updateCloudUI("idle");
+      }
     } catch (err) {
       const banner = $("#load-error");
       banner.classList.remove("hidden");
-      banner.innerHTML = `无法加载健康数据文件（<code>./data/health_data.json</code>）：${err.message}。如在本地直接双击打开，请使用本地服务（如 <code>python3 -m http.server</code>）或通过 GitHub Pages 访问。`;
+      banner.innerHTML = `无法加载健康数据文件（<code>./data/health_data.json</code>）：${err.message}。`;
       return;
     }
 
-    $("#app-title").textContent = healthData.meta.title;
-    $("#app-subtitle").textContent = healthData.meta.subtitle;
-    $("#last-updated-chip").textContent = `数据更新：${healthData.meta.lastUpdated}`;
-
-    savedChecks = loadSavedChecks();
-    userGoals = loadSavedGoals(healthData.profile.defaultGoals);
-
-    renderBodyMetrics();
-    populateDateSelector();
-    syncGoalInputsUI();
-    bindGoalControls();
-    renderMedicalPage();
-    renderAllDynamic();
+    if (loadedFromCloud) {
+      localStorage.setItem(STORAGE_LAST_SYNC_KEY, formatNowTimestamp());
+    }
   }
 
   document.addEventListener("DOMContentLoaded", init);

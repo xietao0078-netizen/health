@@ -22,35 +22,47 @@
         </div>
         <div>
           <h1 id="app-title">个人健康与营养仪表盘</h1>
-          <div class="brand-sub" id="app-subtitle">日常饮食追踪 · 目标热量测算 · 体检指标随访</div>
+          <div class="brand-sub" id="app-subtitle">身体目标测算 · 每日饮食追踪 · 体检指标随访</div>
         </div>
       </div>
 
       <div class="topbar-right">
         <nav class="desktop-nav" aria-label="主导航">
-          <button class="nav-pill active" data-page="diet" type="button">
-            <span>身体与饮食</span>
+          <button class="nav-pill active" data-page="body" type="button">
+            <span>身体与目标</span>
+          </button>
+          <button class="nav-pill" data-page="diet" type="button">
+            <span>今日饮食</span>
           </button>
           <button class="nav-pill" data-page="health" type="button">
             <span>体检与健康</span>
             <span class="nav-dot" id="hp-alert-dot" title="有优先关注项"></span>
           </button>
         </nav>
-        <div class="sync-chip" id="last-updated-chip">数据更新：加载中…</div>
+
+        <button class="cloud-btn" id="cloud-sync-btn" type="button" title="配置 GitHub 云端同步">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+          </svg>
+          <span id="cloud-sync-label">开启云端同步</span>
+        </button>
+
+        <div class="sync-chip" id="last-updated-chip">更新：加载中…</div>
       </div>
     </header>
 
-    <!-- Error / Loading banner -->
+    <!-- Error / Status Toast -->
     <div id="load-error" class="alert-banner hidden" role="alert"></div>
+    <div id="sync-toast" class="sync-toast hidden" role="status" aria-live="polite"></div>
 
-    <!-- ==================== PAGE 1: 身体指标 + 目标测算 + 当日饮食 ==================== -->
-    <main id="page-diet" class="page-view active" aria-label="身体指标与日常饮食">
+    <!-- ==================== PAGE 1: 身体指标与健康目标 ==================== -->
+    <main id="page-body" class="page-view active" aria-label="身体指标与健康目标">
       <!-- 1. Current Body Metrics -->
       <section class="section-block">
         <div class="section-head">
           <div>
             <h2>当前身体指标</h2>
-            <p class="section-desc">每项指标均标注最新实测或更新日期</p>
+            <p class="section-desc">年龄依据出生日期自动更新，其余指标均标注最新实测或更新日期</p>
           </div>
           <span class="pill-tag ok" id="weight-delta-badge">较体检基线 --</span>
         </div>
@@ -62,9 +74,12 @@
         <div class="card-head">
           <div>
             <h2>目标设定与每日推荐测算</h2>
-            <p class="section-desc">手动调整你的目标体重与目标体脂率，实时计算每日推荐热量与营养构成</p>
+            <p class="section-desc">手动输入目标体重与目标体脂率，实时计算每日推荐热量与营养构成（联动「今日饮食」页）</p>
           </div>
-          <button class="btn-ghost" id="reset-goals-btn" type="button">恢复推荐值</button>
+          <div class="card-head-actions">
+            <span class="save-state-chip" id="goal-save-state">仅本机保存</span>
+            <button class="btn-ghost" id="reset-goals-btn" type="button">恢复推荐值</button>
+          </div>
         </div>
 
         <div class="goal-layout">
@@ -114,18 +129,37 @@
             </div>
           </div>
 
-          <div class="goal-summary" id="goal-calc-summary">
-            <!-- Populated dynamically -->
-          </div>
+          <div class="goal-summary" id="goal-calc-summary"></div>
         </div>
       </section>
 
-      <!-- 3. Today's Nutrition Achievement Dashboard -->
+      <!-- 3. Weight Trend Chart -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>体重变化趋势与目标线</h2>
+            <p class="section-desc">虚线随上方设定的目标体重实时变动，每次更新体重自动记录曲线</p>
+          </div>
+          <span class="pill-tag ok" id="trend-delta-pill">--</span>
+        </div>
+        <div class="chart-box" id="weight-trend-chart"></div>
+      </section>
+    </main>
+
+    <!-- ==================== PAGE 2: 今日饮食与营养达成 ==================== -->
+    <main id="page-diet" class="page-view" aria-label="今日饮食与营养达成">
+      <!-- Compact Active Goal Banner -->
+      <div class="goal-strip">
+        <div class="goal-strip-text" id="diet-active-goal-strip">当前目标：加载中…</div>
+        <button class="btn-ghost" data-page="body" type="button">调整目标 →</button>
+      </div>
+
+      <!-- 1. Today's Nutrition Achievement Dashboard -->
       <section class="card">
         <div class="card-head">
           <div>
             <h2>当日营养摄入与达成进度</h2>
-            <p class="section-desc" id="diet-date-meta">饮食记录实时对照你的目标推荐值</p>
+            <p class="section-desc" id="diet-date-meta">实时对照你在「身体与目标」页设定的每日推荐值</p>
           </div>
           <div class="date-picker-wrap">
             <label for="diet-date-select" class="sr-only">选择日期</label>
@@ -134,13 +168,11 @@
         </div>
 
         <div class="achievement-grid">
-          <!-- Calorie Ring -->
           <div class="calorie-ring-box">
             <div class="ring-wrap" id="calorie-ring-wrap"></div>
             <div class="calorie-meta" id="calorie-meta"></div>
           </div>
 
-          <!-- Macro Progress Bars -->
           <div class="macro-bars-box">
             <div class="macro-bars-list" id="macro-progress-list"></div>
             <div class="energy-ratio-block">
@@ -159,56 +191,46 @@
         </div>
       </section>
 
-      <!-- 4. Dynamic & Curated Diet Advice -->
-      <section class="card">
-        <div class="card-head">
-          <div>
-            <h2>今日饮食建议</h2>
-            <p class="section-desc">结合你当前的目标设定、今日剩余营养额度与体检关注项生成</p>
-          </div>
-        </div>
-        <div class="advice-grid" id="diet-advice-grid"></div>
-      </section>
-
-      <!-- 5. Meals List -->
+      <!-- 2. Meals List (Default Collapsed) -->
       <section class="section-block">
         <div class="section-head">
           <div>
             <h2>当日餐食明细</h2>
-            <p class="section-desc">点击任意餐次可展开或收起具体食材与营养拆解</p>
+            <p class="section-desc">默认折叠以精简页面，点击任意一餐展开食材与营养拆解</p>
           </div>
-          <span class="muted small-text" id="meals-count-label"></span>
+          <div class="card-head-actions">
+            <span class="muted small-text" id="meals-count-label"></span>
+            <button class="btn-ghost" id="toggle-all-meals-btn" type="button">全部展开</button>
+          </div>
         </div>
         <div class="meals-stack" id="meals-list"></div>
       </section>
+
+      <!-- 3. Dynamic & Curated Diet Advice -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>今日饮食建议</h2>
+            <p class="section-desc">结合目标热量余量与体检代谢关注项动态生成</p>
+          </div>
+        </div>
+        <div class="advice-grid" id="diet-advice-grid"></div>
+      </section>
     </main>
 
-    <!-- ==================== PAGE 2: 体检指标与非饮食健康建议 ==================== -->
+    <!-- ==================== PAGE 3: 体检指标与非饮食健康建议 ==================== -->
     <main id="page-health" class="page-view" aria-label="体检指标与综合健康建议">
-      <!-- 1. Exam Summary + Weight Trend -->
-      <section class="health-hero-grid">
-        <div class="card">
-          <div class="card-head">
-            <div>
-              <h2>年度体检总评</h2>
-              <p class="section-desc" id="exam-meta-label">检查日期：--</p>
-            </div>
-            <span class="pill-tag accent">可逆改善期</span>
+      <!-- 1. Exam Summary -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>年度体检总评</h2>
+            <p class="section-desc" id="exam-meta-label">检查日期：--</p>
           </div>
-          <p class="summary-paragraph" id="exam-summary-text"></p>
-          <div class="profile-meta-chips" id="exam-profile-chips"></div>
+          <span class="pill-tag accent">可逆改善期</span>
         </div>
-
-        <div class="card">
-          <div class="card-head">
-            <div>
-              <h2>体重趋势与目标线</h2>
-              <p class="section-desc">目标线与第 1 页设定的目标体重实时联动</p>
-            </div>
-            <span class="pill-tag ok" id="trend-delta-pill">--</span>
-          </div>
-          <div class="chart-box" id="weight-trend-chart"></div>
-        </div>
+        <p class="summary-paragraph" id="exam-summary-text"></p>
+        <div class="profile-meta-chips" id="exam-profile-chips"></div>
       </section>
 
       <!-- 2. Abnormal Findings by Priority -->
@@ -246,8 +268,9 @@
           <div class="card-head">
             <div>
               <h2>医疗复查与随访清单</h2>
-              <p class="section-desc">可点击勾选记录个人办理进度（保存在本机浏览器）</p>
+              <p class="section-desc">勾选进度支持直接同步到 GitHub 云端（多端共享）</p>
             </div>
+            <span class="save-state-chip" id="checklist-save-state">仅本机保存</span>
           </div>
           <div class="checklist" id="followup-checklist"></div>
         </div>
@@ -272,13 +295,57 @@
     </footer>
   </div>
 
-  <!-- Mobile Bottom Navigation Bar -->
+  <!-- Cloud Sync Modal -->
+  <div id="cloud-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cloud-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="cloud-modal-title">GitHub 云端双向同步设置</h2>
+          <p class="section-desc">填写目标或勾选待办时，自动直接写回你的 GitHub 仓库，手机、电脑与 AI 助手实时保持一致</p>
+        </div>
+        <button class="icon-close-btn" id="close-cloud-modal" type="button" aria-label="关闭">✕</button>
+      </div>
+
+      <div class="modal-status-box" id="cloud-modal-status"></div>
+
+      <div class="modal-form">
+        <label for="github-token-input">GitHub Fine-grained Token（仅保存在当前浏览器本地，不会上传仓库）</label>
+        <input id="github-token-input" type="password" placeholder="粘贴 github_pat_... 令牌" autocomplete="off" />
+
+        <div class="modal-btn-row">
+          <button class="btn-primary" id="save-token-btn" type="button">验证并开启云端同步</button>
+          <button class="btn-ghost" id="pull-cloud-btn" type="button">立即拉取云端</button>
+          <button class="btn-ghost" id="push-cloud-btn" type="button">立即同步上传</button>
+          <button class="btn-danger-ghost hidden" id="clear-token-btn" type="button">断开本机连接</button>
+        </div>
+      </div>
+
+      <details class="modal-guide">
+        <summary>如何获取最小权限的 GitHub Token（约 30 秒，仅限 health 单仓库）</summary>
+        <ol>
+          <li>点击前往 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub Fine-grained Token 创建页</a>。</li>
+          <li><strong>Token name</strong> 填 <code>health-web-sync</code>，<strong>Expiration</strong> 可选 1 年或自定义。</li>
+          <li><strong>Repository access</strong> 务必选 <strong>Only select repositories</strong>，仅勾选 <code>health</code>。</li>
+          <li>展开 <strong>Repository permissions</strong>，把 <strong>Contents</strong> 设为 <strong>Read and write</strong>（其他全部保持 No access）。</li>
+          <li>点击底部 <strong>Generate token</strong>，复制生成的 <code>github_pat_...</code> 粘贴到上方输入框即可。</li>
+        </ol>
+      </details>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar (3 Tabs) -->
   <nav class="bottom-nav" aria-label="移动端主导航">
-    <button class="bottom-nav-btn active" data-page="diet" type="button">
+    <button class="bottom-nav-btn active" data-page="body" type="button">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/>
+      </svg>
+      <span>身体与目标</span>
+    </button>
+    <button class="bottom-nav-btn" data-page="diet" type="button">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/>
       </svg>
-      <span>身体与饮食</span>
+      <span>今日饮食</span>
     </button>
     <button class="bottom-nav-btn" data-page="health" type="button">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
