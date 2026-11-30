@@ -1930,3 +1930,61 @@ input[type="range"] {
     font-size: 0.64rem;
   }
 }
+
+/* ==================== v1.4 PER-MEAL MACRO BAR & SETTINGS PAGE ==================== */
+.meal-kcal-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+}
+
+.meal-ratio-bar {
+  width: 92px;
+  height: 6px;
+  display: flex;
+  gap: 1.5px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--bg-subtle);
+}
+
+.settings-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.settings-meta-tile {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.settings-meta-tile .lbl {
+  font-size: 0.76rem;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.settings-meta-tile .val {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  .meal-ratio-bar {
+    width: 78px;
+  }
+
+  .settings-meta-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}

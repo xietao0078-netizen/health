@@ -154,39 +154,44 @@
   function updateCloudUI(state = "idle", detail = "") {
     const ghToken = getGitHubToken();
     const geminiKey = getGeminiKey();
-    const btn = $("#cloud-sync-btn");
-    const label = $("#cloud-sync-label");
     const goalChip = $("#goal-save-state");
     const checkChip = $("#checklist-save-state");
+    const settingsBadge = $("#settings-cloud-badge");
+    const lastSyncEl = $("#settings-last-sync-val");
     const clearGhBtn = $("#clear-token-btn");
     const clearGeminiBtn = $("#clear-gemini-btn");
 
-    btn.classList.remove("connected", "syncing", "error");
     [goalChip, checkChip].forEach((c) => c && c.classList.remove("synced", "syncing"));
+    if (settingsBadge) settingsBadge.className = "pill-tag";
 
     if (!ghToken) {
-      label.textContent = geminiKey ? "AI已就绪 · 未连云端" : "云端与 AI 设置";
       if (goalChip) goalChip.textContent = "仅本机保存";
       if (checkChip) checkChip.textContent = "仅本机保存";
+      if (settingsBadge) {
+        settingsBadge.textContent = geminiKey ? "AI 已就绪 · 未连云端" : "仅本机保存";
+        settingsBadge.classList.add("muted");
+      }
       if (clearGhBtn) clearGhBtn.classList.add("hidden");
     } else if (state === "syncing") {
-      btn.classList.add("syncing");
-      label.textContent = "云端同步中…";
       [goalChip, checkChip].forEach((c) => {
         if (c) {
           c.textContent = "正在同步云端…";
           c.classList.add("syncing");
         }
       });
+      if (settingsBadge) {
+        settingsBadge.textContent = "云端同步中…";
+        settingsBadge.classList.add("info");
+      }
       if (clearGhBtn) clearGhBtn.classList.remove("hidden");
     } else if (state === "error") {
-      btn.classList.add("error");
-      label.textContent = "云端同步失败";
       [goalChip, checkChip].forEach((c) => c && (c.textContent = "本机已存 · 云端失败"));
+      if (settingsBadge) {
+        settingsBadge.textContent = "云端同步失败";
+        settingsBadge.classList.add("err");
+      }
       if (clearGhBtn) clearGhBtn.classList.remove("hidden");
     } else {
-      btn.classList.add("connected");
-      label.textContent = state === "synced" ? "已同步云端 ✓" : geminiKey ? "云端 & AI 已连接" : "云端已连接";
       const chipText = state === "synced" ? "已同步到 GitHub 云端 ✓" : "云端自动同步已开启";
       [goalChip, checkChip].forEach((c) => {
         if (c) {
@@ -194,15 +199,21 @@
           c.classList.add("synced");
         }
       });
+      if (settingsBadge) {
+        settingsBadge.textContent = state === "synced" ? "已同步云端 ✓" : geminiKey ? "云端 & AI 已连接" : "云端已连接";
+        settingsBadge.classList.add("ok");
+      }
       if (clearGhBtn) clearGhBtn.classList.remove("hidden");
     }
 
     if (clearGeminiBtn) clearGeminiBtn.classList.toggle("hidden", !geminiKey);
 
+    const lastSync = getStorage(STORAGE_LAST_SYNC_KEY, "尚未同步");
+    if (lastSyncEl) lastSyncEl.textContent = lastSync;
+
     const modalStatus = $("#cloud-modal-status");
     if (modalStatus) {
       const { repo, branch, path } = getRepoConfig();
-      const lastSync = getStorage(STORAGE_LAST_SYNC_KEY, "尚未同步");
       modalStatus.innerHTML = ghToken
         ? `<strong>状态：</strong>已连接 GitHub 云端（<code>${repo}@${branch}</code>）<br><strong>数据文件：</strong><code>${path}</code> · 最近同步：${lastSync}${detail ? `<br><span style="color:var(--err)">${detail}</span>` : ""}`
         : `<strong>状态：</strong>未连接云端（当前修改仅保存在本机浏览器）<br><strong>目标仓库：</strong><code>${repo}@${branch}</code>`;
@@ -219,13 +230,13 @@
     if (aiHint) {
       aiHint.innerHTML = geminiKey
         ? `模型：<code>${getGeminiModel()}</code>`
-        : `未配置 Gemini Key，<a href="#" id="quick-open-settings-link" style="color:var(--primary);font-weight:700;">点此去设置 →</a>`;
+        : `未配置 Gemini Key，<a href="#settings" id="quick-open-settings-link" style="color:var(--primary);font-weight:700;">去系统设置配置 →</a>`;
       const quickLink = $("#quick-open-settings-link");
       if (quickLink) {
         quickLink.addEventListener("click", (e) => {
           e.preventDefault();
           $("#meal-modal").classList.add("hidden");
-          openCloudModal();
+          switchPage("settings");
         });
       }
     }
@@ -257,7 +268,7 @@
     if (healthData) {
       healthData.meta = healthData.meta || {};
       healthData.meta.lastUpdated = formatNowTimestamp();
-      $("#last-updated-chip").textContent = `更新：${healthData.meta.lastUpdated}`;
+      if ($("#last-updated-chip")) $("#last-updated-chip").textContent = healthData.meta.lastUpdated;
     }
     saveLocalDataBackup();
     const token = getGitHubToken();
@@ -303,7 +314,7 @@
 
       healthData = remoteData;
       saveLocalDataBackup();
-      $("#last-updated-chip").textContent = `更新：${nowStr}`;
+      if ($("#last-updated-chip")) $("#last-updated-chip").textContent = nowStr;
       setStorage(STORAGE_LAST_SYNC_KEY, nowStr);
       updateCloudUI("synced");
       showToast("已同步到 GitHub 云端 ✓", "ok");
@@ -751,9 +762,6 @@
         ${deltaText}，${fatText}${timeText}${leanHint}
       </div>
     `;
-
-    $("#diet-active-goal-strip").innerHTML =
-      `当前生效目标：体重 <strong>${userGoals.targetWeightKg.toFixed(1)} kg</strong> · 体脂 <strong>${userGoals.targetBodyFatPct.toFixed(1)}%</strong> → 每日推荐 <strong>${targets.targetCalories} kcal</strong>（蛋白 ${targets.proteinG}g / 脂肪 ${targets.fatG}g / 碳水 ${targets.carbsG}g）`;
   }
 
   function renderAchievement(dayLog, totals, targets) {
@@ -936,6 +944,13 @@
         const mealKey = `${dayLog.date}:${meal.id}`;
         const isExpanded = expandedMealIds.has(mealKey);
         const ratingCls = meal.rating === "优秀" ? "ok" : meal.rating && meal.rating.includes("注意") ? "warn" : "muted";
+        const mPKcal = (Number(meal.protein) || 0) * 4;
+        const mFKcal = (Number(meal.fat) || 0) * 9;
+        const mCKcal = (Number(meal.carbs) || 0) * 4;
+        const mSum = mPKcal + mFKcal + mCKcal;
+        const mPPct = mSum > 0 ? round1((mPKcal / mSum) * 100) : 0;
+        const mFPct = mSum > 0 ? round1((mFKcal / mSum) * 100) : 0;
+        const mCPct = mSum > 0 ? round1(Math.max(0, 100 - mPPct - mFPct)) : 0;
         return `
           <article class="meal-card">
             <button class="meal-summary-btn" type="button" data-meal-key="${mealKey}" data-meal-idx="${idx}" aria-expanded="${isExpanded}">
@@ -954,7 +969,14 @@
                   <span>脂肪 ${Number(meal.fat).toFixed(1)}g</span>
                   <span>碳水 ${Number(meal.carbs).toFixed(1)}g</span>
                 </div>
-                <div class="meal-kcal">${Math.round(meal.calories)} kcal</div>
+                <div class="meal-kcal-col">
+                  <div class="meal-kcal">${Math.round(meal.calories)} kcal</div>
+                  <div class="meal-ratio-bar" title="本餐供能比：蛋白 ${mPPct}% · 脂肪 ${mFPct}% · 碳水 ${mCPct}%" aria-label="本餐供能比：蛋白 ${mPPct}%、脂肪 ${mFPct}%、碳水 ${mCPct}%">
+                    <div class="stacked-seg" style="width:${mPPct}%; background:var(--p-color)"></div>
+                    <div class="stacked-seg" style="width:${mFPct}%; background:var(--f-color)"></div>
+                    <div class="stacked-seg" style="width:${mCPct}%; background:var(--c-color)"></div>
+                  </div>
+                </div>
                 <span class="meal-chevron" aria-hidden="true">▾</span>
               </div>
             </button>
@@ -1921,28 +1943,24 @@
     });
   }
 
-  function openCloudModal() {
-    $("#github-token-input").value = getGitHubToken();
-    $("#gemini-key-input").value = getGeminiKey();
+  function populateSettingsInputs() {
+    const ghInp = $("#github-token-input");
+    const gmInp = $("#gemini-key-input");
+    if (ghInp) ghInp.value = getGitHubToken();
+    if (gmInp) gmInp.value = getGeminiKey();
     const curModel = getGeminiModel();
     const knownModels = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"];
     if (knownModels.includes(curModel)) {
-      $("#gemini-model-select").value = curModel;
-      $("#gemini-custom-model").value = "";
-    } else {
+      if ($("#gemini-model-select")) $("#gemini-model-select").value = curModel;
+      if ($("#gemini-custom-model")) $("#gemini-custom-model").value = "";
+    } else if ($("#gemini-custom-model")) {
       $("#gemini-custom-model").value = curModel;
     }
     updateCloudUI(getGitHubToken() ? "connected" : "idle");
-    $("#cloud-modal").classList.remove("hidden");
   }
 
-  function bindCloudModal() {
-    const modal = $("#cloud-modal");
-    $("#cloud-sync-btn").addEventListener("click", openCloudModal);
-    $("#close-cloud-modal").addEventListener("click", () => modal.classList.add("hidden"));
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) modal.classList.add("hidden");
-    });
+  function bindCloudSettings() {
+    populateSettingsInputs();
 
     $("#save-token-btn").addEventListener("click", async () => {
       const val = $("#github-token-input").value.trim();
@@ -2043,12 +2061,15 @@
 
   // ==================== NAVIGATION & INIT ====================
   function switchPage(pageName, updateHash = true) {
-    const valid = ["body", "diet", "health"];
+    const valid = ["body", "diet", "health", "settings"];
     const targetPage = valid.includes(pageName) ? pageName : "body";
     $$(".page-view").forEach((el) => el.classList.toggle("active", el.id === `page-${targetPage}`));
     $$(".desktop-nav [data-page], .bottom-nav [data-page]").forEach((btn) =>
       btn.classList.toggle("active", btn.getAttribute("data-page") === targetPage)
     );
+    if (targetPage === "settings") {
+      populateSettingsInputs();
+    }
     if (updateHash && window.location.hash !== `#${targetPage}`) {
       history.replaceState(null, "", `#${targetPage}`);
     }
@@ -2083,7 +2104,8 @@
     healthData = data;
     $("#app-title").textContent = healthData.meta.title;
     $("#app-subtitle").textContent = healthData.meta.subtitle;
-    $("#last-updated-chip").textContent = `更新：${healthData.meta.lastUpdated}`;
+    if ($("#last-updated-chip")) $("#last-updated-chip").textContent = healthData.meta.lastUpdated || "--";
+    if ($("#data-version-chip")) $("#data-version-chip").textContent = healthData.meta.version || "--";
 
     userGoals = loadSavedGoals(healthData.profile.defaultGoals, preferRemoteState);
     savedChecks = loadSavedChecks(healthData.medicalReport.followUpChecklist, preferRemoteState);
@@ -2105,7 +2127,7 @@
     bindFilters();
     bindGoalControls();
     bindCalendarControls();
-    bindCloudModal();
+    bindCloudSettings();
     bindMealModal();
     bindWeightModal();
 

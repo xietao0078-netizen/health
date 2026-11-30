@@ -38,16 +38,10 @@
             <span>体检与健康</span>
             <span class="nav-dot" id="hp-alert-dot" title="有优先关注项"></span>
           </button>
+          <button class="nav-pill" data-page="settings" type="button">
+            <span>系统设置</span>
+          </button>
         </nav>
-
-        <button class="cloud-btn" id="cloud-sync-btn" type="button" title="配置 GitHub 云端同步与 Gemini AI">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
-          </svg>
-          <span id="cloud-sync-label">云端与 AI 设置</span>
-        </button>
-
-        <div class="sync-chip" id="last-updated-chip">更新：加载中…</div>
       </div>
     </header>
 
@@ -151,12 +145,6 @@
 
     <!-- ==================== PAGE 2: 今日饮食与营养达成 ==================== -->
     <main id="page-diet" class="page-view" aria-label="今日饮食与营养达成">
-      <!-- Compact Active Goal Banner -->
-      <div class="goal-strip">
-        <div class="goal-strip-text" id="diet-active-goal-strip">当前目标：加载中…</div>
-        <button class="btn-ghost" data-page="body" type="button">调整目标 →</button>
-      </div>
-
       <!-- 1. Today's Nutrition Achievement Dashboard -->
       <section class="card">
         <div class="card-head">
@@ -327,6 +315,112 @@
 
       <!-- 5. Apple Health Sync Status Card -->
       <section class="card apple-health-card" id="apple-health-card"></section>
+    </main>
+
+    <!-- ==================== PAGE 4: 系统设置 ==================== -->
+    <main id="page-settings" class="page-view" aria-label="系统设置">
+      <!-- 1. Data Update & Version Info -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>数据更新与系统信息</h2>
+            <p class="section-desc">查看当前健康知识库的数据更新时间、版本号与连接状态</p>
+          </div>
+          <span class="pill-tag muted" id="settings-cloud-badge">仅本机保存</span>
+        </div>
+        <div class="settings-meta-grid">
+          <div class="settings-meta-tile">
+            <span class="lbl">数据最后更新</span>
+            <strong class="val" id="last-updated-chip">加载中…</strong>
+          </div>
+          <div class="settings-meta-tile">
+            <span class="lbl">当前页面版本</span>
+            <strong class="val" id="data-version-chip">--</strong>
+          </div>
+          <div class="settings-meta-tile">
+            <span class="lbl">最近网页云端同步</span>
+            <strong class="val" id="settings-last-sync-val">尚未同步</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. GitHub Cloud Sync -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>1. GitHub 云端双向同步</h2>
+            <p class="section-desc">填写目标、记录饮食/体重或勾选复查清单时，自动直接写回你的 GitHub 仓库（Token 仅保存在当前浏览器本地）</p>
+          </div>
+        </div>
+        <div class="modal-status-box" id="cloud-modal-status"></div>
+
+        <div class="modal-form">
+          <label for="github-token-input">GitHub Fine-grained Token</label>
+          <input id="github-token-input" type="password" placeholder="粘贴 github_pat_... 令牌" autocomplete="off" />
+
+          <div class="modal-btn-row">
+            <button class="btn-primary" id="save-token-btn" type="button">验证并开启云端同步</button>
+            <button class="btn-ghost" id="pull-cloud-btn" type="button">立即拉取云端</button>
+            <button class="btn-ghost" id="push-cloud-btn" type="button">立即上传</button>
+            <button class="btn-danger-ghost hidden" id="clear-token-btn" type="button">断开 GitHub</button>
+          </div>
+        </div>
+
+        <details class="modal-guide">
+          <summary>如何获取最小权限 GitHub Token（约 30 秒，仅限 health 单仓库）</summary>
+          <ol>
+            <li>前往 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub Fine-grained Token 创建页</a>。</li>
+            <li><strong>Repository access</strong> 选 <strong>Only select repositories</strong> → 只勾选 <code>health</code>。</li>
+            <li><strong>Repository permissions → Contents</strong> 设为 <strong>Read and write</strong>（其余默认 No access）。</li>
+            <li>点击 <strong>Generate token</strong> 复制并粘贴到上方输入框即可。</li>
+          </ol>
+        </details>
+      </section>
+
+      <!-- 3. Gemini Vision AI -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>2. Gemini AI 拍照识图配置</h2>
+            <p class="section-desc">免费层即可满足日常三餐识图估算，密钥仅保存在当前浏览器本地，照片不会上传至仓库</p>
+          </div>
+        </div>
+        <div class="modal-status-box" id="gemini-modal-status"></div>
+
+        <div class="modal-form">
+          <label for="gemini-key-input">Gemini API Key（AIza...）</label>
+          <input id="gemini-key-input" type="password" placeholder="粘贴 Google AI Studio 生成的 AIza... 密钥" autocomplete="off" />
+
+          <div class="form-grid-2">
+            <div class="field-box">
+              <label for="gemini-model-select">识别模型</label>
+              <select id="gemini-model-select">
+                <option value="gemini-2.5-flash">gemini-2.5-flash（推荐）</option>
+                <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite（更快）</option>
+                <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+              </select>
+            </div>
+            <div class="field-box">
+              <label for="gemini-custom-model">自定义模型名（可选）</label>
+              <input id="gemini-custom-model" type="text" placeholder="留空使用左侧选项" />
+            </div>
+          </div>
+
+          <div class="modal-btn-row">
+            <button class="btn-primary" id="save-gemini-btn" type="button">测试并保存 Gemini Key</button>
+            <button class="btn-danger-ghost hidden" id="clear-gemini-btn" type="button">清除 Key</button>
+          </div>
+        </div>
+
+        <details class="modal-guide">
+          <summary>如何免费获取 Gemini API Key（约 20 秒，无需信用卡）</summary>
+          <ol>
+            <li>打开 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio API Key 页面</a> 并登录 Google 账号。</li>
+            <li>点击 <strong>Create API key</strong>，复制 <code>AIza...</code> 开头的密钥。</li>
+            <li>粘贴到上方输入框并点「测试并保存 Gemini Key」即可在手机端拍照自动算热量。</li>
+          </ol>
+        </details>
+      </section>
     </main>
 
     <footer class="app-footer">
@@ -535,88 +629,7 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL 3: GitHub 云端与 Gemini AI 设置 ==================== -->
-  <div id="cloud-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cloud-modal-title">
-    <div class="modal-card">
-      <div class="modal-head">
-        <div>
-          <h2 id="cloud-modal-title">云端同步与 Gemini AI 设置</h2>
-          <p class="section-desc">密钥全部仅保存在你当前浏览器本地，不会上传到任何仓库</p>
-        </div>
-        <button class="icon-close-btn" id="close-cloud-modal" type="button" aria-label="关闭">✕</button>
-      </div>
-
-      <!-- Section A: GitHub Cloud Sync -->
-      <div class="settings-section">
-        <h3 class="settings-title">1. GitHub 云端双向同步</h3>
-        <div class="modal-status-box" id="cloud-modal-status"></div>
-
-        <div class="modal-form">
-          <label for="github-token-input">GitHub Fine-grained Token</label>
-          <input id="github-token-input" type="password" placeholder="粘贴 github_pat_... 令牌" autocomplete="off" />
-
-          <div class="modal-btn-row">
-            <button class="btn-primary" id="save-token-btn" type="button">验证并开启云端同步</button>
-            <button class="btn-ghost" id="pull-cloud-btn" type="button">立即拉取云端</button>
-            <button class="btn-ghost" id="push-cloud-btn" type="button">立即上传</button>
-            <button class="btn-danger-ghost hidden" id="clear-token-btn" type="button">断开 GitHub</button>
-          </div>
-        </div>
-
-        <details class="modal-guide">
-          <summary>如何获取最小权限 GitHub Token（约 30 秒，仅限 health 单仓库）</summary>
-          <ol>
-            <li>前往 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub Fine-grained Token 创建页</a>。</li>
-            <li><strong>Repository access</strong> 选 <strong>Only select repositories</strong> → 只勾选 <code>health</code>。</li>
-            <li><strong>Repository permissions → Contents</strong> 设为 <strong>Read and write</strong>（其余默认 No access）。</li>
-            <li>点击 <strong>Generate token</strong> 复制并粘贴到上方输入框即可。</li>
-          </ol>
-        </details>
-      </div>
-
-      <!-- Section B: Gemini Vision AI -->
-      <div class="settings-section" style="margin-top:16px;">
-        <h3 class="settings-title">2. Gemini AI 拍照识图配置（免费层可用）</h3>
-        <div class="modal-status-box" id="gemini-modal-status"></div>
-
-        <div class="modal-form">
-          <label for="gemini-key-input">Gemini API Key（AIza...）</label>
-          <input id="gemini-key-input" type="password" placeholder="粘贴 Google AI Studio 生成的 AIza... 密钥" autocomplete="off" />
-
-          <div class="form-grid-2">
-            <div class="field-box">
-              <label for="gemini-model-select">识别模型</label>
-              <select id="gemini-model-select">
-                <option value="gemini-2.5-flash">gemini-2.5-flash（推荐）</option>
-                <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite（更快）</option>
-                <option value="gemini-2.0-flash">gemini-2.0-flash</option>
-              </select>
-            </div>
-            <div class="field-box">
-              <label for="gemini-custom-model">自定义模型名（可选）</label>
-              <input id="gemini-custom-model" type="text" placeholder="留空使用左侧选项" />
-            </div>
-          </div>
-
-          <div class="modal-btn-row">
-            <button class="btn-primary" id="save-gemini-btn" type="button">测试并保存 Gemini Key</button>
-            <button class="btn-danger-ghost hidden" id="clear-gemini-btn" type="button">清除 Key</button>
-          </div>
-        </div>
-
-        <details class="modal-guide">
-          <summary>如何免费获取 Gemini API Key（约 20 秒，无需信用卡）</summary>
-          <ol>
-            <li>打开 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio API Key 页面</a> 并登录 Google 账号。</li>
-            <li>点击 <strong>Create API key</strong>，复制 <code>AIza...</code> 开头的密钥。</li>
-            <li>粘贴到上方输入框并点「测试并保存 Gemini Key」即可在手机端拍照自动算热量。</li>
-          </ol>
-        </details>
-      </div>
-    </div>
-  </div>
-
-  <!-- Mobile Bottom Navigation Bar (3 Tabs) -->
+  <!-- Mobile Bottom Navigation Bar (4 Tabs) -->
   <nav class="bottom-nav" aria-label="移动端主导航">
     <button class="bottom-nav-btn active" data-page="body" type="button">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -635,6 +648,12 @@
         <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
       </svg>
       <span>体检与健康</span>
+    </button>
+    <button class="bottom-nav-btn" data-page="settings" type="button">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+      </svg>
+      <span>系统设置</span>
     </button>
   </nav>
 
