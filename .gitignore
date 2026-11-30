@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+Thumbs.db
+
+# 隐私保护：原始体检 PDF 报告、待归档中转文件与本地同步日志不推送到公开仓库
+reports/**/*.pdf
+reports/*.pdf
+inbox/
+scripts/sync_icloud.log
+metrics/apple_health/*.xml
+metrics/apple_health/*.zip

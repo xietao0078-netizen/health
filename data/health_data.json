@@ -1,0 +1,323 @@
+{
+  "meta": {
+    "title": "XT 个人健康与营养仪表盘",
+    "subtitle": "日常饮食追踪 · 目标热量测算 · 体检指标随访",
+    "lastUpdated": "2026-11-30 13:00",
+    "version": "v1.0"
+  },
+  "profile": {
+    "alias": "XT",
+    "sex": "male",
+    "age": 34,
+    "heightCm": 176,
+    "heightUpdatedAt": "2026-07-16",
+    "familyHistory": "母患高血压",
+    "lifestyle": "无吸烟史 · 无饮酒史 · 无药物过敏史",
+    "defaultGoals": {
+      "targetWeightKg": 75.0,
+      "targetBodyFatPct": 17.0,
+      "activityLevel": 1.25,
+      "paceDeficit": 400
+    }
+  },
+  "bodyMetrics": {
+    "latest": {
+      "weightKg": {
+        "value": 82.0,
+        "unit": "kg",
+        "updatedAt": "2026-11-30",
+        "source": "自测更新",
+        "baselineValue": 85.0,
+        "baselineDate": "2026-07-16"
+      },
+      "bodyFatPct": {
+        "value": 24.1,
+        "unit": "%",
+        "updatedAt": "2026-07-16",
+        "source": "体检体成分测定",
+        "note": "85.0 kg 时实测，减重 3 kg 后推算当前约 21.5%～22.5%"
+      },
+      "skeletalMuscleKg": {
+        "value": 36.8,
+        "unit": "kg",
+        "updatedAt": "2026-07-16",
+        "source": "体检体成分测定",
+        "note": "骨骼肌指数 8.8，肌肉底子良好"
+      },
+      "visceralFatLevel": {
+        "value": 8,
+        "unit": "级",
+        "updatedAt": "2026-07-16",
+        "source": "体检体成分测定",
+        "note": "脂肪分布偏向躯干"
+      },
+      "waistCm": {
+        "value": 89,
+        "unit": "cm",
+        "updatedAt": "2026-07-16",
+        "source": "体检一般检查",
+        "note": "接近男性腹型肥胖临界值 90 cm"
+      },
+      "hipCm": {
+        "value": 107,
+        "unit": "cm",
+        "updatedAt": "2026-07-16",
+        "source": "体检一般检查"
+      },
+      "bmrKcal": {
+        "value": 1768,
+        "unit": "kcal",
+        "updatedAt": "2026-07-16",
+        "source": "体检体成分测定",
+        "measuredWeightKg": 85.0
+      }
+    },
+    "weightHistory": [
+      {
+        "date": "2026-07-16",
+        "weightKg": 85.0,
+        "bodyFatPct": 24.1,
+        "bmi": 27.44,
+        "note": "年度体检基线"
+      },
+      {
+        "date": "2026-11-30",
+        "weightKg": 82.0,
+        "bodyFatPct": null,
+        "bmi": 26.47,
+        "note": "当前体重（较体检减重 3.0 kg）"
+      }
+    ]
+  },
+  "dietLogs": [
+    {
+      "date": "2026-11-30",
+      "weekday": "周一",
+      "updatedAt": "2026-11-30 12:58",
+      "meals": [
+        {
+          "id": "breakfast",
+          "type": "早餐",
+          "time": "09:15",
+          "title": "鸡胸肉煎蛋彩椒恰巴塔三明治",
+          "calories": 559,
+          "protein": 52.3,
+          "fat": 19.4,
+          "carbs": 43.8,
+          "fiber": 3.1,
+          "rating": "优秀",
+          "comment": "高优质蛋白（52.3g）、无油无糖干净碳水、橄榄油优质脂肪，非常契合减脂保肌与改善血脂/脂肪肝方向。",
+          "items": [
+            { "name": "盒马烘焙原味恰巴塔", "portion": "80g（无油无糖）", "calories": 196, "protein": 6.8, "fat": 1.0, "carbs": 40.0, "fiber": 2.0 },
+            { "name": "白羽鸡胸肉（生重）", "portion": "170g（850g/10片×2）", "calories": 184, "protein": 38.3, "fat": 3.4, "carbs": 0.0, "fiber": 0.0 },
+            { "name": "煎蛋（不含油）", "portion": "1个（约52g）", "calories": 72, "protein": 6.6, "fat": 4.9, "carbs": 0.4, "fiber": 0.0 },
+            { "name": "彩椒丝（青红黄）", "portion": "约60g", "calories": 17, "protein": 0.6, "fat": 0.1, "carbs": 3.4, "fiber": 1.1 },
+            { "name": "特级初榨橄榄油", "portion": "约10g（估算8~12g）", "calories": 90, "protein": 0.0, "fat": 10.0, "carbs": 0.0, "fiber": 0.0 },
+            { "name": "盐、黑胡椒", "portion": "少量", "calories": 0, "protein": 0.0, "fat": 0.0, "carbs": 0.0, "fiber": 0.0 }
+          ]
+        },
+        {
+          "id": "lunch",
+          "type": "午餐",
+          "time": "12:55",
+          "title": "乐山粉蒸牛肉咔饼 + 牛肉豆腐脑",
+          "calories": 739,
+          "protein": 42.5,
+          "fat": 31.6,
+          "carbs": 71.2,
+          "fiber": 4.6,
+          "rating": "偏油注意",
+          "comment": "蛋白质表现不错（牛肉+豆花 42.5g），但粉蒸肉红油和油炸花生/酥豆贡献了较高隐形油脂与钠，蔬菜和膳食纤维偏少。如勾芡汤未喝完可少算约 35 kcal。",
+          "items": [
+            { "name": "薄发面咔饼皮", "portion": "约55g", "calories": 130, "protein": 4.4, "fat": 0.7, "carbs": 26.5, "fiber": 1.1 },
+            { "name": "咔饼内粉蒸牛肉（含米粉红油）", "portion": "约55g", "calories": 154, "protein": 10.5, "fat": 8.0, "carbs": 10.0, "fiber": 0.3 },
+            { "name": "咔饼香菜", "portion": "约10g", "calories": 2, "protein": 0.2, "fat": 0.0, "carbs": 0.4, "fiber": 0.3 },
+            { "name": "嫩豆腐脑（豆花）", "portion": "约160g", "calories": 71, "protein": 7.5, "fat": 3.0, "carbs": 3.5, "fiber": 0.5 },
+            { "name": "勾芡汤底（淀粉+少许红油）", "portion": "约160ml", "calories": 73, "protein": 0.1, "fat": 2.6, "carbs": 12.2, "fiber": 0.0 },
+            { "name": "粉蒸牛肉浇头（含米粉油脂）", "portion": "约75g", "calories": 190, "protein": 14.4, "fat": 8.7, "carbs": 13.5, "fiber": 0.4 },
+            { "name": "油炸花生米", "portion": "约15g（约24颗）", "calories": 92, "protein": 3.6, "fat": 7.4, "carbs": 2.7, "fiber": 1.1 },
+            { "name": "油炸酥黄豆/脆豆", "portion": "约5g（约14颗）", "calories": 23, "protein": 1.5, "fat": 1.2, "carbs": 1.6, "fiber": 0.5 },
+            { "name": "芹菜碎/葱花/香菜", "portion": "约20g", "calories": 4, "protein": 0.3, "fat": 0.0, "carbs": 0.8, "fiber": 0.4 }
+          ]
+        }
+      ],
+      "curatedAdvice": [
+        {
+          "tag": "晚餐控油",
+          "tone": "warn",
+          "text": "午餐油炸花生与粉蒸肉油脂较高（单餐 31.6g 脂肪），晚餐务必选白灼、清蒸或少油快炒，保护肝脏并控制 LDL 胆固醇。"
+        },
+        {
+          "tag": "重点补纤维",
+          "tone": "info",
+          "text": "截至午餐膳食纤维仅 7.7g，晚餐建议安排 250～300g 深色绿叶菜/菌菇（如西兰花、菠菜、木耳、秋葵）+ 少量燕麦或杂粮，有助于结合胆汁酸降低 LDL。"
+        },
+        {
+          "tag": "蛋白收尾",
+          "tone": "ok",
+          "text": "早午餐已摄入 94.8g 优质蛋白，晚餐只需再补 120～150g 低脂蛋白（虾仁、清蒸鱼、鸡胸肉或卤瘦牛肉）即可轻松守住 36.8kg 骨骼肌。"
+        },
+        {
+          "tag": "护胃补水",
+          "tone": "muted",
+          "text": "午餐钠偏高且带辣油，下午记得足量饮水；幽门螺旋杆菌尚未根除，外食尽量避免额外重辣刺激胃黏膜。"
+        }
+      ]
+    }
+  ],
+  "medicalReport": {
+    "examDate": "2026-07-16",
+    "institution": "华西医院健康管理中心",
+    "summary": "核心脏器功能与血管基础非常健康（血压、血糖、HbA1c、肝功、肾功、尿酸、甲功、血管硬化与脑血流、肝脏硬度均正常）。当前核心关注两条主线：① 幽门螺旋杆菌阳性待根除；② 高度可逆的代谢组合（中度脂肪肝 + HDL偏低/LDL略高 + 超重/躯干体脂偏高）。",
+    "abnormalItems": [
+      {
+        "priority": "high",
+        "priorityLabel": "优先处理",
+        "name": "幽门螺旋杆菌阳性（13C呼气试验）",
+        "value": "DOB 13.04（阳性 +）",
+        "reference": "阴性",
+        "status": "尚未治疗",
+        "category": "消化内科",
+        "detail": "提示消化道存在幽门螺旋杆菌感染，可能引起慢性活动性胃炎或消化性溃疡。",
+        "action": "尽快挂消化内科完成规范根除治疗（通常 14 天四联方案），停药满 1 个月后复查 13C 呼气试验确认转阴。"
+      },
+      {
+        "priority": "medium",
+        "priorityLabel": "核心干预",
+        "name": "脂肪肝（中度）",
+        "value": "CAP 285 dB/m",
+        "reference": "正常无脂肪变",
+        "status": "减重干预中（已减 3kg）",
+        "category": "肝脏代谢",
+        "detail": "好消息：肝硬度 E=6.6 kPa 正常（无明显纤维化），肝功能全部正常（ALT 15 / AST 16 / GGT 17），处于完全可逆期。",
+        "action": "稳步减重 5%～10%（约 4～8 kg）、控油控精制糖、规律有氧；建议 2027 年 1 月复查肝脏弹性定量或彩超。"
+      },
+      {
+        "priority": "medium",
+        "priorityLabel": "核心干预",
+        "name": "血脂异常（HDL低 / LDL略高）",
+        "value": "HDL 0.81 ↓ · LDL 3.52 ↑ · 非HDL 4.20 ↑",
+        "reference": "HDL >1.00 · LDL <3.40 · 非HDL <4.10 mmol/L",
+        "status": "生活方式干预中",
+        "category": "心血管代谢",
+        "detail": "甘油三酯（1.18）正常，总胆固醇（5.01）正常高值。主要表现为“好胆固醇”偏低、“坏胆固醇”轻度超标。",
+        "action": "减少饱和脂肪与油炸食物、增加燕麦/豆类/蔬菜可溶性纤维，配合每周 ≥150 分钟中等强度有氧拉升 HDL；3～6 个月复查血脂。"
+      },
+      {
+        "priority": "low",
+        "priorityLabel": "定期随访",
+        "name": "前列腺抗原百分比降低 & 钙化灶",
+        "value": "FPSA/TPSA 15.31% ↓（TPSA 0.614 正常）",
+        "reference": "25.00–100.00%（TPSA <4.000）",
+        "status": "年度随访",
+        "category": "泌尿外科",
+        "detail": "总 PSA（0.614）与游离 PSA（0.094）均远低于警戒线；该比值主要用于总 PSA 4～10 灰区鉴别，在 34 岁极低总 PSA 下意义有限，钙化灶多为良性陈旧表现。",
+        "action": "年度常规复查 PSA 系列即可，如有排尿不适再去泌尿外科咨询。"
+      },
+      {
+        "priority": "low",
+        "priorityLabel": "定期随访",
+        "name": "甲状腺左侧叶微小结节",
+        "value": "数个 2–4 mm 无/弱回声结节",
+        "reference": "无异常",
+        "status": "年度随访",
+        "category": "甲状腺",
+        "detail": "边界较清、形态规则、无明显血流信号，颈部淋巴结未见异常，且甲功七项（TSH/FT3/FT4/抗体）全部正常。",
+        "action": "每年复查一次甲状腺彩超随访观察即可。"
+      },
+      {
+        "priority": "low",
+        "priorityLabel": "定期随访",
+        "name": "肝囊肿（右肝）",
+        "value": "较大约 0.9 cm",
+        "reference": "无异常",
+        "status": "年度随访",
+        "category": "肝胆",
+        "detail": "常见先天性良性水囊结构，边界清、无血流，不影响肝功能（通常直径 >5cm 才考虑处理）。",
+        "action": "每年随腹部彩超复查观察大小变化。"
+      },
+      {
+        "priority": "low",
+        "priorityLabel": "复查观察",
+        "name": "血清无机磷轻度降低",
+        "value": "0.76 mmol/L ↓",
+        "reference": "0.85–1.51 mmol/L",
+        "status": "待复查",
+        "category": "电解质/内分泌",
+        "detail": "血钙（2.29）、血镁（0.89）正常，单次轻度偏低可能与饮食或维生素 D 水平有关。",
+        "action": "下次抽血复查血磷（可顺带查 25-羟维生素 D），若持续降低再看内分泌科。"
+      },
+      {
+        "priority": "low",
+        "priorityLabel": "随访观察",
+        "name": "α2-球蛋白偏低 / 尿比重略高 / 窦性心律不齐",
+        "value": "α2 5.0% ↓ · 尿比重 1.031 ↑ · 正常心电图",
+        "reference": "α2 7.1–11.8% · 尿比重 ≤1.030",
+        "status": "日常注意",
+        "category": "常规项",
+        "detail": "蛋白电泳未见 M 蛋白；尿比重仅高 0.001 属空腹未饮水浓缩；窦性心律不齐为呼吸性生理节律，均无临床大碍。",
+        "action": "保持日常足量饮水（1.8～2.2 L/天），常规随访即可。"
+      }
+    ],
+    "normalHighlights": [
+      { "name": "血压", "value": "110 / 73 mmHg", "note": "理想水平（母患高血压，继续保持）" },
+      { "name": "空腹血糖", "value": "4.9 mmol/L", "note": "参考 3.90–6.10" },
+      { "name": "糖化血红蛋白", "value": "5.4 %", "note": "近 3 个月平均血糖优秀" },
+      { "name": "肝功能酶谱", "value": "ALT 15 · AST 16 · GGT 17", "note": "全部处于理想低值" },
+      { "name": "肝脏硬度 (E)", "value": "6.6 kPa", "note": "无肝纤维化，脂肪肝完全可逆" },
+      { "name": "肾功能 eGFR", "value": "105.4", "note": "肌酐 83.1 μmol/L 正常" },
+      { "name": "血尿酸", "value": "340 μmol/L", "note": "参考 202–417，正常" },
+      { "name": "甘油三酯", "value": "1.18 mmol/L", "note": "参考 0.29–1.70，正常" },
+      { "name": "血管弹性 & 脑血流", "value": "baPWV / ABI / TCD 正常", "note": "无创动脉硬化检查全部正常" },
+      { "name": "甲状腺功能七项", "value": "TSH 1.98 · 抗体阴性", "note": "分泌功能完全正常" },
+      { "name": "同型半胱氨酸", "value": "10.6 μmol/L", "note": "参考 <15.0，正常" },
+      { "name": "常规肿瘤标志物", "value": "AFP / CEA / CA19-9 等全阴", "note": "全部正常" }
+    ],
+    "followUpChecklist": [
+      { "id": "hp-treat", "priority": "high", "due": "近期优先", "title": "消化内科就诊：根除幽门螺旋杆菌（14天规范方案）", "done": false },
+      { "id": "hp-recheck", "priority": "high", "due": "停药满 1 个月", "title": "复查 13C 尿素呼气试验，确认 HP 转阴", "done": false },
+      { "id": "lipid-liver", "priority": "medium", "due": "2027-01（体检半年）", "title": "复查血脂四项 + 肝功 + 肝脏脂肪变定量/彩超", "done": false },
+      { "id": "phos-vitd", "priority": "low", "due": "下次抽血顺带", "title": "复查血清无机磷（建议同时测 25-羟维生素 D）", "done": false },
+      { "id": "annual-us", "priority": "low", "due": "2027-07（年度体检）", "title": "年度复查甲状腺彩超、肝胆彩超、前列腺 PSA 与体成分", "done": false }
+    ],
+    "nonDietRecommendations": [
+      {
+        "title": "有氧运动处方（升 HDL + 消内脏脂肪核心）",
+        "badge": "每周 150～210 分钟",
+        "points": [
+          "每周 4～5 次中等强度有氧（快走、慢跑、骑行、椭圆机或游泳），每次 35～45 分钟，心率控制在 125～145 bpm 左右。",
+          "规律有氧是目前非药物手段中提高 HDL-C（好胆固醇）和清除肝脏脂肪最有效的方法。"
+        ]
+      },
+      {
+        "title": "抗阻力量训练（守住 36.8 kg 骨骼肌）",
+        "badge": "每周 2～3 次",
+        "points": [
+          "每次 30～45 分钟大肌群复合动作（深蹲、硬拉/臀桥、俯卧撑/卧推、划船/引体），保护基础代谢不随减重下滑。",
+          "配合每日高蛋白饮食，可将减重后的体脂率稳步压入 15%～18% 区间。"
+        ]
+      },
+      {
+        "title": "护胃与防交叉感染（HP 根除前后）",
+        "badge": "消化健康",
+        "points": [
+          "幽门螺旋杆菌根除前尽量规律三餐、减少过辣/过烫/空腹浓咖啡刺激。",
+          "家庭聚餐建议分餐或使用公筷，根除成功后能显著降低再次感染风险。"
+        ]
+      },
+      {
+        "title": "饮水、睡眠与血压预防",
+        "badge": "日常习惯",
+        "points": [
+          "每日饮水 1800～2200 ml（改善晨起尿液浓缩，外食偏咸后及时补水排钠）。",
+          "保持 7～8 小时规律睡眠；因有母亲高血压家族史，持续控盐控腰围（目标腰围 <85 cm）长期收益极大。"
+        ]
+      }
+    ]
+  },
+  "appleHealth": {
+    "connected": false,
+    "lastSyncAt": null,
+    "note": "完成 macOS 自动同步授权并配置 iPhone 导出后，步数、静息/活动消耗与睡眠数据将自动汇总显示于此。"
+  }
+}
