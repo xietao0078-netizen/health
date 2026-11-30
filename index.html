@@ -40,11 +40,11 @@
           </button>
         </nav>
 
-        <button class="cloud-btn" id="cloud-sync-btn" type="button" title="配置 GitHub 云端同步">
+        <button class="cloud-btn" id="cloud-sync-btn" type="button" title="配置 GitHub 云端同步与 Gemini AI">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
           </svg>
-          <span id="cloud-sync-label">开启云端同步</span>
+          <span id="cloud-sync-label">云端与 AI 设置</span>
         </button>
 
         <div class="sync-chip" id="last-updated-chip">更新：加载中…</div>
@@ -64,7 +64,10 @@
             <h2>当前身体指标</h2>
             <p class="section-desc">年龄依据出生日期自动更新，其余指标均标注最新实测或更新日期</p>
           </div>
-          <span class="pill-tag ok" id="weight-delta-badge">较体检基线 --</span>
+          <div class="card-head-actions">
+            <span class="pill-tag ok" id="weight-delta-badge">较体检基线 --</span>
+            <button class="btn-primary btn-sm" id="open-weight-modal-btn" type="button">+ 记录体重</button>
+          </div>
         </div>
         <div class="metrics-grid" id="body-metrics-grid"></div>
       </section>
@@ -161,9 +164,12 @@
             <h2>当日营养摄入与达成进度</h2>
             <p class="section-desc" id="diet-date-meta">实时对照你在「身体与目标」页设定的每日推荐值</p>
           </div>
-          <div class="date-picker-wrap">
-            <label for="diet-date-select" class="sr-only">选择日期</label>
-            <select id="diet-date-select"></select>
+          <div class="card-head-actions">
+            <div class="date-picker-wrap">
+              <label for="diet-date-select" class="sr-only">选择日期</label>
+              <select id="diet-date-select"></select>
+            </div>
+            <button class="btn-primary btn-sm" id="open-meal-modal-btn" type="button">📷 拍照 / 记一餐</button>
           </div>
         </div>
 
@@ -295,41 +301,285 @@
     </footer>
   </div>
 
-  <!-- Cloud Sync Modal -->
+  <!-- ==================== MODAL 1: 拍照识图 / 手动记一餐 ==================== -->
+  <div id="meal-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="meal-modal-title">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <div>
+          <h2 id="meal-modal-title">记录一餐</h2>
+          <p class="section-desc">手机拍照经 Gemini AI 自动估算营养（图片不上传公开仓库），也可手动快速录入</p>
+        </div>
+        <button class="icon-close-btn" id="close-meal-modal" type="button" aria-label="关闭">✕</button>
+      </div>
+
+      <div class="modal-tabs" role="tablist">
+        <button class="modal-tab active" data-meal-tab="ai" type="button">📷 拍照 / 相册 AI 识图</button>
+        <button class="modal-tab" data-meal-tab="manual" type="button">✏️ 手动快速记一笔</button>
+      </div>
+
+      <!-- Common Date / Meal Type / Time Row -->
+      <div class="form-grid-3">
+        <div class="field-box">
+          <label for="meal-date-input">日期</label>
+          <input id="meal-date-input" type="date" />
+        </div>
+        <div class="field-box">
+          <label for="meal-type-select">餐次</label>
+          <select id="meal-type-select">
+            <option value="早餐">早餐</option>
+            <option value="午餐">午餐</option>
+            <option value="晚餐">晚餐</option>
+            <option value="加餐">加餐 / 饮品</option>
+          </select>
+        </div>
+        <div class="field-box">
+          <label for="meal-time-input">时间</label>
+          <input id="meal-time-input" type="time" />
+        </div>
+      </div>
+
+      <!-- Tab 1: AI Photo Recognition -->
+      <div id="meal-tab-ai" class="meal-tab-pane">
+        <div class="photo-actions-row">
+          <label class="photo-pick-btn primary">
+            <span>📸 直接拍照</span>
+            <input id="camera-input" type="file" accept="image/*" capture="environment" class="sr-only" />
+          </label>
+          <label class="photo-pick-btn">
+            <span>🖼️ 从相册多选（最多5张）</span>
+            <input id="gallery-input" type="file" accept="image/*" multiple class="sr-only" />
+          </label>
+        </div>
+
+        <div id="photo-preview-strip" class="photo-preview-strip hidden"></div>
+
+        <div class="field-box" style="margin-top:10px;">
+          <label for="ai-meal-note">补充说明（可选：如配料重量、是否喝完汤、用了多少油）</label>
+          <textarea id="ai-meal-note" rows="2" placeholder="例如：白灼虾约150g，清炒西兰花少油，半碗杂粮饭约100g"></textarea>
+        </div>
+
+        <div class="ai-action-bar">
+          <button class="btn-primary" id="run-ai-analyze-btn" type="button">✨ 用 Gemini AI 识别热量与营养</button>
+          <span class="small-text muted" id="ai-key-status-hint"></span>
+        </div>
+
+        <!-- Editable AI Result Preview -->
+        <div id="ai-result-editor" class="ai-result-editor hidden">
+          <div class="editor-head">
+            <strong>识别结果（可直接修改任意数值，确认后入库）</strong>
+            <span class="pill-tag accent" id="ai-total-preview">0 kcal</span>
+          </div>
+
+          <div class="form-grid-2" style="margin-top:8px;">
+            <div class="field-box">
+              <label for="edit-meal-title">本餐标题</label>
+              <input id="edit-meal-title" type="text" placeholder="如：清蒸鲈鱼 + 西兰花 + 杂粮饭" />
+            </div>
+            <div class="field-box">
+              <label for="edit-meal-rating">本餐评价</label>
+              <select id="edit-meal-rating">
+                <option value="优秀">优秀</option>
+                <option value="良好">良好</option>
+                <option value="偏油注意">偏油注意</option>
+                <option value="偏高注意">偏高注意</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-box" style="margin-top:8px;">
+            <label for="edit-meal-comment">营养简评</label>
+            <textarea id="edit-meal-comment" rows="2"></textarea>
+          </div>
+
+          <div class="editor-items-head">
+            <span class="small-text"><strong>食材拆解明细</strong></span>
+            <button class="btn-ghost btn-xs" id="add-editor-item-btn" type="button">+ 添加一项</button>
+          </div>
+          <div id="editor-items-list" class="editor-items-list"></div>
+
+          <div class="modal-btn-row" style="margin-top:12px;">
+            <button class="btn-primary" id="save-ai-meal-btn" type="button">确认记入今日饮食并同步云端</button>
+            <button class="btn-ghost" id="retry-ai-analyze-btn" type="button">重新识别</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Manual Quick Entry -->
+      <div id="meal-tab-manual" class="meal-tab-pane hidden">
+        <div class="quick-presets">
+          <span class="small-text muted" style="width:100%;">常见一键填充：</span>
+          <button class="preset-chip" type="button" data-preset='{"title":"美式黑咖啡（无糖无奶）","portion":"1杯","calories":5,"protein":0.3,"fat":0,"carbs":0.8,"fiber":0,"rating":"优秀"}'>黑咖啡 5kcal</button>
+          <button class="preset-chip" type="button" data-preset='{"title":"无糖冰拿铁（中杯）","portion":"约350ml","calories":115,"protein":6.5,"fat":5.5,"carbs":9.5,"fiber":0,"rating":"良好"}'>无糖拿铁 115kcal</button>
+          <button class="preset-chip" type="button" data-preset='{"title":"水煮鸡蛋","portion":"1个（约52g）","calories":72,"protein":6.6,"fat":4.9,"carbs":0.4,"fiber":0,"rating":"优秀"}'>水煮蛋 72kcal</button>
+          <button class="preset-chip" type="button" data-preset='{"title":"纯牛奶（250ml）","portion":"1盒","calories":155,"protein":8.0,"fat":8.5,"carbs":11.5,"fiber":0,"rating":"良好"}'>纯牛奶 155kcal</button>
+          <button class="preset-chip" type="button" data-preset='{"title":"中等苹果","portion":"1个（约180g）","calories":94,"protein":0.5,"fat":0.3,"carbs":24.0,"fiber":4.0,"rating":"优秀"}'>苹果 94kcal</button>
+          <button class="preset-chip" type="button" data-preset='{"title":"即食燕麦片（冲泡）","portion":"40g干重","calories":152,"protein":5.6,"fat":2.8,"carbs":26.0,"fiber":4.2,"rating":"优秀"}'>燕麦 40g</button>
+        </div>
+
+        <div class="form-grid-2" style="margin-top:10px;">
+          <div class="field-box">
+            <label for="manual-title">食物名称</label>
+            <input id="manual-title" type="text" placeholder="例如：清蒸鱼 + 清炒油麦菜" />
+          </div>
+          <div class="field-box">
+            <label for="manual-portion">份量说明</label>
+            <input id="manual-portion" type="text" placeholder="例如：1份 / 约250g" />
+          </div>
+        </div>
+
+        <div class="form-grid-5" style="margin-top:8px;">
+          <div class="field-box">
+            <label for="manual-kcal">热量 kcal</label>
+            <input id="manual-kcal" type="number" min="0" step="1" value="0" />
+          </div>
+          <div class="field-box">
+            <label for="manual-p">蛋白 g</label>
+            <input id="manual-p" type="number" min="0" step="0.1" value="0" />
+          </div>
+          <div class="field-box">
+            <label for="manual-f">脂肪 g</label>
+            <input id="manual-f" type="number" min="0" step="0.1" value="0" />
+          </div>
+          <div class="field-box">
+            <label for="manual-c">碳水 g</label>
+            <input id="manual-c" type="number" min="0" step="0.1" value="0" />
+          </div>
+          <div class="field-box">
+            <label for="manual-fib">纤维 g</label>
+            <input id="manual-fib" type="number" min="0" step="0.1" value="0" />
+          </div>
+        </div>
+
+        <div class="field-box" style="margin-top:8px;">
+          <label for="manual-comment">备注 / 简评（可选）</label>
+          <input id="manual-comment" type="text" placeholder="例如：清淡低脂晚餐" />
+        </div>
+
+        <div class="modal-btn-row" style="margin-top:12px;">
+          <button class="btn-primary" id="save-manual-meal-btn" type="button">保存记录并同步云端</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: 记录体重/体脂 ==================== -->
+  <div id="weight-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="weight-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="weight-modal-title">记录最新体重 / 体成分</h2>
+          <p class="section-desc">更新后立即刷新 BMI 与趋势折线图，并同步到云端</p>
+        </div>
+        <button class="icon-close-btn" id="close-weight-modal" type="button" aria-label="关闭">✕</button>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="field-box">
+          <label for="log-weight-date">测量日期</label>
+          <input id="log-weight-date" type="date" />
+        </div>
+        <div class="field-box">
+          <label for="log-weight-val">体重 (kg) *</label>
+          <input id="log-weight-val" type="number" min="35" max="180" step="0.1" placeholder="如 81.5" />
+        </div>
+        <div class="field-box">
+          <label for="log-bf-val">体脂率 %（可选）</label>
+          <input id="log-bf-val" type="number" min="5" max="50" step="0.1" placeholder="留空保持上次" />
+        </div>
+        <div class="field-box">
+          <label for="log-waist-val">腰围 cm（可选）</label>
+          <input id="log-waist-val" type="number" min="50" max="150" step="0.5" placeholder="留空保持上次" />
+        </div>
+      </div>
+      <div class="field-box" style="margin-top:8px;">
+        <label for="log-weight-note">备注（可选）</label>
+        <input id="log-weight-note" type="text" placeholder="如：晨起空腹称重" />
+      </div>
+
+      <div class="modal-btn-row" style="margin-top:12px;">
+        <button class="btn-primary" id="save-weight-btn" type="button">保存体重并同步云端</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: GitHub 云端与 Gemini AI 设置 ==================== -->
   <div id="cloud-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cloud-modal-title">
     <div class="modal-card">
       <div class="modal-head">
         <div>
-          <h2 id="cloud-modal-title">GitHub 云端双向同步设置</h2>
-          <p class="section-desc">填写目标或勾选待办时，自动直接写回你的 GitHub 仓库，手机、电脑与 AI 助手实时保持一致</p>
+          <h2 id="cloud-modal-title">云端同步与 Gemini AI 设置</h2>
+          <p class="section-desc">密钥全部仅保存在你当前浏览器本地，不会上传到任何仓库</p>
         </div>
         <button class="icon-close-btn" id="close-cloud-modal" type="button" aria-label="关闭">✕</button>
       </div>
 
-      <div class="modal-status-box" id="cloud-modal-status"></div>
+      <!-- Section A: GitHub Cloud Sync -->
+      <div class="settings-section">
+        <h3 class="settings-title">1. GitHub 云端双向同步</h3>
+        <div class="modal-status-box" id="cloud-modal-status"></div>
 
-      <div class="modal-form">
-        <label for="github-token-input">GitHub Fine-grained Token（仅保存在当前浏览器本地，不会上传仓库）</label>
-        <input id="github-token-input" type="password" placeholder="粘贴 github_pat_... 令牌" autocomplete="off" />
+        <div class="modal-form">
+          <label for="github-token-input">GitHub Fine-grained Token</label>
+          <input id="github-token-input" type="password" placeholder="粘贴 github_pat_... 令牌" autocomplete="off" />
 
-        <div class="modal-btn-row">
-          <button class="btn-primary" id="save-token-btn" type="button">验证并开启云端同步</button>
-          <button class="btn-ghost" id="pull-cloud-btn" type="button">立即拉取云端</button>
-          <button class="btn-ghost" id="push-cloud-btn" type="button">立即同步上传</button>
-          <button class="btn-danger-ghost hidden" id="clear-token-btn" type="button">断开本机连接</button>
+          <div class="modal-btn-row">
+            <button class="btn-primary" id="save-token-btn" type="button">验证并开启云端同步</button>
+            <button class="btn-ghost" id="pull-cloud-btn" type="button">立即拉取云端</button>
+            <button class="btn-ghost" id="push-cloud-btn" type="button">立即上传</button>
+            <button class="btn-danger-ghost hidden" id="clear-token-btn" type="button">断开 GitHub</button>
+          </div>
         </div>
+
+        <details class="modal-guide">
+          <summary>如何获取最小权限 GitHub Token（约 30 秒，仅限 health 单仓库）</summary>
+          <ol>
+            <li>前往 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub Fine-grained Token 创建页</a>。</li>
+            <li><strong>Repository access</strong> 选 <strong>Only select repositories</strong> → 只勾选 <code>health</code>。</li>
+            <li><strong>Repository permissions → Contents</strong> 设为 <strong>Read and write</strong>（其余默认 No access）。</li>
+            <li>点击 <strong>Generate token</strong> 复制并粘贴到上方输入框即可。</li>
+          </ol>
+        </details>
       </div>
 
-      <details class="modal-guide">
-        <summary>如何获取最小权限的 GitHub Token（约 30 秒，仅限 health 单仓库）</summary>
-        <ol>
-          <li>点击前往 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub Fine-grained Token 创建页</a>。</li>
-          <li><strong>Token name</strong> 填 <code>health-web-sync</code>，<strong>Expiration</strong> 可选 1 年或自定义。</li>
-          <li><strong>Repository access</strong> 务必选 <strong>Only select repositories</strong>，仅勾选 <code>health</code>。</li>
-          <li>展开 <strong>Repository permissions</strong>，把 <strong>Contents</strong> 设为 <strong>Read and write</strong>（其他全部保持 No access）。</li>
-          <li>点击底部 <strong>Generate token</strong>，复制生成的 <code>github_pat_...</code> 粘贴到上方输入框即可。</li>
-        </ol>
-      </details>
+      <!-- Section B: Gemini Vision AI -->
+      <div class="settings-section" style="margin-top:16px;">
+        <h3 class="settings-title">2. Gemini AI 拍照识图配置（免费层可用）</h3>
+        <div class="modal-status-box" id="gemini-modal-status"></div>
+
+        <div class="modal-form">
+          <label for="gemini-key-input">Gemini API Key（AIza...）</label>
+          <input id="gemini-key-input" type="password" placeholder="粘贴 Google AI Studio 生成的 AIza... 密钥" autocomplete="off" />
+
+          <div class="form-grid-2">
+            <div class="field-box">
+              <label for="gemini-model-select">识别模型</label>
+              <select id="gemini-model-select">
+                <option value="gemini-2.5-flash">gemini-2.5-flash（推荐）</option>
+                <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite（更快）</option>
+                <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+              </select>
+            </div>
+            <div class="field-box">
+              <label for="gemini-custom-model">自定义模型名（可选）</label>
+              <input id="gemini-custom-model" type="text" placeholder="留空使用左侧选项" />
+            </div>
+          </div>
+
+          <div class="modal-btn-row">
+            <button class="btn-primary" id="save-gemini-btn" type="button">测试并保存 Gemini Key</button>
+            <button class="btn-danger-ghost hidden" id="clear-gemini-btn" type="button">清除 Key</button>
+          </div>
+        </div>
+
+        <details class="modal-guide">
+          <summary>如何免费获取 Gemini API Key（约 20 秒，无需信用卡）</summary>
+          <ol>
+            <li>打开 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio API Key 页面</a> 并登录 Google 账号。</li>
+            <li>点击 <strong>Create API key</strong>，复制 <code>AIza...</code> 开头的密钥。</li>
+            <li>粘贴到上方输入框并点「测试并保存 Gemini Key」即可在手机端拍照自动算热量。</li>
+          </ol>
+        </details>
+      </div>
     </div>
   </div>
 
