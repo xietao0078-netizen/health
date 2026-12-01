@@ -237,6 +237,8 @@
           e.preventDefault();
           $("#meal-modal").classList.add("hidden");
           switchPage("settings");
+          const geminiBox = $("#settings-gemini-details");
+          if (geminiBox) geminiBox.open = true;
         });
       }
     }
