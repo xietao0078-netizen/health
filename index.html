@@ -51,7 +51,29 @@
 
     <!-- ==================== PAGE 1: 身体指标与健康目标 ==================== -->
     <main id="page-body" class="page-view active" aria-label="身体指标与健康目标">
-      <!-- 1. Current Body Metrics -->
+      <!-- 1. Body Trend Chart (Top: Weight + BMI + Body Fat %) -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>身体指标趋势与目标线</h2>
+            <p class="section-desc">同步追踪体重、BMI 与体脂率变化，目标虚线随「系统设置」实时联动</p>
+          </div>
+          <div class="card-head-actions">
+            <span class="pill-tag ok" id="trend-delta-pill">--</span>
+            <div class="filter-pills" id="trend-mode-pills" role="group" aria-label="趋势曲线视图">
+              <button class="filter-btn active" data-trend-mode="all" type="button">全部</button>
+              <button class="filter-btn" data-trend-mode="weight" type="button">体重</button>
+              <button class="filter-btn" data-trend-mode="bmi" type="button">BMI</button>
+              <button class="filter-btn" data-trend-mode="bf" type="button">体脂率</button>
+            </div>
+          </div>
+        </div>
+        <div class="trend-legend" id="trend-chart-legend"></div>
+        <div class="chart-box" id="weight-trend-chart"></div>
+        <div class="trend-note muted" id="trend-chart-note"></div>
+      </section>
+
+      <!-- 2. Current Body Metrics -->
       <section class="section-block">
         <div class="section-head">
           <div>
@@ -64,18 +86,6 @@
           </div>
         </div>
         <div class="metrics-grid" id="body-metrics-grid"></div>
-      </section>
-
-      <!-- 2. Weight Trend Chart -->
-      <section class="card">
-        <div class="card-head">
-          <div>
-            <h2>体重变化趋势与目标线</h2>
-            <p class="section-desc">虚线随「系统设置」中设定的目标体重实时变动，每次更新体重自动记录曲线</p>
-          </div>
-          <span class="pill-tag ok" id="trend-delta-pill">--</span>
-        </div>
-        <div class="chart-box" id="weight-trend-chart"></div>
       </section>
     </main>
 

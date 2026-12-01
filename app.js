@@ -12,6 +12,7 @@
   let healthData = null;
   let currentDate = null;
   let currentFilter = "all";
+  let trendChartMode = "all";
   let userGoals = null;
   let savedChecks = {};
   let expandedMealIds = new Set();
@@ -1063,34 +1064,203 @@
   }
 
   function renderWeightTrendChart() {
-    const history = healthData.bodyMetrics.weightHistory;
+    const rawHistory = healthData.bodyMetrics.weightHistory;
     const tgtW = userGoals.targetWeightKg;
-    if (!history || history.length === 0) return;
+    const tgtBf = userGoals.targetBodyFatPct;
+    const heightM = (healthData.profile.heightCm || 176) / 100;
+    const tgtBmi = round1(tgtW / (heightM * heightM));
+    if (!rawHistory || rawHistory.length === 0) return;
 
-    const first = history[0].weightKg;
-    const last = history[history.length - 1].weightKg;
-    const diff = round1(last - first);
-    $("#trend-delta-pill").textContent = diff <= 0 ? `累计已减 ${Math.abs(diff).toFixed(1)} kg` : `累计变化 +${diff.toFixed(1)} kg`;
+    const history = rawHistory.map((h) => ({
+      ...h,
+      bmiVal: h.bmi != null ? round1(h.bmi) : round1(h.weightKg / (heightM * heightM)),
+      bfVal: h.bodyFatPct != null && Number.isFinite(Number(h.bodyFatPct)) ? round1(h.bodyFatPct) : null,
+    }));
 
-    const allVals = [...history.map((h) => h.weightKg), tgtW];
-    const minVal = Math.floor(Math.min(...allVals) - 2);
-    const maxVal = Math.ceil(Math.max(...allVals) + 2);
-    const span = Math.max(4, maxVal - minVal);
+    const first = history[0];
+    const last = history[history.length - 1];
+    const wDiff = round1(last.weightKg - first.weightKg);
+    const bmiDiff = round1(last.bmiVal - first.bmiVal);
+    const bfPoints = history.map((h, i) => ({ idx: i, date: h.date, val: h.bfVal })).filter((p) => p.val !== null);
 
-    const W = 520;
-    const H = 185;
+    // Update top delta badge based on active mode
+    const deltaPill = $("#trend-delta-pill");
+    if (trendChartMode === "bmi") {
+      deltaPill.textContent = bmiDiff <= 0 ? `BMI 已降 ${Math.abs(bmiDiff).toFixed(1)}` : `BMI 变化 +${bmiDiff.toFixed(1)}`;
+    } else if (trendChartMode === "bf") {
+      if (bfPoints.length >= 2) {
+        const bfDiff = round1(bfPoints[bfPoints.length - 1].val - bfPoints[0].val);
+        deltaPill.textContent = bfDiff <= 0 ? `体脂已降 ${Math.abs(bfDiff).toFixed(1)}%` : `体脂变化 +${bfDiff.toFixed(1)}%`;
+      } else if (bfPoints.length === 1) {
+        deltaPill.textContent = `最新实测 ${bfPoints[0].val.toFixed(1)}%`;
+      } else {
+        deltaPill.textContent = "暂无体脂实测";
+      }
+    } else {
+      deltaPill.textContent = wDiff <= 0 ? `体重已减 ${Math.abs(wDiff).toFixed(1)} kg` : `体重变化 +${wDiff.toFixed(1)} kg`;
+    }
+
+    const W = 540;
+    const H = trendChartMode === "all" ? 228 : 200;
     const padL = 44;
-    const padR = 30;
-    const padT = 22;
+    const padR = trendChartMode === "all" ? 46 : 34;
+    const padT = 26;
     const padB = 34;
     const plotW = W - padL - padR;
     const plotH = H - padT - padB;
-
-    const yOf = (val) => padT + ((maxVal - val) / span) * plotH;
     const xOf = (idx) => (history.length === 1 ? padL + plotW / 2 : padL + (idx / (history.length - 1)) * plotW);
 
-    const linePoints = history.map((h, i) => `${xOf(i).toFixed(1)},${yOf(h.weightKg).toFixed(1)}`).join(" ");
-    const targetY = yOf(tgtW).toFixed(1);
+    const legendEl = $("#trend-chart-legend");
+    const noteEl = $("#trend-chart-note");
+
+    // Helper for X-axis date ticks (avoid crowding if many points)
+    const xLabelsSvg = history
+      .map((h, i) => {
+        const show = history.length <= 6 || i === 0 || i === history.length - 1 || i % Math.ceil(history.length / 5) === 0;
+        if (!show) return "";
+        return `<text x="${xOf(i).toFixed(1)}" y="${H - 11}" text-anchor="middle" fill="#6e6a61" font-size="10.5">${h.date}</text>`;
+      })
+      .join("");
+
+    // ========== MODE: ALL (Dual-Axis: Left = Weight, Right = BMI & Body Fat %) ==========
+    if (trendChartMode === "all") {
+      legendEl.innerHTML = `
+        <span><i class="trend-line-swatch" style="background:var(--p-color)"></i>体重（左轴 kg）</span>
+        <span><i class="trend-line-swatch" style="background:var(--c-color)"></i>BMI（右轴）</span>
+        <span><i class="trend-line-swatch" style="background:var(--f-color)"></i>体脂率（右轴 %）</span>
+        <span><i class="trend-line-swatch dashed" style="border-color:var(--accent)"></i>目标体重 ${tgtW.toFixed(1)}kg</span>
+      `;
+
+      const wVals = [...history.map((h) => h.weightKg), tgtW];
+      const wMin = Math.floor(Math.min(...wVals) - 3);
+      const wMax = Math.ceil(Math.max(...wVals) + 2.5);
+      const wSpan = Math.max(6, wMax - wMin);
+      const yW = (val) => padT + ((wMax - val) / wSpan) * plotH;
+
+      const rVals = [...history.map((h) => h.bmiVal), ...bfPoints.map((p) => p.val), tgtBmi, tgtBf];
+      const rMin = Math.floor(Math.min(...rVals) - 2);
+      const rMax = Math.ceil(Math.max(...rVals) + 4.5);
+      const rSpan = Math.max(8, rMax - rMin);
+      const yR = (val) => padT + ((rMax - val) / rSpan) * plotH;
+
+      let gridSvg = "";
+      for (let i = 0; i <= 3; i++) {
+        const y = padT + (plotH * i) / 3;
+        const lv = wMax - (wSpan * i) / 3;
+        const rv = rMax - (rSpan * i) / 3;
+        gridSvg += `
+          <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#ece6da" stroke-width="1" />
+          <text x="${padL - 7}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#26734d" font-size="10">${lv.toFixed(0)}</text>
+          <text x="${W - padR + 7}" y="${(y + 4).toFixed(1)}" text-anchor="start" fill="#6e6a61" font-size="10">${rv.toFixed(0)}</text>
+        `;
+      }
+
+      const wLine = history.map((h, i) => `${xOf(i).toFixed(1)},${yW(h.weightKg).toFixed(1)}`).join(" ");
+      const bmiLine = history.map((h, i) => `${xOf(i).toFixed(1)},${yR(h.bmiVal).toFixed(1)}`).join(" ");
+      const bfLine = bfPoints.map((p) => `${xOf(p.idx).toFixed(1)},${yR(p.val).toFixed(1)}`).join(" ");
+      const tgtWY = yW(tgtW).toFixed(1);
+      const tgtBfY = yR(tgtBf).toFixed(1);
+
+      const wDots = history
+        .map((h, i) => {
+          const cx = xOf(i).toFixed(1);
+          const cy = yW(h.weightKg).toFixed(1);
+          return `
+            <circle cx="${cx}" cy="${cy}" r="5" fill="#ffffff" stroke="#26734d" stroke-width="2.8" />
+            <text x="${cx}" y="${(Number(cy) - 9).toFixed(1)}" text-anchor="middle" fill="#26734d" font-size="11" font-weight="800">${h.weightKg.toFixed(1)}kg</text>
+          `;
+        })
+        .join("");
+
+      const bmiDots = history
+        .map((h, i) => {
+          const cx = xOf(i).toFixed(1);
+          const cy = yR(h.bmiVal).toFixed(1);
+          return `
+            <circle cx="${cx}" cy="${cy}" r="4.2" fill="#ffffff" stroke="#3b76b8" stroke-width="2.5" />
+            <text x="${cx}" y="${(Number(cy) + 14).toFixed(1)}" text-anchor="middle" fill="#3b76b8" font-size="10.2" font-weight="700">BMI ${h.bmiVal.toFixed(1)}</text>
+          `;
+        })
+        .join("");
+
+      const bfDots = bfPoints
+        .map((p) => {
+          const cx = xOf(p.idx).toFixed(1);
+          const cy = yR(p.val).toFixed(1);
+          return `
+            <circle cx="${cx}" cy="${cy}" r="4.5" fill="#ffffff" stroke="#d97706" stroke-width="2.6" />
+            <text x="${cx}" y="${(Number(cy) + 15).toFixed(1)}" text-anchor="middle" fill="#c97308" font-size="10.5" font-weight="800">${p.val.toFixed(1)}%</text>
+          `;
+        })
+        .join("");
+
+      $("#weight-trend-chart").innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" width="100%" height="auto" role="img" aria-label="体重、BMI与体脂率趋势图">
+          ${gridSvg}
+          <line x1="${padL}" y1="${tgtWY}" x2="${W - padR}" y2="${tgtWY}" stroke="#b85d3b" stroke-width="1.5" stroke-dasharray="5 4" />
+          <text x="${W - padR - 2}" y="${(Number(tgtWY) - 5).toFixed(1)}" text-anchor="end" fill="#b85d3b" font-size="10" font-weight="700">目标体重 ${tgtW.toFixed(1)}kg</text>
+          <line x1="${padL}" y1="${tgtBfY}" x2="${W - padR}" y2="${tgtBfY}" stroke="#d97706" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="3 4" />
+          <text x="${padL + 3}" y="${(Number(tgtBfY) - 4).toFixed(1)}" text-anchor="start" fill="#c97308" font-size="9.5" font-weight="700">目标体脂 ${tgtBf.toFixed(1)}%</text>
+          <polyline fill="none" stroke="#3b76b8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${bmiLine}" />
+          ${bfPoints.length >= 2 ? `<polyline fill="none" stroke="#d97706" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" points="${bfLine}" />` : ""}
+          <polyline fill="none" stroke="#26734d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" points="${wLine}" />
+          ${bmiDots}
+          ${bfDots}
+          ${wDots}
+          ${xLabelsSvg}
+        </svg>
+      `;
+
+      noteEl.textContent =
+        bfPoints.length < 2
+          ? "提示：体脂率当前仅 1 次体检实测点，后续点「+ 记录体重」填入体脂率即可自动连成变化曲线（可切换上方标签单独放大查看各项）"
+          : "提示：可切换上方「体重 / BMI / 体脂率」标签单独放大查看单项曲线与目标线";
+      return;
+    }
+
+    // ========== SINGLE-METRIC MODES: weight | bmi | bf ==========
+    let series = [];
+    let color = "#26734d";
+    let unit = "kg";
+    let tgtVal = tgtW;
+    let tgtLabel = `目标 ${tgtW.toFixed(1)} kg`;
+    let extraRef = null;
+
+    if (trendChartMode === "weight") {
+      series = history.map((h, i) => ({ idx: i, val: h.weightKg, label: `${h.weightKg.toFixed(1)}kg` }));
+      color = "#26734d";
+      unit = "kg";
+      tgtVal = tgtW;
+      tgtLabel = `目标体重 ${tgtW.toFixed(1)} kg`;
+      legendEl.innerHTML = `<span><i class="trend-line-swatch" style="background:var(--p-color)"></i>体重 (kg)</span><span><i class="trend-line-swatch dashed" style="border-color:var(--accent)"></i>${tgtLabel}</span>`;
+      noteEl.textContent = "";
+    } else if (trendChartMode === "bmi") {
+      series = history.map((h, i) => ({ idx: i, val: h.bmiVal, label: h.bmiVal.toFixed(1) }));
+      color = "#3b76b8";
+      unit = "";
+      tgtVal = tgtBmi;
+      tgtLabel = `目标 BMI ${tgtBmi.toFixed(1)}`;
+      extraRef = { val: 24.0, color: "#26734d", label: "正常上限 24.0" };
+      legendEl.innerHTML = `<span><i class="trend-line-swatch" style="background:var(--c-color)"></i>BMI (kg/m²)</span><span><i class="trend-line-swatch dashed" style="border-color:var(--p-color)"></i>正常上限 24.0</span><span><i class="trend-line-swatch dashed" style="border-color:var(--accent)"></i>${tgtLabel}</span>`;
+      noteEl.textContent = "中国成人健康 BMI 正常范围为 18.5 – 23.99 kg/m²";
+    } else {
+      series = bfPoints.map((p) => ({ idx: p.idx, val: p.val, label: `${p.val.toFixed(1)}%` }));
+      color = "#d97706";
+      unit = "%";
+      tgtVal = tgtBf;
+      tgtLabel = `目标体脂 ${tgtBf.toFixed(1)}%`;
+      legendEl.innerHTML = `<span><i class="trend-line-swatch" style="background:var(--f-color)"></i>体脂率 (%)</span><span><i class="trend-line-swatch dashed" style="border-color:var(--accent)"></i>${tgtLabel}</span>`;
+      noteEl.textContent =
+        bfPoints.length < 2
+          ? "目前仅 1 次体脂实测，后续在「+ 记录体重」时填写体脂率即可自动连线"
+          : "成年男性理想健康体脂率区间通常为 15% – 20%";
+    }
+
+    const vals = [...series.map((s) => s.val), tgtVal, ...(extraRef ? [extraRef.val] : [])];
+    const minVal = Math.floor(Math.min(...vals) - 2);
+    const maxVal = Math.ceil(Math.max(...vals) + 2);
+    const span = Math.max(4, maxVal - minVal);
+    const yOf = (val) => padT + ((maxVal - val) / span) * plotH;
 
     let gridSvg = "";
     for (let i = 0; i <= 3; i++) {
@@ -1098,31 +1268,49 @@
       const y = yOf(val).toFixed(1);
       gridSvg += `
         <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#ece6da" stroke-width="1" />
-        <text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end" fill="#6e6a61" font-size="10.5">${val.toFixed(0)}</text>
+        <text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end" fill="#6e6a61" font-size="10.5">${val.toFixed(0)}${unit === "%" ? "%" : ""}</text>
       `;
     }
 
-    const dotsSvg = history
-      .map((h, i) => {
-        const cx = xOf(i).toFixed(1);
-        const cy = yOf(h.weightKg).toFixed(1);
+    const linePoints = series.map((s) => `${xOf(s.idx).toFixed(1)},${yOf(s.val).toFixed(1)}`).join(" ");
+    const targetY = yOf(tgtVal).toFixed(1);
+    const extraRefSvg = extraRef
+      ? `<line x1="${padL}" y1="${yOf(extraRef.val).toFixed(1)}" x2="${W - padR}" y2="${yOf(extraRef.val).toFixed(1)}" stroke="${extraRef.color}" stroke-width="1.3" stroke-dasharray="4 4" />
+         <text x="${padL + 4}" y="${(yOf(extraRef.val) - 5).toFixed(1)}" text-anchor="start" fill="${extraRef.color}" font-size="10" font-weight="700">${extraRef.label}</text>`
+      : "";
+
+    const dotsSvg = series
+      .map((s) => {
+        const cx = xOf(s.idx).toFixed(1);
+        const cy = yOf(s.val).toFixed(1);
         return `
-          <circle cx="${cx}" cy="${cy}" r="5.5" fill="#ffffff" stroke="#26734d" stroke-width="3" />
-          <text x="${cx}" y="${Number(cy) - 10}" text-anchor="middle" fill="#1e2320" font-size="11.5" font-weight="800">${h.weightKg.toFixed(1)}kg</text>
-          <text x="${cx}" y="${H - 12}" text-anchor="middle" fill="#6e6a61" font-size="10.5">${h.date}</text>
+          <circle cx="${cx}" cy="${cy}" r="5.5" fill="#ffffff" stroke="${color}" stroke-width="3" />
+          <text x="${cx}" y="${(Number(cy) - 10).toFixed(1)}" text-anchor="middle" fill="#1e2320" font-size="11.5" font-weight="800">${s.label}</text>
         `;
       })
       .join("");
 
     $("#weight-trend-chart").innerHTML = `
-      <svg viewBox="0 0 ${W} ${H}" width="100%" height="auto" role="img" aria-label="体重变化趋势图">
+      <svg viewBox="0 0 ${W} ${H}" width="100%" height="auto" role="img" aria-label="身体指标趋势图">
         ${gridSvg}
+        ${extraRefSvg}
         <line x1="${padL}" y1="${targetY}" x2="${W - padR}" y2="${targetY}" stroke="#b85d3b" stroke-width="1.6" stroke-dasharray="5 4" />
-        <text x="${W - padR}" y="${Number(targetY) - 5}" text-anchor="end" fill="#b85d3b" font-size="10.5" font-weight="700">目标 ${tgtW.toFixed(1)} kg</text>
-        <polyline fill="none" stroke="#26734d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" points="${linePoints}" />
+        <text x="${W - padR}" y="${(Number(targetY) - 5).toFixed(1)}" text-anchor="end" fill="#b85d3b" font-size="10.5" font-weight="700">${tgtLabel}</text>
+        ${series.length >= 2 ? `<polyline fill="none" stroke="${color}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" points="${linePoints}" />` : ""}
         ${dotsSvg}
+        ${xLabelsSvg}
       </svg>
     `;
+  }
+
+  function bindTrendModeControls() {
+    $$("#trend-mode-pills .filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        trendChartMode = btn.getAttribute("data-trend-mode") || "all";
+        $$("#trend-mode-pills .filter-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        renderWeightTrendChart();
+      });
+    });
   }
 
   function renderMedicalPage() {
@@ -2127,6 +2315,7 @@
   async function init() {
     bindNavigation();
     bindFilters();
+    bindTrendModeControls();
     bindGoalControls();
     bindCalendarControls();
     bindCloudSettings();

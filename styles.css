@@ -2055,3 +2055,38 @@ input[type="range"] {
     padding: 12px 14px 15px;
   }
 }
+
+/* ==================== v1.6 MULTI-METRIC BODY TREND CHART ==================== */
+.trend-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.trend-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.trend-line-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 3px;
+  border-radius: 999px;
+}
+
+.trend-line-swatch.dashed {
+  height: 0;
+  border-top: 2px dashed;
+  background: transparent !important;
+}
+
+.trend-note {
+  font-size: 0.74rem;
+  margin-top: 6px;
+  text-align: center;
+}
