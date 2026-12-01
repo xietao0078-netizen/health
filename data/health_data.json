@@ -2,7 +2,7 @@
   "meta": {
     "title": "XT 个人健康与营养仪表盘",
     "subtitle": "身体目标测算 · 每日饮食追踪 · 体检指标随访",
-    "lastUpdated": "2026-12-01 15:22",
+    "lastUpdated": "2026-12-01 15:26",
     "version": "v1.7",
     "githubRepo": "xietao0078-netizen/health",
     "githubBranch": "main",
@@ -16,6 +16,12 @@
     "heightUpdatedAt": "2026-07-16",
     "familyHistory": "母患高血压",
     "lifestyle": "无吸烟史 · 无饮酒史 · 无药物过敏史",
+    "containers": {
+      "工作水杯": {
+        "ml": 500,
+        "note": "红色直身杯（高约14cm、口径约8.6cm），满容积约560ml，日常八九分满按500ml计"
+      }
+    },
     "defaultGoals": {
       "targetWeightKg": 75.0,
       "targetBodyFatPct": 17.0,
@@ -96,8 +102,8 @@
     {
       "date": "2026-12-01",
       "weekday": "周二",
-      "updatedAt": "2026-12-01 15:22",
-      "waterMl": 0,
+      "updatedAt": "2026-12-01 15:26",
+      "waterMl": 1000,
       "meals": [
         {
           "id": "breakfast",
