@@ -384,6 +384,25 @@
     day.updatedAt = formatNowTimestamp();
   }
 
+  function upsertWaterIntoData(targetData, dateStr, waterMl) {
+    targetData.dietLogs = targetData.dietLogs || [];
+    let day = targetData.dietLogs.find((d) => d.date === dateStr);
+    if (!day) {
+      day = {
+        date: dateStr,
+        weekday: getWeekdayZh(dateStr),
+        updatedAt: formatNowTimestamp(),
+        waterMl: 0,
+        meals: [],
+        curatedAdvice: [],
+      };
+      targetData.dietLogs.push(day);
+      targetData.dietLogs.sort((a, b) => b.date.localeCompare(a.date));
+    }
+    day.waterMl = Math.max(0, Math.round(Number(waterMl) || 0));
+    day.updatedAt = formatNowTimestamp();
+  }
+
   function upsertWeightIntoData(targetData, entry) {
     const heightM = (targetData.profile.heightCm || 176) / 100;
     const bmi = round1(entry.weightKg / (heightM * heightM));
@@ -529,6 +548,11 @@
     const carbsG = Math.round(remainingForCarbs / 4);
     const fiberG = Math.max(25, Math.round((targetCalories / 1000) * 14));
 
+    // Daily drinking water recommendation (ml): based on current weight + activity level (and urine specific gravity/hydration baseline)
+    const activityWaterBonus =
+      userGoals.activityLevel >= 1.6 ? 500 : userGoals.activityLevel >= 1.45 ? 350 : userGoals.activityLevel >= 1.35 ? 200 : 0;
+    const waterTargetMl = clamp(Math.round((curW * 30 - 300 + activityWaterBonus) / 100) * 100, 1800, 3200);
+
     let estWeeks = 0;
     if (mode === "cut" && actualDeficit > 0) {
       estWeeks = Math.max(1, Math.round((Math.abs(weightDelta) * 7700) / (actualDeficit * 7)));
@@ -547,6 +571,7 @@
       fatG,
       carbsG,
       fiberG,
+      waterTargetMl,
       weightDelta,
       fatDeltaKg,
       leanDeltaKg,
@@ -799,6 +824,58 @@
       remainKcal >= 0
         ? `今日剩余额度 <strong>${remainKcal} kcal</strong><br><span class="muted">占推荐值 ${Math.max(0, 100 - kcalPctRaw)}%，留给后续餐次</span>`
         : `已超出推荐目标 <strong style="color:var(--err)">${Math.abs(remainKcal)} kcal</strong><br><span class="muted">建议后续清淡控量或增加步行消耗</span>`;
+
+    // Render compact measuring-cup water widget beside calorie ring
+    const waterMl = Math.max(0, Math.round(Number(dayLog.waterMl) || 0));
+    const waterTargetMl = targets.waterTargetMl || 2200;
+    const waterRatio = clamp(waterMl / waterTargetMl, 0, 1);
+    const waterPct = Math.round((waterMl / waterTargetMl) * 100);
+    const isWaterDone = waterMl >= waterTargetMl;
+    const waterY = (68 - waterRatio * 46).toFixed(1);
+    const topStop = isWaterDone ? "#4dc48d" : "#6cc4f6";
+    const botStop = isWaterDone ? "#26734d" : "#2b84c9";
+    const surfColor = isWaterDone ? "#9be6c1" : "#a8dffc";
+
+    const cupSvgEl = $("#water-cup-svg");
+    if (cupSvgEl) {
+      cupSvgEl.innerHTML = `
+        <svg viewBox="0 0 60 76" width="52" height="66" aria-label="今日饮水 ${waterMl} / ${waterTargetMl} ml（${waterPct}%）">
+          <defs>
+            <clipPath id="beaker-clip-inner">
+              <path d="M12 14 L50 14 L48 61 Q47.5 68 40 68 L22 68 Q14.5 68 14 61 Z" />
+            </clipPath>
+            <linearGradient id="water-grad-fill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${topStop}" stop-opacity="0.88" />
+              <stop offset="100%" stop-color="${botStop}" stop-opacity="0.96" />
+            </linearGradient>
+          </defs>
+          <path d="M12 14 L50 14 L48 61 Q47.5 68 40 68 L22 68 Q14.5 68 14 61 Z" fill="#f7fbff" />
+          <g clip-path="url(#beaker-clip-inner)">
+            ${
+              waterRatio > 0
+                ? `<path d="M8 ${waterY} Q22 ${(Number(waterY) - 2).toFixed(1)} 31 ${waterY} T54 ${waterY} L54 72 L8 72 Z" fill="url(#water-grad-fill)" />
+                   <ellipse cx="31" cy="${waterY}" rx="19" ry="1.8" fill="${surfColor}" fill-opacity="0.58" />`
+                : ""
+            }
+          </g>
+          <line x1="39" y1="22" x2="47" y2="22" stroke="#8f9aa3" stroke-width="1.35" stroke-linecap="round" />
+          <line x1="41" y1="33.5" x2="47" y2="33.5" stroke="#adb6bd" stroke-width="1.2" stroke-linecap="round" />
+          <line x1="38.5" y1="45" x2="47" y2="45" stroke="#8f9aa3" stroke-width="1.35" stroke-linecap="round" />
+          <line x1="41" y1="56.5" x2="47" y2="56.5" stroke="#adb6bd" stroke-width="1.2" stroke-linecap="round" />
+          <path d="M7 11 L12 15 L14 61 Q14.5 68 22 68 L40 68 Q47.5 68 48 61 L50 13 Q50 11 48 11 L11 11"
+            fill="none" stroke="#5f6b73" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      `;
+    }
+    const cupValEl = $("#water-cup-val");
+    if (cupValEl) {
+      cupValEl.textContent = `${waterMl} ml`;
+      cupValEl.classList.toggle("done", isWaterDone);
+    }
+    if ($("#water-cup-sub")) $("#water-cup-sub").textContent = `/ ${waterTargetMl} ml`;
+    if ($("#water-cup-widget")) {
+      $("#water-cup-widget").title = `今日饮水 ${waterMl} / ${waterTargetMl} ml（${waterPct}%），点击快速记录`;
+    }
 
     const macroRows = [
       {
@@ -2063,6 +2140,43 @@
     });
   }
 
+  function bindWaterModal() {
+    const modal = $("#water-modal");
+    const openBtn = $("#water-cup-widget");
+    if (!modal || !openBtn) return;
+
+    openBtn.addEventListener("click", () => {
+      const dayLog = getSelectedDayLog();
+      const targets = calculateNutritionTargets();
+      $("#water-ml-input").value = Math.max(0, Math.round(Number(dayLog.waterMl) || 0));
+      $("#water-modal-desc").textContent = `${dayLog.date} · 结合当前体重与活动量，推荐每日饮水 ${targets.waterTargetMl} ml`;
+      modal.classList.remove("hidden");
+    });
+
+    $("#close-water-modal").addEventListener("click", () => modal.classList.add("hidden"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.add("hidden");
+    });
+
+    $$("[data-water-add]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const delta = Number(btn.getAttribute("data-water-add")) || 0;
+        const cur = Number($("#water-ml-input").value) || 0;
+        $("#water-ml-input").value = clamp(cur + delta, 0, 6000);
+      });
+    });
+
+    $("#save-water-btn").addEventListener("click", async () => {
+      const dateStr = currentDate || getTodayDateStr();
+      const waterMl = clamp(Math.round(Number($("#water-ml-input").value) || 0), 0, 6000);
+      upsertWaterIntoData(healthData, dateStr, waterMl);
+      populateDateSelector(dateStr);
+      renderAllDynamic();
+      modal.classList.add("hidden");
+      await pushPatchToGitHub((remote) => upsertWaterIntoData(remote, dateStr, waterMl), `log water ${waterMl}ml (${dateStr})`);
+    });
+  }
+
   // ==================== GOAL CONTROLS & SETTINGS MODAL ====================
   function syncGoalInputsUI() {
     $("#goal-weight-num").value = userGoals.targetWeightKg.toFixed(1);
@@ -2321,6 +2435,7 @@
     bindCloudSettings();
     bindMealModal();
     bindWeightModal();
+    bindWaterModal();
 
     const token = getGitHubToken();
     try {

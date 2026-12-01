@@ -109,7 +109,14 @@
 
         <div class="achievement-grid">
           <div class="calorie-ring-box">
-            <div class="ring-wrap" id="calorie-ring-wrap"></div>
+            <div class="gauge-visual-row">
+              <div class="ring-wrap" id="calorie-ring-wrap"></div>
+              <button class="water-cup-btn" id="water-cup-widget" type="button" title="点击记录今日饮水量">
+                <div class="water-cup-svg" id="water-cup-svg"></div>
+                <div class="water-cup-val" id="water-cup-val">0 ml</div>
+                <div class="water-cup-sub" id="water-cup-sub">/ 2200 ml</div>
+              </button>
+            </div>
             <div class="calorie-meta" id="calorie-meta"></div>
           </div>
 
@@ -643,6 +650,36 @@
 
       <div class="modal-btn-row" style="margin-top:12px;">
         <button class="btn-primary" id="save-weight-btn" type="button">保存体重并同步云端</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: 记录今日饮水量 ==================== -->
+  <div id="water-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="water-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="water-modal-title">记录当日饮水量</h2>
+          <p class="section-desc" id="water-modal-desc">结合当前体重与活动量推荐每日饮水约 2200 ml（有助于改善晨起尿液浓缩与排钠）</p>
+        </div>
+        <button class="icon-close-btn" id="close-water-modal" type="button" aria-label="关闭">✕</button>
+      </div>
+
+      <div class="quick-presets" style="margin-bottom:10px;">
+        <span class="small-text muted" style="width:100%;">快捷叠加：</span>
+        <button class="preset-chip" type="button" data-water-add="200">+200 ml（小杯）</button>
+        <button class="preset-chip" type="button" data-water-add="250">+250 ml（标准杯）</button>
+        <button class="preset-chip" type="button" data-water-add="500">+500 ml（一瓶水）</button>
+        <button class="preset-chip" type="button" data-water-add="-200">-200 ml</button>
+      </div>
+
+      <div class="field-box">
+        <label for="water-ml-input">当日累计饮水量（ml）</label>
+        <input id="water-ml-input" type="number" min="0" max="6000" step="50" value="0" />
+      </div>
+
+      <div class="modal-btn-row" style="margin-top:12px;">
+        <button class="btn-primary" id="save-water-btn" type="button">保存饮水并同步云端</button>
       </div>
     </div>
   </div>
