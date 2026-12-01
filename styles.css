@@ -2151,3 +2151,64 @@ input[type="range"] {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==================== v1.8 UNIFIED 2-ROW MEAL HEADER UI ==================== */
+.meal-summary-btn {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+
+.meal-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.meal-top-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.meal-header-name-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.meal-header-name-row .meal-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.94rem;
+  line-height: 1.38;
+}
+
+.meal-header-name-row .meal-ratio-bar {
+  width: 96px;
+  height: 7px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .meal-summary-btn {
+    padding: 12px 14px;
+    gap: 7px;
+  }
+
+  .meal-top-right {
+    gap: 8px;
+  }
+
+  .meal-header-name-row .meal-ratio-bar {
+    width: 82px;
+    height: 6px;
+  }
+}

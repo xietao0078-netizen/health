@@ -1034,30 +1034,30 @@
         return `
           <article class="meal-card">
             <button class="meal-summary-btn" type="button" data-meal-key="${mealKey}" data-meal-idx="${idx}" aria-expanded="${isExpanded}">
-              <div class="meal-title-group">
+              <div class="meal-header-top">
                 <div class="meal-kicker">
                   <span>${meal.type}</span>
                   <span>·</span>
                   <span>${meal.time}</span>
                   <span class="pill-tag ${ratingCls}">${meal.rating || "已记录"}</span>
                 </div>
-                <div class="meal-title">${meal.title}</div>
-              </div>
-              <div class="meal-macros-right">
-                <div class="meal-mini-pills">
-                  <span>蛋白 ${Number(meal.protein).toFixed(1)}g</span>
-                  <span>脂肪 ${Number(meal.fat).toFixed(1)}g</span>
-                  <span>碳水 ${Number(meal.carbs).toFixed(1)}g</span>
-                </div>
-                <div class="meal-kcal-col">
-                  <div class="meal-kcal">${Math.round(meal.calories)} kcal</div>
-                  <div class="meal-ratio-bar" title="本餐供能比：蛋白 ${mPPct}% · 脂肪 ${mFPct}% · 碳水 ${mCPct}%" aria-label="本餐供能比：蛋白 ${mPPct}%、脂肪 ${mFPct}%、碳水 ${mCPct}%">
-                    <div class="stacked-seg" style="width:${mPPct}%; background:var(--p-color)"></div>
-                    <div class="stacked-seg" style="width:${mFPct}%; background:var(--f-color)"></div>
-                    <div class="stacked-seg" style="width:${mCPct}%; background:var(--c-color)"></div>
+                <div class="meal-top-right">
+                  <div class="meal-mini-pills">
+                    <span>蛋白 ${Number(meal.protein).toFixed(1)}g</span>
+                    <span>脂肪 ${Number(meal.fat).toFixed(1)}g</span>
+                    <span>碳水 ${Number(meal.carbs).toFixed(1)}g</span>
                   </div>
+                  <div class="meal-kcal">${Math.round(meal.calories)} kcal</div>
+                  <span class="meal-chevron" aria-hidden="true">▾</span>
                 </div>
-                <span class="meal-chevron" aria-hidden="true">▾</span>
+              </div>
+              <div class="meal-header-name-row">
+                <div class="meal-title">${meal.title}</div>
+                <div class="meal-ratio-bar" title="本餐供能比：蛋白 ${mPPct}% · 脂肪 ${mFPct}% · 碳水 ${mCPct}%" aria-label="本餐供能比：蛋白 ${mPPct}%、脂肪 ${mFPct}%、碳水 ${mCPct}%">
+                  <div class="stacked-seg" style="width:${mPPct}%; background:var(--p-color)"></div>
+                  <div class="stacked-seg" style="width:${mFPct}%; background:var(--f-color)"></div>
+                  <div class="stacked-seg" style="width:${mCPct}%; background:var(--c-color)"></div>
+                </div>
               </div>
             </button>
             <div class="meal-details ${isExpanded ? "" : "hidden"}" id="meal-details-${idx}">
