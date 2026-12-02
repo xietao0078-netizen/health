@@ -793,8 +793,6 @@
   }
 
   function renderAchievement(dayLog, totals, targets) {
-    $("#diet-date-meta").textContent = `${dayLog.date}（${dayLog.weekday || getWeekdayZh(dayLog.date)}）· 已记录 ${dayLog.meals.length} 餐 · 更新于 ${dayLog.updatedAt}`;
-
     const kcalPctRaw = Math.round((totals.calories / targets.targetCalories) * 100);
     const kcalPctClamped = clamp(kcalPctRaw, 0, 100);
     const remainKcal = Math.round(targets.targetCalories - totals.calories);
