@@ -2,7 +2,7 @@
   "meta": {
     "title": "XT 个人健康与营养仪表盘",
     "subtitle": "身体目标测算 · 每日饮食追踪 · 体检指标随访",
-    "lastUpdated": "2026-12-02 14:36",
+    "lastUpdated": "2026-12-02 16:20",
     "version": "v2.1",
     "githubRepo": "xietao0078-netizen/health",
     "githubBranch": "main",
@@ -102,8 +102,8 @@
     {
       "date": "2026-12-02",
       "weekday": "周三",
-      "updatedAt": "2026-12-02 14:36",
-      "waterMl": 1500,
+      "updatedAt": "2026-12-02 16:20",
+      "waterMl": 1750,
       "meals": [
         {
           "id": "breakfast",
