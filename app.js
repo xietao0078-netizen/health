@@ -948,17 +948,29 @@
     const pKcal = totals.protein * 4;
     const fKcal = totals.fat * 9;
     const cKcal = totals.carbs * 4;
-    const macroSum = pKcal + fKcal + cKcal || 1;
-    const pRatio = totals.calories > 0 ? round1((pKcal / macroSum) * 100) : 0;
-    const fRatio = totals.calories > 0 ? round1((fKcal / macroSum) * 100) : 0;
-    const cRatio = totals.calories > 0 ? round1(100 - pRatio - fRatio) : 0;
+    const macroSum = pKcal + fKcal + cKcal;
+    $("#energy-ratio-bar").innerHTML = renderMacroRatioSegments(pKcal, fKcal, cKcal, macroSum);
+  }
 
-    $("#ratio-text").textContent = totals.calories > 0 ? `蛋白 ${pRatio}% · 脂肪 ${fRatio}% · 碳水 ${cRatio}%` : "暂无记录";
-    $("#energy-ratio-bar").innerHTML = `
-      <div class="stacked-seg" style="width:${pRatio}%; background:var(--p-color)"></div>
-      <div class="stacked-seg" style="width:${fRatio}%; background:var(--f-color)"></div>
-      <div class="stacked-seg" style="width:${cRatio}%; background:var(--c-color)"></div>
-    `;
+  function renderMacroRatioSegments(pKcal, fKcal, cKcal, totalKcal) {
+    if (!totalKcal || totalKcal <= 0) {
+      return `<div class="stacked-seg" style="width:100%; background:#ded8cc; color:#6e6a61; text-shadow:none;">暂无记录</div>`;
+    }
+    const pPct = Math.round((pKcal / totalKcal) * 100);
+    const fPct = Math.round((fKcal / totalKcal) * 100);
+    const cPct = Math.max(0, 100 - pPct - fPct);
+    const segs = [
+      { label: "蛋白质", pct: pPct, color: "var(--p-color)" },
+      { label: "脂肪", pct: fPct, color: "var(--f-color)" },
+      { label: "碳水化合物", pct: cPct, color: "var(--c-color)" },
+    ].filter((s) => s.pct > 0);
+
+    return segs
+      .map(
+        (s) =>
+          `<div class="stacked-seg" style="width:${s.pct}%; background:${s.color}" title="${s.label} ${s.pct}%">${s.pct >= 7 ? `${s.pct}%` : ""}</div>`
+      )
+      .join("");
   }
 
   function renderDietAdvice(dayLog, totals, targets) {
@@ -1053,10 +1065,8 @@
               </div>
               <div class="meal-header-name-row">
                 <div class="meal-title">${meal.title}</div>
-                <div class="meal-ratio-bar" title="本餐供能比：蛋白 ${mPPct}% · 脂肪 ${mFPct}% · 碳水 ${mCPct}%" aria-label="本餐供能比：蛋白 ${mPPct}%、脂肪 ${mFPct}%、碳水 ${mCPct}%">
-                  <div class="stacked-seg" style="width:${mPPct}%; background:var(--p-color)"></div>
-                  <div class="stacked-seg" style="width:${mFPct}%; background:var(--f-color)"></div>
-                  <div class="stacked-seg" style="width:${mCPct}%; background:var(--c-color)"></div>
+                <div class="meal-ratio-bar" title="本餐供能比：蛋白 ${Math.round(mPPct)}% · 脂肪 ${Math.round(mFPct)}% · 碳水 ${Math.round(mCPct)}%" aria-label="本餐供能比：蛋白 ${Math.round(mPPct)}%、脂肪 ${Math.round(mFPct)}%、碳水 ${Math.round(mCPct)}%">
+                  ${renderMacroRatioSegments(mPKcal, mFKcal, mCKcal, mSum)}
                 </div>
               </div>
             </button>
