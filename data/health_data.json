@@ -2,7 +2,7 @@
   "meta": {
     "title": "XT 个人健康与营养仪表盘",
     "subtitle": "身体目标测算 · 每日饮食追踪 · 体检指标随访",
-    "lastUpdated": "2026-12-02 09:51",
+    "lastUpdated": "2026-12-02 10:01",
     "version": "v2.0",
     "githubRepo": "xietao0078-netizen/health",
     "githubBranch": "main",
@@ -102,8 +102,8 @@
     {
       "date": "2026-12-02",
       "weekday": "周三",
-      "updatedAt": "2026-12-02 08:31",
-      "waterMl": 0,
+      "updatedAt": "2026-12-02 10:01",
+      "waterMl": 500,
       "meals": [
         {
           "id": "breakfast",
@@ -124,6 +124,22 @@
             { "name": "鸡蛋（去大部分蛋黄）", "portion": "2个（全蛋白+约25%残留蛋黄）", "calories": 61, "protein": 8.9, "fat": 2.5, "carbs": 0.6, "fiber": 0.0 },
             { "name": "特级初榨橄榄油", "portion": "约6g（实际摄入5~8g）", "calories": 54, "protein": 0.0, "fat": 6.0, "carbs": 0.0, "fiber": 0.0 },
             { "name": "盐、黑胡椒", "portion": "少量", "calories": 0, "protein": 0.0, "fat": 0.0, "carbs": 0.0, "fiber": 0.0 }
+          ]
+        },
+        {
+          "id": "snack_coffee",
+          "type": "饮品",
+          "time": "09:50",
+          "title": "瑞幸标准美式（特大杯热 · 无糖无奶）",
+          "calories": 9,
+          "protein": 0.6,
+          "fat": 0.1,
+          "carbs": 1.5,
+          "fiber": 0.0,
+          "rating": "优秀",
+          "comment": "几乎零热量！黑咖啡多酚与绿原酸对逆转脂肪肝非常友好；早餐后喝热美式比空腹冰美式更护胃，有效补水折算计入 500 ml，下午建议多喝白温水。",
+          "items": [
+            { "name": "瑞幸标准美式（意式拼配）", "portion": "特大杯约553ml（热、无糖、无奶）", "calories": 9, "protein": 0.6, "fat": 0.1, "carbs": 1.5, "fiber": 0.0 }
           ]
         }
       ],
