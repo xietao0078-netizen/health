@@ -2,7 +2,7 @@
   "meta": {
     "title": "XT 个人健康与营养仪表盘",
     "subtitle": "身体目标测算 · 每日饮食追踪 · 体检指标随访",
-    "lastUpdated": "2026-12-01 19:06",
+    "lastUpdated": "2026-12-02 08:31",
     "version": "v1.9",
     "githubRepo": "xietao0078-netizen/health",
     "githubBranch": "main",
@@ -99,6 +99,52 @@
     ]
   },
   "dietLogs": [
+    {
+      "date": "2026-12-02",
+      "weekday": "周三",
+      "updatedAt": "2026-12-02 08:31",
+      "waterMl": 0,
+      "meals": [
+        {
+          "id": "breakfast",
+          "type": "早餐",
+          "time": "08:25",
+          "title": "鸡胸肉彩椒蛋白羽衣甘蓝恰巴塔三明治",
+          "calories": 517,
+          "protein": 39.0,
+          "fat": 14.6,
+          "carbs": 57.3,
+          "fiber": 9.8,
+          "rating": "优秀",
+          "comment": "黄金比例满分早餐！蛋白 30.2% / 脂肪 25.4% / 碳水 44.4%，去除大部分蛋黄并精控橄榄油至约 6g，高蛋白（39g）+ 高膳食纤维（9.8g），对降 LDL 与保肌减脂极度友好。",
+          "items": [
+            { "name": "盒马羽衣甘蓝膳食恰巴塔", "portion": "100g（1个，高纤维≥6g/100g）", "calories": 254, "protein": 9.0, "fat": 4.0, "carbs": 45.5, "fiber": 6.2 },
+            { "name": "白羽鸡胸肉（生重）", "portion": "1片约85g（850g/10片装）", "calories": 92, "protein": 19.1, "fat": 1.7, "carbs": 0.0, "fiber": 0.0 },
+            { "name": "三色彩椒丝", "portion": "200g", "calories": 56, "protein": 2.0, "fat": 0.4, "carbs": 11.2, "fiber": 3.6 },
+            { "name": "鸡蛋（去大部分蛋黄）", "portion": "2个（全蛋白+约25%残留蛋黄）", "calories": 61, "protein": 8.9, "fat": 2.5, "carbs": 0.6, "fiber": 0.0 },
+            { "name": "特级初榨橄榄油", "portion": "约6g（实际摄入5~8g）", "calories": 54, "protein": 0.0, "fat": 6.0, "carbs": 0.0, "fiber": 0.0 },
+            { "name": "盐、黑胡椒", "portion": "少量", "calories": 0, "protein": 0.0, "fat": 0.0, "carbs": 0.0, "fiber": 0.0 }
+          ]
+        }
+      ],
+      "curatedAdvice": [
+        {
+          "tag": "开局黄金配比",
+          "tone": "ok",
+          "text": "早餐仅 517 kcal 且脂肪控制在 14.6g（多为橄榄油优质单不饱和脂肪），同时吃到 39g 蛋白和 9.8g 膳食纤维，给全天留足了轻松达标的余地。"
+        },
+        {
+          "tag": "午晚餐搭配方向",
+          "tone": "info",
+          "text": "全天还需约 85～95g 蛋白质与 ~15g 膳食纤维，午晚餐各安排一份 150g 左右瘦肉/鱼虾/豆制品 + 大份深色绿叶菜，热量轻松稳在目标区间。"
+        },
+        {
+          "tag": "别忘补水打卡",
+          "tone": "muted",
+          "text": "上午趁工作间隙先喝满第 1～2 杯工作水杯（500～1000 ml），让今天的小量杯早早冲向 2200 ml 绿灯！"
+        }
+      ]
+    },
     {
       "date": "2026-12-01",
       "weekday": "周二",
