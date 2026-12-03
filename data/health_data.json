@@ -2,7 +2,7 @@
   "meta": {
     "title": "XT 个人健康与营养仪表盘",
     "subtitle": "身体目标测算 · 每日饮食追踪 · 体检指标随访",
-    "lastUpdated": "2026-12-03 08:05",
+    "lastUpdated": "2026-12-03 11:38",
     "version": "v2.1",
     "githubRepo": "xietao0078-netizen/health",
     "githubBranch": "main",
@@ -102,8 +102,8 @@
     {
       "date": "2026-12-03",
       "weekday": "周四",
-      "updatedAt": "2026-12-03 08:05",
-      "waterMl": 0,
+      "updatedAt": "2026-12-03 11:38",
+      "waterMl": 500,
       "meals": [
         {
           "id": "breakfast",
@@ -140,7 +140,7 @@
         {
           "tag": "补足膳食纤维与饮水",
           "tone": "info",
-          "text": "当前膳食纤维 6.1g，午晚餐可多安排西兰花、绿叶菜、菌菇或杂粮凑足 25g；同时记得开启今日 2200 ml 饮水打卡。"
+          "text": "当前膳食纤维 6.1g，午晚餐可多安排西兰花、绿叶菜、菌菇或杂粮凑足 25g；今日已饮水 500 ml（23%），下午到晚间继续补足约 1700 ml 即可满格。"
         }
       ]
     },
