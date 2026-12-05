@@ -2,7 +2,7 @@
   "meta": {
     "title": "XT 个人健康与营养仪表盘",
     "subtitle": "身体目标测算 · 每日饮食追踪 · 体检指标随访",
-    "lastUpdated": "2026-12-05 10:44",
+    "lastUpdated": "2026-12-05 11:44",
     "version": "v2.1",
     "githubRepo": "xietao0078-netizen/health",
     "githubBranch": "main",
@@ -20,6 +20,10 @@
       "工作水杯": {
         "ml": 500,
         "note": "红色直身杯（高约14cm、口径约8.6cm），满容积约560ml，日常八九分满按500ml计"
+      },
+      "家用水杯": {
+        "ml": 570,
+        "note": "实称装水量570g（按水密度≈1.0g/ml计），统一按570ml/杯计入（半杯285ml）"
       }
     },
     "defaultGoals": {
