@@ -20,6 +20,8 @@
   let calendarMonth = new Date().getMonth();
   let cloudSyncTimer = null;
   let isSyncing = false;
+  let isRefreshing = false;
+  let lastFetchAt = 0;
   let toastTimer = null;
 
   // Photo AI modal state
@@ -2412,7 +2414,7 @@
     });
   }
 
-  function applyLoadedData(data, preferRemoteState = false) {
+  function applyLoadedData(data, preferRemoteState = false, preferDate = null) {
     healthData = data;
     $("#app-title").textContent = healthData.meta.title;
     $("#app-subtitle").textContent = healthData.meta.subtitle;
@@ -2427,11 +2429,115 @@
     }
 
     renderBodyMetrics();
-    populateDateSelector();
+    populateDateSelector(preferDate);
     syncCalendarMonthToDate(currentDate);
     syncGoalInputsUI();
     renderMedicalPage();
     renderAllDynamic();
+  }
+
+  async function loadDashboardData({ isManual = false } = {}) {
+    if (isRefreshing) return;
+    isRefreshing = true;
+
+    const btn = $("#refresh-data-btn");
+    const labelEl = btn ? btn.querySelector(".refresh-label") : null;
+    if (btn) {
+      btn.disabled = true;
+      btn.classList.add("spinning");
+      if (isManual && labelEl) labelEl.textContent = "刷新中";
+    }
+
+    const prevLastUpdated = healthData?.meta?.lastUpdated || null;
+    const prevLatestDate = healthData?.dietLogs?.[0]?.date || null;
+    const token = getGitHubToken();
+
+    try {
+      const res = await fetch(`./data/health_data.json?t=${Date.now()}&_=${Math.random().toString(36).slice(2)}`, {
+        cache: "no-store",
+        headers: { "Cache-Control": "no-cache" },
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const staticData = await res.json();
+      if (!healthData) healthData = staticData;
+
+      let nextData = staticData;
+      let preferRemote = false;
+
+      if (token) {
+        updateCloudUI("syncing");
+        try {
+          const { data: remoteData } = await fetchFromGitHubAPI(token);
+          nextData = remoteData;
+          preferRemote = true;
+          setStorage(STORAGE_LAST_SYNC_KEY, formatNowTimestamp());
+          updateCloudUI(isManual ? "synced" : "connected");
+        } catch (err) {
+          if (isManual) throw err;
+          updateCloudUI("error", "拉取云端失败，已回退展示静态版本");
+        }
+      } else {
+        try {
+          const localRaw = localStorage.getItem(STORAGE_LOCAL_DATA_KEY);
+          if (localRaw) {
+            const localParsed = JSON.parse(localRaw);
+            if (localParsed?.meta?.lastUpdated && localParsed.meta.lastUpdated > staticData.meta.lastUpdated) {
+              nextData = localParsed;
+            }
+          }
+        } catch {
+          // ignore
+        }
+        updateCloudUI("idle");
+      }
+
+      const nextLatestDate = nextData?.dietLogs?.[0]?.date || null;
+      const preferDate = !currentDate || currentDate === prevLatestDate ? nextLatestDate : currentDate;
+      applyLoadedData(nextData, preferRemote, preferDate);
+      lastFetchAt = Date.now();
+      $("#load-error").classList.add("hidden");
+
+      if (isManual) {
+        const nextTs = nextData?.meta?.lastUpdated || "--";
+        if (prevLastUpdated && nextTs !== prevLastUpdated) {
+          showToast(`已刷新至最新数据（${nextTs}）✓`, "ok");
+        } else {
+          showToast(`已是最新数据（更新于 ${nextTs}）✓`, "ok");
+        }
+      }
+    } catch (err) {
+      if (!healthData) {
+        const banner = $("#load-error");
+        banner.classList.remove("hidden");
+        banner.innerHTML = `无法加载健康数据文件（<code>./data/health_data.json</code>）：${err.message}。`;
+      } else if (isManual) {
+        showToast(`刷新失败：${err.message}`, "err");
+      }
+    } finally {
+      isRefreshing = false;
+      if (btn) {
+        btn.disabled = false;
+        btn.classList.remove("spinning");
+        if (labelEl) labelEl.textContent = "刷新";
+      }
+    }
+  }
+
+  function bindRefreshControls() {
+    const btn = $("#refresh-data-btn");
+    if (btn) {
+      btn.addEventListener("click", () => loadDashboardData({ isManual: true }));
+    }
+
+    const autoRefreshOnResume = () => {
+      if (document.visibilityState === "visible" && healthData && Date.now() - lastFetchAt > 15000) {
+        loadDashboardData({ isManual: false });
+      }
+    };
+    document.addEventListener("visibilitychange", autoRefreshOnResume);
+    window.addEventListener("pageshow", (e) => {
+      if (e.persisted) autoRefreshOnResume();
+    });
   }
 
   async function init() {
@@ -2444,47 +2550,9 @@
     bindMealModal();
     bindWeightModal();
     bindWaterModal();
+    bindRefreshControls();
 
-    const token = getGitHubToken();
-    try {
-      const res = await fetch(`./data/health_data.json?t=${Date.now()}`, { cache: "no-store" });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const staticData = await res.json();
-      healthData = staticData;
-
-      if (token) {
-        updateCloudUI("syncing");
-        try {
-          const { data: remoteData } = await fetchFromGitHubAPI(token);
-          applyLoadedData(remoteData, true);
-          setStorage(STORAGE_LAST_SYNC_KEY, formatNowTimestamp());
-          updateCloudUI("connected");
-        } catch {
-          applyLoadedData(staticData, false);
-          updateCloudUI("error", "初始化拉取云端失败，已回退展示静态版本");
-        }
-      } else {
-        // If user logged meals locally without GitHub Token and local backup is newer, restore it
-        let chosen = staticData;
-        try {
-          const localRaw = localStorage.getItem(STORAGE_LOCAL_DATA_KEY);
-          if (localRaw) {
-            const localParsed = JSON.parse(localRaw);
-            if (localParsed?.meta?.lastUpdated && localParsed.meta.lastUpdated > staticData.meta.lastUpdated) {
-              chosen = localParsed;
-            }
-          }
-        } catch {
-          // ignore
-        }
-        applyLoadedData(chosen, false);
-        updateCloudUI("idle");
-      }
-    } catch (err) {
-      const banner = $("#load-error");
-      banner.classList.remove("hidden");
-      banner.innerHTML = `无法加载健康数据文件（<code>./data/health_data.json</code>）：${err.message}。`;
-    }
+    await loadDashboardData({ isManual: false });
   }
 
   document.addEventListener("DOMContentLoaded", init);

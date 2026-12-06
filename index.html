@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-title" content="健康仪表盘" />
   <meta name="theme-color" content="#f7f4ee" />
   <title>个人健康与营养仪表盘 · Health Hub</title>
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=2.2" />
 </head>
 <body>
   <div class="app-shell">
@@ -42,6 +42,13 @@
             <span>系统设置</span>
           </button>
         </nav>
+        <button class="refresh-btn" id="refresh-data-btn" type="button" title="刷新最新数据" aria-label="刷新最新数据">
+          <svg class="refresh-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+            <polyline points="21 3 21 9 15 9" />
+          </svg>
+          <span class="refresh-label">刷新</span>
+        </button>
       </div>
     </header>
 
@@ -710,6 +717,6 @@
     </button>
   </nav>
 
-  <script src="./app.js"></script>
+  <script src="./app.js?v=2.2"></script>
 </body>
 </html>

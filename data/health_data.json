@@ -2,8 +2,8 @@
   "meta": {
     "title": "XT 个人健康与营养仪表盘",
     "subtitle": "身体目标测算 · 每日饮食追踪 · 体检指标随访",
-    "lastUpdated": "2026-12-06 13:57",
-    "version": "v2.1",
+    "lastUpdated": "2026-12-06 14:14",
+    "version": "v2.2",
     "githubRepo": "xietao0078-netizen/health",
     "githubBranch": "main",
     "dataFilePath": "data/health_data.json"
