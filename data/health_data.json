@@ -2,7 +2,7 @@
   "meta": {
     "title": "XT 个人健康与营养仪表盘",
     "subtitle": "身体目标测算 · 每日饮食追踪 · 体检指标随访",
-    "lastUpdated": "2026-12-05 18:55",
+    "lastUpdated": "2026-12-06 08:47",
     "version": "v2.1",
     "githubRepo": "xietao0078-netizen/health",
     "githubBranch": "main",
@@ -103,6 +103,51 @@
     ]
   },
   "dietLogs": [
+    {
+      "date": "2026-12-06",
+      "weekday": "周日",
+      "updatedAt": "2026-12-06 08:47",
+      "waterMl": 0,
+      "meals": [
+        {
+          "id": "breakfast",
+          "type": "早餐",
+          "time": "08:47",
+          "title": "橄榄油鸡胸蛋白原味恰巴塔三明治",
+          "calories": 351,
+          "protein": 29.7,
+          "fat": 7.8,
+          "carbs": 40.5,
+          "fiber": 2.0,
+          "rating": "优秀",
+          "comment": "极其清爽温和的周日低脂开局！总热量仅 351 kcal、脂肪仅 7.8g（5g 橄榄油为主），精准对冲昨日鱼火锅与奶酪欧包带来的油脂；蛋白占比达 33.8%，零辣无刺激。",
+          "items": [
+            { "name": "盒马烘焙原味恰巴塔", "portion": "1个约80g（无油无糖）", "calories": 196, "protein": 6.8, "fat": 1.0, "carbs": 40.0, "fiber": 2.0 },
+            { "name": "白羽鸡胸肉（生重）", "portion": "1片约85g（850g/10片装）", "calories": 92, "protein": 19.1, "fat": 1.7, "carbs": 0.0, "fiber": 0.0 },
+            { "name": "鸡蛋（去蛋黄，纯蛋白）", "portion": "1个（约34g蛋白，去蛋黄）", "calories": 18, "protein": 3.8, "fat": 0.1, "carbs": 0.5, "fiber": 0.0 },
+            { "name": "特级初榨橄榄油", "portion": "5g", "calories": 45, "protein": 0.0, "fat": 5.0, "carbs": 0.0, "fiber": 0.0 },
+            { "name": "盐、生抽", "portion": "少量（微量生抽提鲜）", "calories": 0, "protein": 0.0, "fat": 0.0, "carbs": 0.0, "fiber": 0.0 }
+          ]
+        }
+      ],
+      "curatedAdvice": [
+        {
+          "tag": "极低脂轻盈开局·拉平昨日油脂",
+          "tone": "ok",
+          "text": "早餐仅 351 kcal、脂肪低至 7.8g，零辛辣不刺激，对逆转脂肪肝、降 LDL 及昨夜痔疮温和养护都很友好。"
+        },
+        {
+          "tag": "午晚餐均分软熟蔬菜与高蛋白",
+          "tone": "info",
+          "text": "早餐纤维仅 2.0g 且总热量充裕；午晚餐建议把软熟蔬菜（熟彩椒/胡萝卜/白菜/白萝卜/土豆等）与高蛋白（鸡胸肉/虾仁/蛋白）均分进两顿，温和补足 18~22g 纤维与 120g+ 蛋白。"
+        },
+        {
+          "tag": "坚持纯温白水+温和养护",
+          "tone": "muted",
+          "text": "今日在家记得用家用水杯（370 ml/杯）分次喝够 5~6 杯纯温白水，保持大便偏软好解并配合 40℃ 温水坐浴。"
+        }
+      ]
+    },
     {
       "date": "2026-12-05",
       "weekday": "周六",
