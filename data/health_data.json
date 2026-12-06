@@ -2,7 +2,7 @@
   "meta": {
     "title": "XT 个人健康与营养仪表盘",
     "subtitle": "身体目标测算 · 每日饮食追踪 · 体检指标随访",
-    "lastUpdated": "2026-12-06 08:47",
+    "lastUpdated": "2026-12-06 11:11",
     "version": "v2.1",
     "githubRepo": "xietao0078-netizen/health",
     "githubBranch": "main",
@@ -106,8 +106,8 @@
     {
       "date": "2026-12-06",
       "weekday": "周日",
-      "updatedAt": "2026-12-06 08:47",
-      "waterMl": 0,
+      "updatedAt": "2026-12-06 11:11",
+      "waterMl": 500,
       "meals": [
         {
           "id": "breakfast",
@@ -144,7 +144,7 @@
         {
           "tag": "坚持纯温白水+温和养护",
           "tone": "muted",
-          "text": "今日在家记得用家用水杯（370 ml/杯）分次喝够 5~6 杯纯温白水，保持大便偏软好解并配合 40℃ 温水坐浴。"
+          "text": "上午这瓶 0卡0糖0钠东方树叶茉莉花茶已按常规瓶 500 ml 计入（若是 900 ml 大瓶可随时调整），下午到晚间记得换成纯温白水喝够约 1700 ml 并配合 40℃ 温水坐浴。"
         }
       ]
     },
