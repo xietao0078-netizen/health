@@ -2,7 +2,7 @@
   "meta": {
     "title": "XT 个人健康与营养仪表盘",
     "subtitle": "身体目标测算 · 每日饮食追踪 · 体检指标随访",
-    "lastUpdated": "2026-12-06 22:00",
+    "lastUpdated": "2026-12-07 09:06",
     "version": "v2.2",
     "githubRepo": "xietao0078-netizen/health",
     "githubBranch": "main",
@@ -103,6 +103,51 @@
     ]
   },
   "dietLogs": [
+    {
+      "date": "2026-12-07",
+      "weekday": "周一",
+      "updatedAt": "2026-12-07 09:06",
+      "waterMl": 0,
+      "meals": [
+        {
+          "id": "breakfast",
+          "type": "早餐",
+          "time": "09:06",
+          "title": "无盐橄榄油鸡胸彩椒煎蛋原味恰巴塔三明治",
+          "calories": 425,
+          "protein": 33.2,
+          "fat": 12.7,
+          "carbs": 44.3,
+          "fiber": 3.3,
+          "rating": "优秀",
+          "comment": "干净温和零额外盐调料的高蛋白早餐（33.2g 蛋白 / 12.7g 脂肪），刚好帮身体清排昨晚串串的高钠，并契合回归低油护肠的周一节奏。",
+          "items": [
+            { "name": "盒马烘焙原味恰巴塔", "portion": "1个约80g（无油无糖）", "calories": 196, "protein": 6.8, "fat": 1.0, "carbs": 40.0, "fiber": 2.0 },
+            { "name": "白羽鸡胸肉（生重）", "portion": "1片约85g（850g/10片装）", "calories": 92, "protein": 19.1, "fat": 1.7, "carbs": 0.0, "fiber": 0.0 },
+            { "name": "三色彩椒丝", "portion": "约70g", "calories": 20, "protein": 0.7, "fat": 0.1, "carbs": 3.9, "fiber": 1.3 },
+            { "name": "鸡蛋（整蛋）", "portion": "1个（约52g）", "calories": 72, "protein": 6.6, "fat": 4.9, "carbs": 0.4, "fiber": 0.0 },
+            { "name": "特级初榨橄榄油", "portion": "5g", "calories": 45, "protein": 0.0, "fat": 5.0, "carbs": 0.0, "fiber": 0.0 }
+          ]
+        }
+      ],
+      "curatedAdvice": [
+        {
+          "tag": "零钠低油好开局",
+          "tone": "ok",
+          "text": "早餐 425 kcal、蛋白 33.2g、脂肪仅 12.7g 且零添加盐，非常利于清排昨晚高蛋白串串的钠与尿酸代谢。"
+        },
+        {
+          "tag": "午晚餐温和低油稳便型",
+          "tone": "info",
+          "text": "结合昨夜 Bristol 5 型偏软便反馈，今天午晚餐继续走家常/低油熟食路线（定制无酱恰巴塔/板烧或水煎鸡胸虾仁+熟软蔬菜，纤维均分至 18~22g），暂避气泡康普茶与重油餐，助回稳至成形香蕉便（Bristol 4 型）。"
+        },
+        {
+          "tag": "工作水杯开启纯温白水",
+          "tone": "muted",
+          "text": "工作日记得用工作水杯（500 ml/杯）喝够 4 杯以上（2000~2200 ml）纯温白水，加速代谢昨晚海鲜与串串高钠。"
+        }
+      ]
+    },
     {
       "date": "2026-12-06",
       "weekday": "周日",
