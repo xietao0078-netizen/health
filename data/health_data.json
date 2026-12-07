@@ -2,7 +2,7 @@
   "meta": {
     "title": "XT 个人健康与营养仪表盘",
     "subtitle": "身体目标测算 · 每日饮食追踪 · 体检指标随访",
-    "lastUpdated": "2026-12-07 09:24",
+    "lastUpdated": "2026-12-07 11:25",
     "version": "v2.2",
     "githubRepo": "xietao0078-netizen/health",
     "githubBranch": "main",
@@ -106,8 +106,8 @@
     {
       "date": "2026-12-07",
       "weekday": "周一",
-      "updatedAt": "2026-12-07 09:24",
-      "waterMl": 330,
+      "updatedAt": "2026-12-07 11:25",
+      "waterMl": 830,
       "meals": [
         {
           "id": "breakfast",
@@ -160,7 +160,7 @@
         {
           "tag": "工作水杯接力补纯温白水",
           "tone": "muted",
-          "text": "当前饮水 330 ml（15%），接下来请全部用工作水杯（500 ml/杯）喝纯温白水，补足 3.5~4 杯（约 1870 ml）即满格且最护肠。"
+          "text": "算上工作水杯第 1 杯（+500 ml），今日已饮水 830 ml（38%）；下午和晚间再喝约 2.7 杯（1370 ml）纯温白水即满格且最护肠。"
         }
       ]
     },
