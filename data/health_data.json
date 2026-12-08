@@ -2,8 +2,8 @@
   "meta": {
     "title": "XT 个人健康与营养仪表盘",
     "subtitle": "身体目标测算 · 每日饮食追踪 · 体检指标随访",
-    "lastUpdated": "2026-12-08 15:24",
-    "version": "v2.2",
+    "lastUpdated": "2026-12-08 15:33",
+    "version": "v2.3",
     "githubRepo": "xietao0078-netizen/health",
     "githubBranch": "main",
     "dataFilePath": "data/health_data.json"
@@ -31,7 +31,13 @@
       "targetBodyFatPct": 17.0,
       "activityLevel": 1.25,
       "paceDeficit": 400
-    }
+    },
+    "waterPresets": [
+      { "id": "wp_200", "ml": 200, "label": "小杯" },
+      { "id": "wp_250", "ml": 250, "label": "标准杯" },
+      { "id": "wp_500", "ml": 500, "label": "一瓶水" },
+      { "id": "wp_m200", "ml": -200, "label": "" }
+    ]
   },
   "bodyMetrics": {
     "latest": {

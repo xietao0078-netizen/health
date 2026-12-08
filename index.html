@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-title" content="健康仪表盘" />
   <meta name="theme-color" content="#f7f4ee" />
   <title>个人健康与营养仪表盘 · Health Hub</title>
-  <link rel="stylesheet" href="./styles.css?v=2.2" />
+  <link rel="stylesheet" href="./styles.css?v=2.3" />
 </head>
 <body>
   <div class="app-shell">
@@ -670,12 +670,51 @@
         <button class="icon-close-btn" id="close-water-modal" type="button" aria-label="关闭">✕</button>
       </div>
 
-      <div class="quick-presets" style="margin-bottom:10px;">
+      <div class="quick-presets" id="water-quick-presets" style="margin-bottom:10px;">
         <span class="small-text muted" style="width:100%;">快捷叠加：</span>
-        <button class="preset-chip" type="button" data-water-add="200">+200 ml（小杯）</button>
-        <button class="preset-chip" type="button" data-water-add="250">+250 ml（标准杯）</button>
-        <button class="preset-chip" type="button" data-water-add="500">+500 ml（一瓶水）</button>
-        <button class="preset-chip" type="button" data-water-add="-200">-200 ml</button>
+        <div class="water-presets-chips" id="water-presets-chips">
+          <button class="preset-chip" type="button" data-water-add="200">+200 ml（小杯）</button>
+          <button class="preset-chip" type="button" data-water-add="250">+250 ml（标准杯）</button>
+          <button class="preset-chip" type="button" data-water-add="500">+500 ml（一瓶水）</button>
+          <button class="preset-chip" type="button" data-water-add="-200">-200 ml</button>
+          <button class="preset-chip preset-chip-custom" id="water-custom-toggle-btn" type="button" aria-expanded="false">⚙ 自定义</button>
+        </div>
+      </div>
+
+      <div id="water-custom-panel" class="water-custom-panel hidden">
+        <div class="modal-tabs water-custom-tabs" role="tablist" aria-label="自定义快捷饮水量">
+          <button class="modal-tab active" type="button" data-water-custom-tab="add" role="tab" aria-selected="true">新建快捷饮水量</button>
+          <button class="modal-tab" type="button" data-water-custom-tab="delete" role="tab" aria-selected="false">删除快捷饮水量</button>
+        </div>
+
+        <div id="water-custom-add-pane" class="water-custom-pane">
+          <div class="water-sign-toggle" role="group" aria-label="叠加方向">
+            <button class="water-sign-btn active" type="button" data-water-sign="1">+ 增加</button>
+            <button class="water-sign-btn" type="button" data-water-sign="-1">- 减少</button>
+          </div>
+          <div class="water-custom-grid">
+            <div class="field-box">
+              <label for="water-custom-ml-input">饮水量（ml）</label>
+              <input id="water-custom-ml-input" type="number" inputmode="numeric" min="1" max="3000" step="10" placeholder="如 370" />
+            </div>
+            <div class="field-box">
+              <label for="water-custom-label-input">名称备注（选填）</label>
+              <input id="water-custom-label-input" type="text" maxlength="12" placeholder="如 家用水杯" />
+            </div>
+          </div>
+          <div class="water-custom-footer">
+            <span class="small-text muted" id="water-custom-preview">预览：请输入饮水量</span>
+            <button class="btn-primary btn-sm" id="water-custom-add-btn" type="button">添加到快捷叠加</button>
+          </div>
+        </div>
+
+        <div id="water-custom-delete-pane" class="water-custom-pane hidden">
+          <div id="water-custom-delete-list" class="water-custom-delete-list"></div>
+          <div class="water-custom-footer">
+            <span class="small-text muted">点击删除即可移除对应快捷按钮</span>
+            <button class="btn-ghost btn-xs" id="water-custom-reset-btn" type="button">恢复默认</button>
+          </div>
+        </div>
       </div>
 
       <div class="field-box">
@@ -717,6 +756,6 @@
     </button>
   </nav>
 
-  <script src="./app.js?v=2.2"></script>
+  <script src="./app.js?v=2.3"></script>
 </body>
 </html>

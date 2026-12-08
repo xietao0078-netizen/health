@@ -1,6 +1,7 @@
 (() => {
   const STORAGE_GOALS_KEY = "xt_health_goals_v1";
   const STORAGE_CHECKS_KEY = "xt_health_followups_v1";
+  const STORAGE_WATER_PRESETS_KEY = "xt_health_water_presets_v1";
   const STORAGE_GH_TOKEN_KEY = "xt_health_github_pat_v1";
   const STORAGE_LAST_SYNC_KEY = "xt_health_last_cloud_sync_v1";
   const STORAGE_GEMINI_KEY = "xt_health_gemini_key_v1";
@@ -8,6 +9,12 @@
   const STORAGE_LOCAL_DATA_KEY = "xt_health_local_data_v1";
 
   const WEEKDAYS = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+  const DEFAULT_WATER_PRESETS = [
+    { id: "wp_200", ml: 200, label: "小杯" },
+    { id: "wp_250", ml: 250, label: "标准杯" },
+    { id: "wp_500", ml: 500, label: "一瓶水" },
+    { id: "wp_m200", ml: -200, label: "" },
+  ];
 
   let healthData = null;
   let currentDate = null;
@@ -15,10 +22,13 @@
   let trendChartMode = "all";
   let userGoals = null;
   let savedChecks = {};
+  let waterPresets = DEFAULT_WATER_PRESETS.map((p) => ({ ...p }));
+  let waterCustomSign = 1;
   let expandedMealIds = new Set();
   let calendarYear = new Date().getFullYear();
   let calendarMonth = new Date().getMonth();
   let cloudSyncTimer = null;
+  let waterPresetsSyncTimer = null;
   let isSyncing = false;
   let isRefreshing = false;
   let lastFetchAt = 0;
@@ -341,12 +351,28 @@
       activityLevel: userGoals.activityLevel,
       paceDeficit: userGoals.paceDeficit,
     };
+    targetData.profile.waterPresets = normalizeWaterPresets(waterPresets);
     if (targetData.medicalReport && Array.isArray(targetData.medicalReport.followUpChecklist)) {
       targetData.medicalReport.followUpChecklist = targetData.medicalReport.followUpChecklist.map((item) => ({
         ...item,
         done: savedChecks[item.id] !== undefined ? Boolean(savedChecks[item.id]) : Boolean(item.done),
       }));
     }
+  }
+
+  function upsertWaterPresetsIntoData(targetData, presets) {
+    targetData.profile = targetData.profile || {};
+    targetData.profile.waterPresets = normalizeWaterPresets(presets);
+  }
+
+  function scheduleWaterPresetsCloudSync(reason, delayMs = 600) {
+    if (!getGitHubToken()) return;
+    updateCloudUI("syncing");
+    clearTimeout(waterPresetsSyncTimer);
+    waterPresetsSyncTimer = setTimeout(() => {
+      const snapshot = normalizeWaterPresets(waterPresets);
+      pushPatchToGitHub((remote) => upsertWaterPresetsIntoData(remote, snapshot), reason);
+    }, delayMs);
   }
 
   function scheduleGoalsCloudSync(reason, delayMs = 1100) {
@@ -492,6 +518,61 @@
 
   function saveChecksLocal() {
     setStorage(STORAGE_CHECKS_KEY, JSON.stringify(savedChecks));
+  }
+
+  function normalizeWaterPresets(list) {
+    if (!Array.isArray(list)) return DEFAULT_WATER_PRESETS.map((p) => ({ ...p }));
+    const seen = new Set();
+    const out = [];
+    list.forEach((item, idx) => {
+      if (!item || typeof item !== "object") return;
+      const rawMl = Math.round(Number(item.ml) || 0);
+      if (!rawMl) return;
+      const ml = rawMl > 0 ? clamp(rawMl, 1, 3000) : -clamp(Math.abs(rawMl), 1, 3000);
+      const label = typeof item.label === "string" ? item.label.trim().slice(0, 16) : "";
+      const dedupeKey = `${ml}::${label}`;
+      if (seen.has(dedupeKey)) return;
+      seen.add(dedupeKey);
+      out.push({
+        id: typeof item.id === "string" && item.id.trim() ? item.id.trim() : `wp_${ml}_${idx}`,
+        ml,
+        label,
+      });
+    });
+    return out;
+  }
+
+  function formatWaterPresetText(preset) {
+    const sign = preset.ml > 0 ? "+" : "";
+    const base = `${sign}${preset.ml} ml`;
+    return preset.label ? `${base}（${preset.label}）` : base;
+  }
+
+  function loadSavedWaterPresets(remotePresets, preferRemote = false) {
+    if (preferRemote && Array.isArray(remotePresets)) {
+      return normalizeWaterPresets(remotePresets);
+    }
+    try {
+      const raw = localStorage.getItem(STORAGE_WATER_PRESETS_KEY);
+      if (raw !== null) {
+        return normalizeWaterPresets(JSON.parse(raw));
+      }
+    } catch {
+      // ignore
+    }
+    if (Array.isArray(remotePresets)) {
+      return normalizeWaterPresets(remotePresets);
+    }
+    return DEFAULT_WATER_PRESETS.map((p) => ({ ...p }));
+  }
+
+  function saveWaterPresetsLocal() {
+    setStorage(STORAGE_WATER_PRESETS_KEY, JSON.stringify(waterPresets));
+    if (healthData) {
+      healthData.profile = healthData.profile || {};
+      healthData.profile.waterPresets = normalizeWaterPresets(waterPresets);
+      saveLocalDataBackup();
+    }
   }
 
   // ==================== NUTRITION CALCULATOR ====================
@@ -2057,7 +2138,7 @@
     });
 
     // Manual Presets & Save
-    $$(".preset-chip").forEach((chip) => {
+    $$(".preset-chip[data-preset]").forEach((chip) => {
       chip.addEventListener("click", () => {
         const p = JSON.parse(chip.getAttribute("data-preset"));
         $("#manual-title").value = p.title;
@@ -2150,16 +2231,160 @@
     });
   }
 
+  function renderWaterPresetsUI() {
+    const chipsContainer = $("#water-presets-chips");
+    const customPanel = $("#water-custom-panel");
+    const deleteListEl = $("#water-custom-delete-list");
+    if (!chipsContainer) return;
+
+    const isPanelOpen = customPanel ? !customPanel.classList.contains("hidden") : false;
+    chipsContainer.innerHTML = "";
+
+    waterPresets.forEach((preset) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "preset-chip";
+      btn.setAttribute("data-water-add", String(preset.ml));
+      btn.textContent = formatWaterPresetText(preset);
+      btn.addEventListener("click", () => {
+        const cur = Number($("#water-ml-input").value) || 0;
+        $("#water-ml-input").value = clamp(cur + preset.ml, 0, 6000);
+      });
+      chipsContainer.appendChild(btn);
+    });
+
+    const customBtn = document.createElement("button");
+    customBtn.type = "button";
+    customBtn.id = "water-custom-toggle-btn";
+    customBtn.className = `preset-chip preset-chip-custom${isPanelOpen ? " active" : ""}`;
+    customBtn.setAttribute("aria-expanded", String(isPanelOpen));
+    customBtn.textContent = isPanelOpen ? "⚙ 收起自定义" : "⚙ 自定义";
+    customBtn.addEventListener("click", () => {
+      setWaterCustomPanelOpen(customPanel.classList.contains("hidden"));
+    });
+    chipsContainer.appendChild(customBtn);
+
+    if (deleteListEl) {
+      deleteListEl.innerHTML = "";
+      if (!waterPresets.length) {
+        const empty = document.createElement("div");
+        empty.className = "water-custom-empty";
+        empty.textContent = "暂无快捷饮水量，可切换到「新建快捷饮水量」添加或恢复默认";
+        deleteListEl.appendChild(empty);
+      } else {
+        waterPresets.forEach((preset) => {
+          const row = document.createElement("div");
+          row.className = "water-custom-delete-item";
+
+          const labelSpan = document.createElement("span");
+          labelSpan.className = "water-custom-delete-name";
+          labelSpan.textContent = formatWaterPresetText(preset);
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn-danger-ghost btn-xs";
+          delBtn.textContent = "删除";
+          delBtn.addEventListener("click", () => {
+            waterPresets = waterPresets.filter((item) => item.id !== preset.id);
+            saveWaterPresetsLocal();
+            renderWaterPresetsUI();
+            showToast(`已删除 ${formatWaterPresetText(preset)}`, "info");
+            scheduleWaterPresetsCloudSync(`remove water preset ${preset.ml}ml`);
+          });
+
+          row.appendChild(labelSpan);
+          row.appendChild(delBtn);
+          deleteListEl.appendChild(row);
+        });
+      }
+    }
+  }
+
+  function setWaterCustomPanelOpen(open) {
+    const customPanel = $("#water-custom-panel");
+    const toggleBtn = $("#water-custom-toggle-btn");
+    if (!customPanel) return;
+    customPanel.classList.toggle("hidden", !open);
+    if (toggleBtn) {
+      toggleBtn.classList.toggle("active", open);
+      toggleBtn.setAttribute("aria-expanded", String(open));
+      toggleBtn.textContent = open ? "⚙ 收起自定义" : "⚙ 自定义";
+    }
+  }
+
   function bindWaterModal() {
     const modal = $("#water-modal");
     const openBtn = $("#water-cup-widget");
     if (!modal || !openBtn) return;
+
+    const mlInput = $("#water-custom-ml-input");
+    const labelInput = $("#water-custom-label-input");
+    const previewEl = $("#water-custom-preview");
+
+    const switchCustomTab = (tab) => {
+      $$("[data-water-custom-tab]").forEach((btn) => {
+        const active = btn.getAttribute("data-water-custom-tab") === tab;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", String(active));
+      });
+      $("#water-custom-add-pane")?.classList.toggle("hidden", tab !== "add");
+      $("#water-custom-delete-pane")?.classList.toggle("hidden", tab !== "delete");
+    };
+
+    const getPendingPresetDelta = () => {
+      const raw = Number(mlInput?.value);
+      if (!Number.isFinite(raw) || raw === 0) return 0;
+      const absMl = clamp(Math.round(Math.abs(raw)), 1, 3000);
+      return raw < 0 ? -absMl : waterCustomSign * absMl;
+    };
+
+    const updateCustomPreview = () => {
+      if (!previewEl) return;
+      const delta = getPendingPresetDelta();
+      if (!delta) {
+        previewEl.textContent = "预览：请输入饮水量";
+        return;
+      }
+      const label = (labelInput?.value || "").trim().slice(0, 16);
+      previewEl.textContent = `预览：${formatWaterPresetText({ ml: delta, label })}`;
+    };
+
+    const handleAddPreset = () => {
+      const delta = getPendingPresetDelta();
+      if (!delta) {
+        showToast("请输入 1～3000 ml 的有效饮水量", "err");
+        mlInput?.focus();
+        return;
+      }
+      const label = (labelInput?.value || "").trim().slice(0, 16);
+      const exists = waterPresets.some((p) => p.ml === delta && p.label === label);
+      if (exists) {
+        showToast("该快捷饮水量已存在", "err");
+        return;
+      }
+      const newPreset = {
+        id: `wp_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        ml: delta,
+        label,
+      };
+      waterPresets.push(newPreset);
+      saveWaterPresetsLocal();
+      renderWaterPresetsUI();
+      if (mlInput) mlInput.value = "";
+      if (labelInput) labelInput.value = "";
+      updateCustomPreview();
+      showToast(`已添加 ${formatWaterPresetText(newPreset)} ✓`, "ok");
+      scheduleWaterPresetsCloudSync(`add water preset ${delta}ml`);
+    };
 
     openBtn.addEventListener("click", () => {
       const dayLog = getSelectedDayLog();
       const targets = calculateNutritionTargets();
       $("#water-ml-input").value = Math.max(0, Math.round(Number(dayLog.waterMl) || 0));
       $("#water-modal-desc").textContent = `${dayLog.date} · 结合当前体重与活动量，推荐每日饮水 ${targets.waterTargetMl} ml`;
+      setWaterCustomPanelOpen(false);
+      switchCustomTab("add");
+      renderWaterPresetsUI();
       modal.classList.remove("hidden");
     });
 
@@ -2168,12 +2393,41 @@
       if (e.target === modal) modal.classList.add("hidden");
     });
 
-    $$("[data-water-add]").forEach((btn) => {
+    $$("[data-water-custom-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => switchCustomTab(btn.getAttribute("data-water-custom-tab")));
+    });
+
+    $$("[data-water-sign]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const delta = Number(btn.getAttribute("data-water-add")) || 0;
-        const cur = Number($("#water-ml-input").value) || 0;
-        $("#water-ml-input").value = clamp(cur + delta, 0, 6000);
+        waterCustomSign = Number(btn.getAttribute("data-water-sign")) < 0 ? -1 : 1;
+        $$("[data-water-sign]").forEach((b) => b.classList.toggle("active", b === btn));
+        updateCustomPreview();
       });
+    });
+
+    mlInput?.addEventListener("input", updateCustomPreview);
+    labelInput?.addEventListener("input", updateCustomPreview);
+    mlInput?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        handleAddPreset();
+      }
+    });
+    labelInput?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        handleAddPreset();
+      }
+    });
+
+    $("#water-custom-add-btn")?.addEventListener("click", handleAddPreset);
+
+    $("#water-custom-reset-btn")?.addEventListener("click", () => {
+      waterPresets = DEFAULT_WATER_PRESETS.map((p) => ({ ...p }));
+      saveWaterPresetsLocal();
+      renderWaterPresetsUI();
+      showToast("已恢复默认快捷饮水量 ✓", "ok");
+      scheduleWaterPresetsCloudSync("reset water presets");
     });
 
     $("#save-water-btn").addEventListener("click", async () => {
@@ -2423,10 +2677,15 @@
 
     userGoals = loadSavedGoals(healthData.profile.defaultGoals, preferRemoteState);
     savedChecks = loadSavedChecks(healthData.medicalReport.followUpChecklist, preferRemoteState);
+    waterPresets = loadSavedWaterPresets(healthData.profile?.waterPresets, preferRemoteState);
     if (preferRemoteState) {
       saveGoalsLocal();
       saveChecksLocal();
+      if (Array.isArray(healthData.profile?.waterPresets)) {
+        saveWaterPresetsLocal();
+      }
     }
+    renderWaterPresetsUI();
 
     renderBodyMetrics();
     populateDateSelector(preferDate);
