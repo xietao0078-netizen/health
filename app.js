@@ -2,6 +2,7 @@
   const STORAGE_GOALS_KEY = "xt_health_goals_v1";
   const STORAGE_CHECKS_KEY = "xt_health_followups_v1";
   const STORAGE_WATER_PRESETS_KEY = "xt_health_water_presets_v1";
+  const STORAGE_PENDING_WATER_KEY = "xt_health_pending_water_v1";
   const STORAGE_GH_TOKEN_KEY = "xt_health_github_pat_v1";
   const STORAGE_LAST_SYNC_KEY = "xt_health_last_cloud_sync_v1";
   const STORAGE_GEMINI_KEY = "xt_health_gemini_key_v1";
@@ -573,6 +574,92 @@
       healthData.profile.waterPresets = normalizeWaterPresets(waterPresets);
       saveLocalDataBackup();
     }
+  }
+
+  function loadPendingWaterMap() {
+    try {
+      const raw = localStorage.getItem(STORAGE_PENDING_WATER_KEY);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function savePendingWaterMap(map) {
+    setStorage(STORAGE_PENDING_WATER_KEY, JSON.stringify(map || {}));
+  }
+
+  function recordPendingWater(dateStr, waterMl, synced = false) {
+    if (!dateStr) return;
+    const map = loadPendingWaterMap();
+    map[dateStr] = {
+      waterMl: Math.max(0, Math.round(Number(waterMl) || 0)),
+      savedAt: formatNowTimestamp(),
+      synced: Boolean(synced),
+    };
+    savePendingWaterMap(map);
+  }
+
+  function mergeLocalUnsyncedWaterIntoData(targetData) {
+    if (!targetData || !Array.isArray(targetData.dietLogs)) return [];
+    const pendingMap = loadPendingWaterMap();
+    const datesToRetry = [];
+    let changed = false;
+
+    // Also rescue recent unsynced waterMl from legacy local backup if target day still has 0
+    try {
+      const localRaw = localStorage.getItem(STORAGE_LOCAL_DATA_KEY);
+      if (localRaw) {
+        const localParsed = JSON.parse(localRaw);
+        const todayStr = getTodayDateStr();
+        (localParsed?.dietLogs || []).forEach((localDay) => {
+          if (!localDay?.date) return;
+          const localWater = Math.max(0, Math.round(Number(localDay.waterMl) || 0));
+          if (localWater <= 0 || pendingMap[localDay.date]) return;
+          const targetDay = targetData.dietLogs.find((d) => d.date === localDay.date);
+          const targetWater = Math.max(0, Math.round(Number(targetDay?.waterMl) || 0));
+          if (targetWater === 0 && (localDay.date === todayStr || (localDay.updatedAt && localDay.updatedAt >= (targetDay?.updatedAt || "")))) {
+            pendingMap[localDay.date] = {
+              waterMl: localWater,
+              savedAt: localDay.updatedAt || formatNowTimestamp(),
+              synced: false,
+            };
+            changed = true;
+          }
+        });
+      }
+    } catch {
+      // ignore
+    }
+
+    Object.entries(pendingMap).forEach(([dateStr, entry]) => {
+      if (!entry || entry.synced) return;
+      const targetDay = targetData.dietLogs.find((d) => d.date === dateStr);
+      const targetWater = Math.max(0, Math.round(Number(targetDay?.waterMl) || 0));
+      const pendingWater = Math.max(0, Math.round(Number(entry.waterMl) || 0));
+
+      if (targetWater === pendingWater) {
+        entry.synced = true;
+        changed = true;
+        return;
+      }
+
+      if (targetWater === 0 || (entry.savedAt && (!targetDay?.updatedAt || entry.savedAt >= targetDay.updatedAt))) {
+        upsertWaterIntoData(targetData, dateStr, pendingWater);
+        if (getGitHubToken()) {
+          datesToRetry.push({ dateStr, waterMl: pendingWater });
+        }
+      } else {
+        // Server has a newer non-zero water record; keep server record and clear stale pending flag
+        entry.synced = true;
+        changed = true;
+      }
+    });
+
+    if (changed) savePendingWaterMap(pendingMap);
+    return datesToRetry;
   }
 
   // ==================== NUTRITION CALCULATOR ====================
@@ -2382,6 +2469,16 @@
       const targets = calculateNutritionTargets();
       $("#water-ml-input").value = Math.max(0, Math.round(Number(dayLog.waterMl) || 0));
       $("#water-modal-desc").textContent = `${dayLog.date} · 结合当前体重与活动量，推荐每日饮水 ${targets.waterTargetMl} ml`;
+      const syncHint = $("#water-sync-hint");
+      if (syncHint) {
+        if (getGitHubToken()) {
+          syncHint.textContent = "☁️ 已连接 GitHub 云端：点击保存后会等待云端写入完成";
+          syncHint.style.color = "var(--primary)";
+        } else {
+          syncHint.textContent = "📱 当前未绑定 GitHub Token：仅保存本机（已开启防覆盖保护；在「系统设置」绑定可同步云端）";
+          syncHint.style.color = "var(--muted)";
+        }
+      }
       setWaterCustomPanelOpen(false);
       switchCustomTab("add");
       renderWaterPresetsUI();
@@ -2431,13 +2528,30 @@
     });
 
     $("#save-water-btn").addEventListener("click", async () => {
+      const btn = $("#save-water-btn");
       const dateStr = currentDate || getTodayDateStr();
       const waterMl = clamp(Math.round(Number($("#water-ml-input").value) || 0), 0, 6000);
+      recordPendingWater(dateStr, waterMl, false);
       upsertWaterIntoData(healthData, dateStr, waterMl);
+      saveLocalDataBackup();
       populateDateSelector(dateStr);
       renderAllDynamic();
-      modal.classList.add("hidden");
-      await pushPatchToGitHub((remote) => upsertWaterIntoData(remote, dateStr, waterMl), `log water ${waterMl}ml (${dateStr})`);
+
+      const hasToken = Boolean(getGitHubToken());
+      if (hasToken) {
+        btn.disabled = true;
+        btn.textContent = "⏳ 正在保存并同步云端…";
+      }
+      try {
+        const ok = await pushPatchToGitHub((remote) => upsertWaterIntoData(remote, dateStr, waterMl), `log water ${waterMl}ml (${dateStr})`);
+        if (ok) {
+          recordPendingWater(dateStr, waterMl, true);
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "保存饮水并同步云端";
+        modal.classList.add("hidden");
+      }
     });
   }
 
@@ -2750,9 +2864,17 @@
         updateCloudUI("idle");
       }
 
+      const pendingRetry = mergeLocalUnsyncedWaterIntoData(nextData);
       const nextLatestDate = nextData?.dietLogs?.[0]?.date || null;
       const preferDate = !currentDate || currentDate === prevLatestDate ? nextLatestDate : currentDate;
       applyLoadedData(nextData, preferRemote, preferDate);
+      if (pendingRetry.length && token) {
+        pendingRetry.forEach(({ dateStr, waterMl }) => {
+          pushPatchToGitHub((remote) => upsertWaterIntoData(remote, dateStr, waterMl), `retry water ${waterMl}ml (${dateStr})`).then((ok) => {
+            if (ok) recordPendingWater(dateStr, waterMl, true);
+          });
+        });
+      }
       lastFetchAt = Date.now();
       $("#load-error").classList.add("hidden");
 

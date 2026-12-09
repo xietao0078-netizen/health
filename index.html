@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-title" content="健康仪表盘" />
   <meta name="theme-color" content="#f7f4ee" />
   <title>个人健康与营养仪表盘 · Health Hub</title>
-  <link rel="stylesheet" href="./styles.css?v=2.3" />
+  <link rel="stylesheet" href="./styles.css?v=2.4" />
 </head>
 <body>
   <div class="app-shell">
@@ -721,6 +721,7 @@
         <label for="water-ml-input">当日累计饮水量（ml）</label>
         <input id="water-ml-input" type="number" min="0" max="6000" step="50" value="0" />
       </div>
+      <p class="small-text muted" id="water-sync-hint" style="margin:8px 0 0;"></p>
 
       <div class="modal-btn-row" style="margin-top:12px;">
         <button class="btn-primary" id="save-water-btn" type="button">保存饮水并同步云端</button>
@@ -756,6 +757,6 @@
     </button>
   </nav>
 
-  <script src="./app.js?v=2.3"></script>
+  <script src="./app.js?v=2.4"></script>
 </body>
 </html>
