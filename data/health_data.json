@@ -2,7 +2,7 @@
   "meta": {
     "title": "XT 个人健康与营养仪表盘",
     "subtitle": "身体目标测算 · 每日饮食追踪 · 体检指标随访",
-    "lastUpdated": "2026-12-11 10:26",
+    "lastUpdated": "2026-12-11 11:24",
     "version": "v2.4",
     "githubRepo": "xietao0078-netizen/health",
     "githubBranch": "main",
@@ -112,7 +112,7 @@
     {
       "date": "2026-12-11",
       "weekday": "周五",
-      "updatedAt": "2026-12-11 10:26",
+      "updatedAt": "2026-12-11 11:24",
       "waterMl": 0,
       "meals": [
         {
@@ -130,13 +130,29 @@
           "items": [
             { "name": "盒马零脂肪零乳糖希腊酸奶", "portion": "1杯（净含量100g，238kJ/100g）", "calories": 57, "protein": 10.0, "fat": 0.0, "carbs": 4.0, "fiber": 0.0 }
           ]
+        },
+        {
+          "id": "snack_orange",
+          "type": "加餐",
+          "time": "11:24",
+          "title": "爱媛果冻橙 × 1 个",
+          "calories": 90,
+          "protein": 1.5,
+          "fat": 0.4,
+          "carbs": 21.9,
+          "fiber": 3.4,
+          "rating": "优秀",
+          "comment": "零脂希腊酸奶后紧接 1 个爱媛橙（90 kcal / 3.4g 柑橘果胶纤维 + 丰富钾元素），截至 11:24 全天仅 147 kcal、脂肪 0.4g，温和帮排昨晚烤肉高钠并为肠道铺垫吸脂凝胶骨架。",
+          "items": [
+            { "name": "爱媛 38 号果冻橙（去皮果肉）", "portion": "1个中等偏大（约190g果肉）", "calories": 90, "protein": 1.5, "fat": 0.4, "carbs": 21.9, "fiber": 3.4 }
+          ]
         }
       ],
       "curatedAdvice": [
         {
-          "tag": "零脂清减开局 · 仅 57 kcal / 10.0g 蛋白",
+          "tag": "上午极轻盈仅 147 kcal · 脂肪 0.4g",
           "tone": "ok",
-          "text": "0g 脂肪、0g 乳糖且含活菌发酵蛋白，完美减轻昨晚 151.4g 高脂后的肝胆与肠道负担！今日清脂回正目标：全天 1450～1550 kcal、脂肪压进 30～38g。"
+          "text": "希腊酸奶 + 爱媛橙上午累计才 147 kcal、脂肪仅 0.4g、纤维 3.4g！今天还有高达 1300～1400 kcal 额度专注清脂高蛋白回正。"
         },
         {
           "tag": "午晚餐补足瘦蛋白 + 吸脂熟软纤维",
