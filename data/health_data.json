@@ -2,7 +2,7 @@
   "meta": {
     "title": "XT 个人健康与营养仪表盘",
     "subtitle": "身体目标测算 · 每日饮食追踪 · 体检指标随访",
-    "lastUpdated": "2026-12-14 20:39",
+    "lastUpdated": "2026-12-15 10:13",
     "version": "v2.4",
     "githubRepo": "xietao0078-netizen/health",
     "githubBranch": "main",
@@ -109,6 +109,52 @@
     ]
   },
   "dietLogs": [
+    {
+      "date": "2026-12-15",
+      "weekday": "周二",
+      "updatedAt": "2026-12-15 10:13",
+      "waterMl": 0,
+      "meals": [
+        {
+          "id": "breakfast",
+          "type": "早餐",
+          "time": "10:13",
+          "title": "杂粮煎饼卷（半张）+ 150g熟牛腱 + 全蛋 + 二荆条 + 30g香菜（5g橄榄油）",
+          "calories": 460,
+          "protein": 52.2,
+          "fat": 17.1,
+          "carbs": 24.1,
+          "fiber": 2.4,
+          "rating": "优秀",
+          "comment": "超高蛋白黄金早餐（460 kcal / 蛋白 52.2g / 脂肪 17.1g / 碳水仅 24.1g）：半张盒马五谷煎饼皮控碳，搭配 150g 熟牛腱 + 1 整蛋 + 5g 橄榄油 + 香菜与二荆条，一口气拿下全天 40%+ 蛋白！因含 1 根二荆条微辣，今天午晚餐注意避辣并把熟软蔬果匀到白天。",
+          "items": [
+            { "name": "盒马非遗五谷杂粮煎饼皮", "portion": "昨日一半（约27.5g）", "calories": 96, "protein": 2.2, "fat": 0.6, "carbs": 20.1, "fiber": 1.2 },
+            { "name": "熟牛腱肉", "portion": "150g（熟重）", "calories": 234, "protein": 42.8, "fat": 6.3, "carbs": 1.5, "fiber": 0.0 },
+            { "name": "全蛋", "portion": "1个（可食部约52g）", "calories": 72, "protein": 6.3, "fat": 5.0, "carbs": 0.4, "fiber": 0.0 },
+            { "name": "二荆条青椒", "portion": "1根（约18g）", "calories": 5, "protein": 0.3, "fat": 0.0, "carbs": 1.0, "fiber": 0.4 },
+            { "name": "新鲜香菜", "portion": "图分量4～5倍（约30g）", "calories": 8, "protein": 0.6, "fat": 0.2, "carbs": 1.1, "fiber": 0.8 },
+            { "name": "特级初榨橄榄油 + 盐", "portion": "5g橄榄油（清煎内馅）+ 微盐", "calories": 45, "protein": 0.0, "fat": 5.0, "carbs": 0.0, "fiber": 0.0 }
+          ]
+        }
+      ],
+      "curatedAdvice": [
+        {
+          "tag": "早餐轰下 52.2g 蛋白 · 仅 460 kcal",
+          "tone": "ok",
+          "text": "半张煎饼控碳 + 150g 牛腱 + 全蛋单顿狂拿 52.2g 蛋白，全天还有 1100～1200 kcal 空间，今天蛋白稳破 120g+ 非常轻松！"
+        },
+        {
+          "tag": "早间纤维 2.4g · 午间匀吃苹果+熟菜、晚控辣",
+          "tone": "info",
+          "text": "今天上午/午餐记得补 1 个红苹果或爱媛橙（+3.4～4.3g 果胶）+ ~250g 清淡熟软菜，晚上维持 4～6g 温和纤维；早间吃了 1 根二荆条，午晚餐避辣护痔。"
+        },
+        {
+          "tag": "早起待补水（0 ml）· 工作水杯接力喝温白水",
+          "tone": "muted",
+          "text": "早饭带少量盐且煎饼较干，上午尽早用工作水杯喝足温白水，目标 2200 ml。"
+        }
+      ]
+    },
     {
       "date": "2026-12-14",
       "weekday": "周一",
