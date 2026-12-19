@@ -2,7 +2,7 @@
   "meta": {
     "title": "XT 个人健康与营养仪表盘",
     "subtitle": "身体目标测算 · 每日饮食追踪 · 体检指标随访",
-    "lastUpdated": "2026-12-18 22:21",
+    "lastUpdated": "2026-12-19 08:28",
     "version": "v2.4",
     "githubRepo": "xietao0078-netizen/health",
     "githubBranch": "main",
@@ -116,6 +116,51 @@
     ]
   },
   "dietLogs": [
+    {
+      "date": "2026-12-19",
+      "weekday": "周六",
+      "updatedAt": "2026-12-19 08:28",
+      "waterMl": 0,
+      "meals": [
+        {
+          "id": "breakfast",
+          "type": "早餐",
+          "time": "08:28",
+          "title": "盒马杂粮煎饼卷（45g）+ 熟牛腱（95g）+ 2蛋白 + 熟胡萝卜（140g · 5g橄榄油）",
+          "calories": 436,
+          "protein": 39.5,
+          "fat": 10.7,
+          "carbs": 45.4,
+          "fiber": 5.6,
+          "rating": "优秀",
+          "comment": "接在昨晚微辣夜宵后的教科书级清淡开局！全程无辣、实称熟重，仅 436 kcal 便拿下 39.5g 优质瘦蛋白与 5.6g 温和纤维，脂肪低至 10.7g（近一半来自橄榄油）。",
+          "items": [
+            { "name": "盒马非遗五谷杂粮煎饼皮", "portion": "45g（实称，零油糖极低钠）", "calories": 158, "protein": 3.6, "fat": 1.0, "carbs": 32.9, "fiber": 1.9 },
+            { "name": "熟牛腱肉", "portion": "95g（实称熟重，按语音牛腱肉核定）", "calories": 148, "protein": 27.1, "fat": 4.0, "carbs": 1.0, "fiber": 0.0 },
+            { "name": "鸡蛋白（去全部蛋黄）", "portion": "2个蛋白（约68g）", "calories": 34, "protein": 7.4, "fat": 0.2, "carbs": 0.8, "fiber": 0.0 },
+            { "name": "熟胡萝卜", "portion": "140g（实称熟重）", "calories": 51, "protein": 1.4, "fat": 0.5, "carbs": 10.7, "fiber": 3.7 },
+            { "name": "特级初榨橄榄油", "portion": "5g（清煎内馅）", "calories": 45, "protein": 0.0, "fat": 5.0, "carbs": 0.0, "fiber": 0.0 }
+          ]
+        }
+      ],
+      "curatedAdvice": [
+        {
+          "tag": "早餐 436 kcal · 39.5g 高蛋白 / 仅 10.7g 脂肪",
+          "tone": "ok",
+          "text": "极干净的称重开局！还剩约 1100～1200 kcal 空间，午、晚餐各自稳吃 40～45g 纯瘦蛋白（鸡胸/鱼虾/牛腱/蛋白）即可轻松突破 120g 全天蛋白目标。"
+        },
+        {
+          "tag": "纤维已铺 5.6g · 全天严格无辣护痔",
+          "tone": "info",
+          "text": "140g 熟胡萝卜+杂粮煎饼已温和垫进 5.6g 纤维；白天加 1 个红苹果/爱媛橙（+3.4～4.3g 果胶）+ 午晚少油熟软菜即可稳落 16～18g，今日彻底避开辣椒对冲昨晚夜宵。"
+        },
+        {
+          "tag": "今日暂未记饮水 · 先喝满 1 杯家用水杯温白水排钠",
+          "tone": "warn",
+          "text": "刚起床且昨晚吃了麻辣狼牙土豆，建议立刻用家用水杯（370 ml）先喝满 1 杯温白水润肠排钠，全天稳冲 2200 ml 纯温白水！"
+        }
+      ]
+    },
     {
       "date": "2026-12-18",
       "weekday": "周五",
