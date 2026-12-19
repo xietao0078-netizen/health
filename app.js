@@ -2606,7 +2606,7 @@
     });
 
     $("#reset-goals-btn").addEventListener("click", () => {
-      userGoals = { targetWeightKg: 75.0, targetBodyFatPct: 17.0, activityLevel: 1.25, paceDeficit: 400 };
+      userGoals = { targetWeightKg: 75.0, targetBodyFatPct: 17.0, activityLevel: 1.25, paceDeficit: 550 };
       syncGoalInputsUI();
       saveGoalsLocal();
       renderAllDynamic();
