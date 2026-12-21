@@ -1010,10 +1010,42 @@ input[type="range"] {
 }
 
 .chart-box {
+  position: relative;
   width: 100%;
   max-width: 680px;
   margin: 0 auto;
   min-height: 175px;
+}
+
+.trend-hit {
+  cursor: pointer;
+}
+
+.trend-tooltip {
+  position: absolute;
+  pointer-events: none;
+  z-index: 6;
+  background: rgba(30, 35, 32, 0.94);
+  color: #ffffff;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  padding: 6px 10px;
+  border-radius: 9px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+  white-space: nowrap;
+  transform: translate(-50%, calc(-100% - 10px));
+  transition: opacity 0.14s ease;
+}
+
+.trend-tooltip.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.trend-tooltip .tt-date {
+  font-weight: 800;
+  color: #f3e8d2;
+  margin-bottom: 1px;
 }
 
 .filter-pills {

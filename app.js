@@ -1326,11 +1326,31 @@
     const tgtBmi = round1(tgtW / (heightM * heightM));
     if (!rawHistory || rawHistory.length === 0) return;
 
-    const history = rawHistory.map((h) => ({
-      ...h,
-      bmiVal: h.bmi != null ? round1(h.bmi) : round1(h.weightKg / (heightM * heightM)),
-      bfVal: h.bodyFatPct != null && Number.isFinite(Number(h.bodyFatPct)) ? round1(h.bodyFatPct) : null,
-    }));
+    const parseDateMs = (str) => {
+      const m = String(str || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+      return m ? Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : NaN;
+    };
+
+    const formatTickDate = (ms, fullYear) => {
+      const dt = new Date(ms);
+      const y = dt.getUTCFullYear();
+      const mo = String(dt.getUTCMonth() + 1).padStart(2, "0");
+      const da = String(dt.getUTCDate()).padStart(2, "0");
+      return fullYear ? `${y}-${mo}-${da}` : `${mo}-${da}`;
+    };
+
+    const history = rawHistory
+      .map((h, origIdx) => ({
+        ...h,
+        origIdx,
+        ts: parseDateMs(h.date),
+        bmiVal: h.bmi != null ? round1(h.bmi) : round1(h.weightKg / (heightM * heightM)),
+        bfVal: h.bodyFatPct != null && Number.isFinite(Number(h.bodyFatPct)) ? round1(h.bodyFatPct) : null,
+      }))
+      .sort((a, b) => {
+        if (Number.isFinite(a.ts) && Number.isFinite(b.ts) && a.ts !== b.ts) return a.ts - b.ts;
+        return a.origIdx - b.origIdx;
+      });
 
     const first = history[0];
     const last = history[history.length - 1];
@@ -1356,26 +1376,167 @@
     }
 
     const W = 540;
-    const H = trendChartMode === "all" ? 228 : 200;
+    const H = trendChartMode === "all" ? 236 : 206;
     const padL = 44;
     const padR = trendChartMode === "all" ? 46 : 34;
     const padT = 26;
-    const padB = 34;
+    const padB = 36;
     const plotW = W - padL - padR;
     const plotH = H - padT - padB;
-    const xOf = (idx) => (history.length === 1 ? padL + plotW / 2 : padL + (idx / (history.length - 1)) * plotW);
+
+    // Linear time-proportional X scale (spacing strictly proportional to calendar day intervals)
+    const validTs = history.every((h) => Number.isFinite(h.ts));
+    const minTs = validTs ? history[0].ts : 0;
+    const maxTs = validTs ? history[history.length - 1].ts : 0;
+    const tsSpan = maxTs - minTs;
+    const useTimeScale = validTs && history.length > 1 && tsSpan > 0;
+    const xOf = (idx) => {
+      if (history.length === 1) return padL + plotW / 2;
+      if (!useTimeScale) return padL + (idx / (history.length - 1)) * plotW;
+      return padL + ((history[idx].ts - minTs) / tsSpan) * plotW;
+    };
 
     const legendEl = $("#trend-chart-legend");
     const noteEl = $("#trend-chart-note");
 
-    // Helper for X-axis date ticks (avoid crowding if many points)
-    const xLabelsSvg = history
-      .map((h, i) => {
-        const show = history.length <= 6 || i === 0 || i === history.length - 1 || i % Math.ceil(history.length / 5) === 0;
-        if (!show) return "";
-        return `<text x="${xOf(i).toFixed(1)}" y="${H - 11}" text-anchor="middle" fill="#6e6a61" font-size="10.5">${h.date}</text>`;
-      })
-      .join("");
+    // Build proportional calendar X-axis ticks + faint vertical time gridlines
+    let xAxisSvg = "";
+    if (!useTimeScale) {
+      xAxisSvg = history
+        .map((h, i) => `<text x="${xOf(i).toFixed(1)}" y="${H - 11}" text-anchor="middle" fill="#6e6a61" font-size="10.5">${h.date}</text>`)
+        .join("");
+    } else {
+      const daysSpan = tsSpan / 86400000;
+      const crossYear = new Date(minTs).getUTCFullYear() !== new Date(maxTs).getUTCFullYear();
+      const tickCount = daysSpan <= 4 ? Math.max(2, Math.round(daysSpan) + 1) : 5;
+      const axisY = H - padB;
+      const tickParts = [];
+
+      for (let k = 0; k < tickCount; k++) {
+        const ratio = k / (tickCount - 1);
+        const tickMs = minTs + tsSpan * ratio;
+        const tx = padL + plotW * ratio;
+        const isEdge = k === 0 || k === tickCount - 1;
+        const label = isEdge ? (k === 0 ? first.date : last.date) : formatTickDate(tickMs, crossYear);
+        const anchor = k === 0 ? "start" : k === tickCount - 1 ? "end" : "middle";
+        const lx = k === 0 ? Math.max(4, tx - 6) : k === tickCount - 1 ? Math.min(W - 4, tx + 6) : tx;
+        if (!isEdge) {
+          tickParts.push(`<line x1="${tx.toFixed(1)}" y1="${padT}" x2="${tx.toFixed(1)}" y2="${axisY}" stroke="#f2ece0" stroke-width="1" stroke-dasharray="2 3" />`);
+        }
+        tickParts.push(`<line x1="${tx.toFixed(1)}" y1="${axisY}" x2="${tx.toFixed(1)}" y2="${axisY + 4}" stroke="#c9c0b0" stroke-width="1" />`);
+        tickParts.push(`<text x="${lx.toFixed(1)}" y="${H - 11}" text-anchor="${anchor}" fill="#6e6a61" font-size="10.2">${label}</text>`);
+      }
+
+      // Subtle marker notches on the bottom axis aligned with each actual measurement date
+      history.forEach((h, i) => {
+        const tx = xOf(i);
+        tickParts.push(`<line x1="${tx.toFixed(1)}" y1="${axisY - 3}" x2="${tx.toFixed(1)}" y2="${axisY + 2}" stroke="#8d867a" stroke-width="1.2" opacity="0.65" />`);
+      });
+
+      xAxisSvg = tickParts.join("");
+    }
+
+    // 2D collision-free label placer (prevents overlap when dates are clustered closely on proportional axis)
+    const boxesOverlap = (a, b, pad = 2) => !(a.x2 + pad < b.x1 || a.x1 - pad > b.x2 || a.y2 + pad < b.y1 || a.y1 - pad > b.y2);
+    const placeSmartLabels = (items, occupiedBoxes, dotCenters) => {
+      const placed = [];
+      const sorted = items.slice().sort((a, b) => b.priority - a.priority);
+      const minX = 4;
+      const maxX = W - 4;
+      const minY = 11;
+      const maxY = H - padB - 3;
+
+      sorted.forEach((item) => {
+        const estW = Math.max(24, item.text.length * item.fontSize * 0.62);
+        const estH = item.fontSize + 2;
+        const defaultAnchor = item.cx < padL + 22 ? "start" : item.cx > W - padR - 22 ? "end" : "middle";
+        const dyPrimary = item.preferAbove ? -9 : 14;
+        const dyAlt = item.preferAbove ? 15 : -10;
+        const dyFar = item.preferAbove ? -21 : 25;
+
+        const candidates = [
+          { x: item.cx, y: item.cy + dyPrimary, anchor: defaultAnchor },
+          { x: item.cx - 4, y: item.cy + dyPrimary, anchor: "end" },
+          { x: item.cx + 4, y: item.cy + dyPrimary, anchor: "start" },
+          { x: item.cx, y: item.cy + dyAlt, anchor: defaultAnchor },
+          { x: item.cx - 4, y: item.cy + dyAlt, anchor: "end" },
+          { x: item.cx + 4, y: item.cy + dyAlt, anchor: "start" },
+          { x: item.cx, y: item.cy + dyFar, anchor: defaultAnchor },
+        ];
+
+        for (const c of candidates) {
+          let x = c.x;
+          let y = Math.min(maxY, Math.max(minY, c.y));
+          let x1;
+          let x2;
+          if (c.anchor === "start") {
+            x = Math.max(minX, Math.min(maxX - estW, x));
+            x1 = x;
+            x2 = x + estW;
+          } else if (c.anchor === "end") {
+            x = Math.min(maxX, Math.max(minX + estW, x));
+            x1 = x - estW;
+            x2 = x;
+          } else {
+            x = Math.max(minX + estW / 2, Math.min(maxX - estW / 2, x));
+            x1 = x - estW / 2;
+            x2 = x + estW / 2;
+          }
+          const box = { x1, x2, y1: y - estH + 2, y2: y + 2 };
+          const hitsOccupied = occupiedBoxes.some((b) => boxesOverlap(box, b, 2));
+          const hitsDot = dotCenters.some((d) => {
+            if (Math.abs(d.x - item.cx) < 0.5 && Math.abs(d.y - item.cy) < 0.5) return false;
+            return boxesOverlap(box, { x1: d.x - 6, x2: d.x + 6, y1: d.y - 6, y2: d.y + 6 }, 1);
+          });
+          if (!hitsOccupied && !hitsDot) {
+            occupiedBoxes.push(box);
+            placed.push({ ...item, x, y, anchor: c.anchor });
+            break;
+          }
+        }
+      });
+
+      return placed
+        .map(
+          (p) =>
+            `<text x="${p.x.toFixed(1)}" y="${p.y.toFixed(1)}" text-anchor="${p.anchor}" fill="${p.color}" font-size="${p.fontSize}" font-weight="${p.fontWeight}">${p.text}</text>`
+        )
+        .join("");
+    };
+
+    const bindTrendTooltips = (containerEl) => {
+      const tip = containerEl.querySelector(".trend-tooltip");
+      if (!tip) return;
+      const showFor = (el) => {
+        const idx = Number(el.getAttribute("data-point-idx"));
+        const h = history[idx];
+        if (!h) return;
+        let gapStr = "";
+        if (idx > 0 && Number.isFinite(h.ts) && Number.isFinite(history[idx - 1].ts)) {
+          const days = Math.round((h.ts - history[idx - 1].ts) / 86400000);
+          gapStr = ` · 距上次 ${days} 天`;
+        }
+        const bfPart = h.bfVal !== null ? ` · 体脂 ${h.bfVal.toFixed(1)}%` : "";
+        tip.innerHTML = `<div class="tt-date">${h.date}${gapStr}</div><div>体重 ${h.weightKg.toFixed(1)} kg · BMI ${h.bmiVal.toFixed(1)}${bfPart}</div>`;
+        const rect = containerEl.getBoundingClientRect();
+        const dotRect = el.getBoundingClientRect();
+        const leftPct = Math.max(18, Math.min(82, ((dotRect.left + dotRect.width / 2 - rect.left) / Math.max(1, rect.width)) * 100));
+        const topPx = Math.max(46, dotRect.top - rect.top);
+        tip.style.left = `${leftPct.toFixed(1)}%`;
+        tip.style.top = `${topPx.toFixed(1)}px`;
+        tip.classList.remove("hidden");
+      };
+      containerEl.querySelectorAll(".trend-hit").forEach((el) => {
+        el.addEventListener("mouseenter", () => showFor(el));
+        el.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          showFor(el);
+        });
+      });
+      containerEl.addEventListener("mouseleave", () => tip.classList.add("hidden"));
+    };
+
+    const pointTooltipTitle = (h) => `${h.date}：体重 ${h.weightKg.toFixed(1)}kg / BMI ${h.bmiVal.toFixed(1)}${h.bfVal !== null ? ` / 体脂 ${h.bfVal.toFixed(1)}%` : ""}`;
 
     // ========== MODE: ALL (Dual-Axis: Left = Weight, Right = BMI & Body Fat %) ==========
     if (trendChartMode === "all") {
@@ -1416,14 +1577,63 @@
       const tgtWY = yW(tgtW).toFixed(1);
       const tgtBfY = yR(tgtBf).toFixed(1);
 
+      const allDotCenters = [
+        ...history.map((h, i) => ({ x: xOf(i), y: yW(h.weightKg) })),
+        ...history.map((h, i) => ({ x: xOf(i), y: yR(h.bmiVal) })),
+        ...bfPoints.map((p) => ({ x: xOf(p.idx), y: yR(p.val) })),
+      ];
+      const occupiedBoxes = [];
+
+      const wLabelsSvg = placeSmartLabels(
+        history.map((h, i) => ({
+          cx: xOf(i),
+          cy: yW(h.weightKg),
+          text: `${h.weightKg.toFixed(1)}kg`,
+          color: "#26734d",
+          fontSize: 10.8,
+          fontWeight: 800,
+          preferAbove: true,
+          priority: i === history.length - 1 ? 100 : i === 0 ? 90 : 50 + i,
+        })),
+        occupiedBoxes,
+        allDotCenters
+      );
+
+      const bmiLabelsSvg = placeSmartLabels(
+        history.map((h, i) => ({
+          cx: xOf(i),
+          cy: yR(h.bmiVal),
+          text: `BMI ${h.bmiVal.toFixed(1)}`,
+          color: "#3b76b8",
+          fontSize: 10,
+          fontWeight: 700,
+          preferAbove: false,
+          priority: i === history.length - 1 ? 85 : i === 0 ? 75 : 30 + i,
+        })),
+        occupiedBoxes,
+        allDotCenters
+      );
+
+      const bfLabelsSvg = placeSmartLabels(
+        bfPoints.map((p, k) => ({
+          cx: xOf(p.idx),
+          cy: yR(p.val),
+          text: `${p.val.toFixed(1)}%`,
+          color: "#c97308",
+          fontSize: 10.2,
+          fontWeight: 800,
+          preferAbove: false,
+          priority: k === bfPoints.length - 1 ? 80 : 60 + k,
+        })),
+        occupiedBoxes,
+        allDotCenters
+      );
+
       const wDots = history
         .map((h, i) => {
           const cx = xOf(i).toFixed(1);
           const cy = yW(h.weightKg).toFixed(1);
-          return `
-            <circle cx="${cx}" cy="${cy}" r="5" fill="#ffffff" stroke="#26734d" stroke-width="2.8" />
-            <text x="${cx}" y="${(Number(cy) - 9).toFixed(1)}" text-anchor="middle" fill="#26734d" font-size="11" font-weight="800">${h.weightKg.toFixed(1)}kg</text>
-          `;
+          return `<circle cx="${cx}" cy="${cy}" r="4.8" fill="#ffffff" stroke="#26734d" stroke-width="2.6" />`;
         })
         .join("");
 
@@ -1431,10 +1641,7 @@
         .map((h, i) => {
           const cx = xOf(i).toFixed(1);
           const cy = yR(h.bmiVal).toFixed(1);
-          return `
-            <circle cx="${cx}" cy="${cy}" r="4.2" fill="#ffffff" stroke="#3b76b8" stroke-width="2.5" />
-            <text x="${cx}" y="${(Number(cy) + 14).toFixed(1)}" text-anchor="middle" fill="#3b76b8" font-size="10.2" font-weight="700">BMI ${h.bmiVal.toFixed(1)}</text>
-          `;
+          return `<circle cx="${cx}" cy="${cy}" r="4" fill="#ffffff" stroke="#3b76b8" stroke-width="2.3" />`;
         })
         .join("");
 
@@ -1442,16 +1649,23 @@
         .map((p) => {
           const cx = xOf(p.idx).toFixed(1);
           const cy = yR(p.val).toFixed(1);
-          return `
-            <circle cx="${cx}" cy="${cy}" r="4.5" fill="#ffffff" stroke="#d97706" stroke-width="2.6" />
-            <text x="${cx}" y="${(Number(cy) + 15).toFixed(1)}" text-anchor="middle" fill="#c97308" font-size="10.5" font-weight="800">${p.val.toFixed(1)}%</text>
-          `;
+          return `<circle cx="${cx}" cy="${cy}" r="4.3" fill="#ffffff" stroke="#d97706" stroke-width="2.5" />`;
         })
         .join("");
 
-      $("#weight-trend-chart").innerHTML = `
+      const hitCircles = history
+        .map((h, i) => {
+          const cx = xOf(i).toFixed(1);
+          const cy = yW(h.weightKg).toFixed(1);
+          return `<circle class="trend-hit" data-point-idx="${i}" cx="${cx}" cy="${cy}" r="11" fill="transparent"><title>${pointTooltipTitle(h)}</title></circle>`;
+        })
+        .join("");
+
+      const chartEl = $("#weight-trend-chart");
+      chartEl.innerHTML = `
         <svg viewBox="0 0 ${W} ${H}" width="100%" height="auto" role="img" aria-label="体重、BMI与体脂率趋势图">
           ${gridSvg}
+          ${xAxisSvg}
           <line x1="${padL}" y1="${tgtWY}" x2="${W - padR}" y2="${tgtWY}" stroke="#b85d3b" stroke-width="1.5" stroke-dasharray="5 4" />
           <text x="${W - padR - 2}" y="${(Number(tgtWY) - 5).toFixed(1)}" text-anchor="end" fill="#b85d3b" font-size="10" font-weight="700">目标体重 ${tgtW.toFixed(1)}kg</text>
           <line x1="${padL}" y1="${tgtBfY}" x2="${W - padR}" y2="${tgtBfY}" stroke="#d97706" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="3 4" />
@@ -1462,14 +1676,19 @@
           ${bmiDots}
           ${bfDots}
           ${wDots}
-          ${xLabelsSvg}
+          ${wLabelsSvg}
+          ${bmiLabelsSvg}
+          ${bfLabelsSvg}
+          ${hitCircles}
         </svg>
+        <div class="trend-tooltip hidden"></div>
       `;
+      bindTrendTooltips(chartEl);
 
       noteEl.textContent =
         bfPoints.length < 2
-          ? "提示：体脂率当前仅 1 次体检实测点，后续点「+ 记录体重」填入体脂率即可自动连成变化曲线（可切换上方标签单独放大查看各项）"
-          : "提示：可切换上方「体重 / BMI / 体脂率」标签单独放大查看单项曲线与目标线";
+          ? "横轴按实际日期间隔等比例排布（悬停或点击圆点可查看精确日期与数值）；体脂率当前仅 1 次体检实测点，后续「+ 记录体重」填入体脂率即可连线"
+          : "横轴按实际日期间隔等比例排布（悬停或点击圆点可查看精确日期与数值），可切换上方标签单独放大查看各项";
       return;
     }
 
@@ -1488,7 +1707,7 @@
       tgtVal = tgtW;
       tgtLabel = `目标体重 ${tgtW.toFixed(1)} kg`;
       legendEl.innerHTML = `<span><i class="trend-line-swatch" style="background:var(--p-color)"></i>体重 (kg)</span><span><i class="trend-line-swatch dashed" style="border-color:var(--accent)"></i>${tgtLabel}</span>`;
-      noteEl.textContent = "";
+      noteEl.textContent = "横轴按实际日期间隔等比例排布（悬停或点击圆点可查看精确日期与距上次天数）";
     } else if (trendChartMode === "bmi") {
       series = history.map((h, i) => ({ idx: i, val: h.bmiVal, label: h.bmiVal.toFixed(1) }));
       color = "#3b76b8";
@@ -1497,7 +1716,7 @@
       tgtLabel = `目标 BMI ${tgtBmi.toFixed(1)}`;
       extraRef = { val: 24.0, color: "#26734d", label: "正常上限 24.0" };
       legendEl.innerHTML = `<span><i class="trend-line-swatch" style="background:var(--c-color)"></i>BMI (kg/m²)</span><span><i class="trend-line-swatch dashed" style="border-color:var(--p-color)"></i>正常上限 24.0</span><span><i class="trend-line-swatch dashed" style="border-color:var(--accent)"></i>${tgtLabel}</span>`;
-      noteEl.textContent = "中国成人健康 BMI 正常范围为 18.5 – 23.99 kg/m²";
+      noteEl.textContent = "横轴按实际日期间隔等比例排布；中国成人健康 BMI 正常范围为 18.5 – 23.99 kg/m²";
     } else {
       series = bfPoints.map((p) => ({ idx: p.idx, val: p.val, label: `${p.val.toFixed(1)}%` }));
       color = "#d97706";
@@ -1507,8 +1726,8 @@
       legendEl.innerHTML = `<span><i class="trend-line-swatch" style="background:var(--f-color)"></i>体脂率 (%)</span><span><i class="trend-line-swatch dashed" style="border-color:var(--accent)"></i>${tgtLabel}</span>`;
       noteEl.textContent =
         bfPoints.length < 2
-          ? "目前仅 1 次体脂实测，后续在「+ 记录体重」时填写体脂率即可自动连线"
-          : "成年男性理想健康体脂率区间通常为 15% – 20%";
+          ? "横轴按实际日期间隔等比例排布；目前仅 1 次体脂实测，后续在「+ 记录体重」时填写体脂率即可自动连线"
+          : "横轴按实际日期间隔等比例排布；成年男性理想健康体脂率区间通常为 15% – 20%";
     }
 
     const vals = [...series.map((s) => s.val), tgtVal, ...(extraRef ? [extraRef.val] : [])];
@@ -1534,28 +1753,56 @@
          <text x="${padL + 4}" y="${(yOf(extraRef.val) - 5).toFixed(1)}" text-anchor="start" fill="${extraRef.color}" font-size="10" font-weight="700">${extraRef.label}</text>`
       : "";
 
+    const singleDotCenters = series.map((s) => ({ x: xOf(s.idx), y: yOf(s.val) }));
+    const singleOccupied = [];
+    const singleLabelsSvg = placeSmartLabels(
+      series.map((s, k) => ({
+        cx: xOf(s.idx),
+        cy: yOf(s.val),
+        text: s.label,
+        color: "#1e2320",
+        fontSize: 11.2,
+        fontWeight: 800,
+        preferAbove: true,
+        priority: k === series.length - 1 ? 100 : k === 0 ? 90 : 50 + k,
+      })),
+      singleOccupied,
+      singleDotCenters
+    );
+
     const dotsSvg = series
       .map((s) => {
         const cx = xOf(s.idx).toFixed(1);
         const cy = yOf(s.val).toFixed(1);
-        return `
-          <circle cx="${cx}" cy="${cy}" r="5.5" fill="#ffffff" stroke="${color}" stroke-width="3" />
-          <text x="${cx}" y="${(Number(cy) - 10).toFixed(1)}" text-anchor="middle" fill="#1e2320" font-size="11.5" font-weight="800">${s.label}</text>
-        `;
+        return `<circle cx="${cx}" cy="${cy}" r="5.2" fill="#ffffff" stroke="${color}" stroke-width="2.8" />`;
       })
       .join("");
 
-    $("#weight-trend-chart").innerHTML = `
+    const singleHits = series
+      .map((s) => {
+        const cx = xOf(s.idx).toFixed(1);
+        const cy = yOf(s.val).toFixed(1);
+        const h = history[s.idx];
+        return `<circle class="trend-hit" data-point-idx="${s.idx}" cx="${cx}" cy="${cy}" r="11" fill="transparent"><title>${pointTooltipTitle(h)}</title></circle>`;
+      })
+      .join("");
+
+    const chartEl = $("#weight-trend-chart");
+    chartEl.innerHTML = `
       <svg viewBox="0 0 ${W} ${H}" width="100%" height="auto" role="img" aria-label="身体指标趋势图">
         ${gridSvg}
+        ${xAxisSvg}
         ${extraRefSvg}
         <line x1="${padL}" y1="${targetY}" x2="${W - padR}" y2="${targetY}" stroke="#b85d3b" stroke-width="1.6" stroke-dasharray="5 4" />
         <text x="${W - padR}" y="${(Number(targetY) - 5).toFixed(1)}" text-anchor="end" fill="#b85d3b" font-size="10.5" font-weight="700">${tgtLabel}</text>
         ${series.length >= 2 ? `<polyline fill="none" stroke="${color}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" points="${linePoints}" />` : ""}
         ${dotsSvg}
-        ${xLabelsSvg}
+        ${singleLabelsSvg}
+        ${singleHits}
       </svg>
+      <div class="trend-tooltip hidden"></div>
     `;
+    bindTrendTooltips(chartEl);
   }
 
   function bindTrendModeControls() {
