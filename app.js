@@ -2260,25 +2260,53 @@
       })),
     ];
 
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-    const res = await fetch(url, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "X-goog-api-key": apiKey,
+    const fallbackPool = [model, "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-4-hydrogen"];
+    const candidates = [...new Set(fallbackPool.filter(Boolean))];
+    const reqPayload = JSON.stringify({
+      contents: [{ role: "user", parts }],
+      generationConfig: {
+        temperature: 0.2,
+        responseMimeType: "application/json",
       },
-      body: JSON.stringify({
-        contents: [{ role: "user", parts }],
-        generationConfig: {
-          temperature: 0.2,
-          responseMimeType: "application/json",
-        },
-      }),
     });
 
-    if (!res.ok) {
+    let res = null;
+    let usedModel = model;
+    let lastErr = null;
+
+    for (let i = 0; i < candidates.length; i++) {
+      const m = candidates[i];
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`;
+      res = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-goog-api-key": apiKey,
+        },
+        body: reqPayload,
+      });
+
+      if (res.ok) {
+        usedModel = m;
+        break;
+      }
+
       const errBody = await res.text().catch(() => "");
-      throw new Error(`Gemini API ${res.status}: ${errBody.slice(0, 160)}`);
+      lastErr = `Gemini API ${res.status} (${m}): ${errBody.slice(0, 140)}`;
+      // Retry automatically with next free-tier model on transient overload / rate limit
+      if ((res.status === 503 || res.status === 429 || res.status === 500) && i < candidates.length - 1) {
+        await new Promise((r) => setTimeout(r, 900));
+        continue;
+      }
+      throw new Error(lastErr);
+    }
+
+    if (!res || !res.ok) {
+      throw new Error(lastErr || "Gemini 暂时繁忙，请稍后重试");
+    }
+
+    if (usedModel !== model) {
+      showToast(`主模型高峰拥挤，已自动切至 ${usedModel} 完成识别 ✓`, "info");
     }
 
     const json = await res.json();
