@@ -1441,8 +1441,8 @@
     const placeSmartLabels = (items, occupiedBoxes, dotCenters) => {
       const placed = [];
       const sorted = items.slice().sort((a, b) => b.priority - a.priority);
-      const minX = 4;
-      const maxX = W - 4;
+      const minX = padL + 2;
+      const maxX = trendChartMode === "all" ? W - padR - 4 : W - 6;
       const minY = 11;
       const maxY = H - padB - 3;
 
@@ -2853,7 +2853,7 @@
     });
 
     $("#reset-goals-btn").addEventListener("click", () => {
-      userGoals = { targetWeightKg: 75.0, targetBodyFatPct: 17.0, activityLevel: 1.25, paceDeficit: 550 };
+      userGoals = { targetWeightKg: 70.0, targetBodyFatPct: 17.0, activityLevel: 1.25, paceDeficit: 550 };
       syncGoalInputsUI();
       saveGoalsLocal();
       renderAllDynamic();

@@ -2,7 +2,7 @@
   "meta": {
     "title": "XT 个人健康与营养仪表盘",
     "subtitle": "身体目标测算 · 每日饮食追踪 · 体检指标随访",
-    "lastUpdated": "2026-12-21 23:20",
+    "lastUpdated": "2026-12-21 23:51",
     "version": "v2.4",
     "githubRepo": "xietao0078-netizen/health",
     "githubBranch": "main",
@@ -31,7 +31,7 @@
       }
     },
     "defaultGoals": {
-      "targetWeightKg": 75.0,
+      "targetWeightKg": 70.0,
       "targetBodyFatPct": 17.0,
       "activityLevel": 1.25,
       "paceDeficit": 550
@@ -122,7 +122,7 @@
         "weightKg": 79.8,
         "bodyFatPct": null,
         "bmi": 25.76,
-        "note": "当前体重（正式跌破 80 kg 迈入 7 字头！累计减重 5.2 kg，减重目标已过半）"
+        "note": "当前体重（正式跌破 80 kg 迈入 7 字头！累计减重 5.2 kg，距 70 kg 终极目标还剩 9.8 kg）"
       }
     ]
   },
@@ -2518,7 +2518,7 @@
       { "id": "hp-recheck", "priority": "high", "due": "停药满 1 个月", "title": "复查 13C 尿素呼气试验，确认 HP 转阴", "done": false },
       { "id": "lipid-liver", "priority": "medium", "due": "2027-01（体检半年）", "title": "复查血脂四项 + 肝功 + 肝脏脂肪变定量/彩超", "done": false },
       { "id": "phos-vitd", "priority": "low", "due": "下次抽血顺带", "title": "复查血清无机磷（建议同时测 25-羟维生素 D）", "done": false },
-      { "id": "annual-us", "priority": "low", "due": "2027-07（年度体检）", "title": "年度复查甲状腺彩超、肝胆彩超、前列腺 PSA 与体成分", "done": false }
+      { "id": "annual-us", "priority": "low", "due": "2027-06（年度体检）", "title": "年度复查甲状腺彩超、肝胆彩超、前列腺 PSA 与体成分", "done": false }
     ],
     "nonDietRecommendations": [
       {
