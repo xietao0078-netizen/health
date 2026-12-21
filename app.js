@@ -135,7 +135,9 @@
   }
 
   function getGeminiModel() {
-    return getStorage(STORAGE_GEMINI_MODEL_KEY, "gemini-2.5-flash").trim() || "gemini-2.5-flash";
+    const saved = getStorage(STORAGE_GEMINI_MODEL_KEY, "gemini-4-hydrogen").trim();
+    if (!saved || /^gemini-(1\.5|2\.0|2\.5)-/i.test(saved)) return "gemini-4-hydrogen";
+    return saved;
   }
 
   function showToast(msg, type = "info") {
@@ -2878,7 +2880,7 @@
     if (ghInp) ghInp.value = getGitHubToken();
     if (gmInp) gmInp.value = getGeminiKey();
     const curModel = getGeminiModel();
-    const knownModels = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"];
+    const knownModels = ["gemini-4-hydrogen", "gemini-3.5-flash-lite", "gemini-4-neon"];
     if (knownModels.includes(curModel)) {
       if ($("#gemini-model-select")) $("#gemini-model-select").value = curModel;
       if ($("#gemini-custom-model")) $("#gemini-custom-model").value = "";
