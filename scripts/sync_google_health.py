@@ -163,6 +163,33 @@ def choose_redirect_uri(client_cfg: Dict[str, Any], force_manual: bool = False) 
     return uris[0], False
 
 
+def build_auth_url(client_cfg: Dict[str, Any], redirect_uri: str, state_tag: str = "mobile") -> str:
+    params = {
+        "client_id": client_cfg["client_id"],
+        "redirect_uri": redirect_uri,
+        "response_type": "code",
+        "access_type": "offline",
+        "prompt": "consent",
+        "scope": " ".join(SCOPES),
+        "state": f"xthealth_{state_tag}_{int(time.time())}",
+    }
+    return f"{client_cfg['auth_uri']}?{urllib.parse.urlencode(params)}"
+
+
+def minutes_since_last_sync() -> Optional[float]:
+    if not DATA_PATH.exists():
+        return None
+    try:
+        data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
+        last_str = (data.get("wearable") or {}).get("lastSyncAt")
+        if not last_str:
+            return None
+        last_dt = dt.datetime.strptime(last_str.strip(), "%Y-%m-%d %H:%M")
+        return (dt.datetime.now() - last_dt).total_seconds() / 60.0
+    except Exception:
+        return None
+
+
 def exchange_code_for_token(client_cfg: Dict[str, Any], auth_code: str, redirect_uri: str) -> Dict[str, Any]:
     status, resp = http_json(
         "POST",
@@ -217,17 +244,7 @@ def run_oauth_flow(secret_path: Path, force_manual: bool = False) -> Dict[str, A
     client_cfg = load_client_config(secret_path)
     redirect_uri, use_loopback = choose_redirect_uri(client_cfg, force_manual=force_manual)
 
-    state = f"xthealth_{int(time.time())}"
-    params = {
-        "client_id": client_cfg["client_id"],
-        "redirect_uri": redirect_uri,
-        "response_type": "code",
-        "access_type": "offline",
-        "prompt": "consent",
-        "scope": " ".join(SCOPES),
-        "state": state,
-    }
-    auth_url = f"{client_cfg['auth_uri']}?{urllib.parse.urlencode(params)}"
+    auth_url = build_auth_url(client_cfg, redirect_uri, state_tag="local")
 
     auth_code: Optional[str] = None
     auth_error: Optional[str] = None
@@ -765,8 +782,11 @@ def main() -> int:
     parser.add_argument("--auth", action="store_true", help="启动浏览器 OAuth 2.0 授权流程")
     parser.add_argument("--manual-auth", action="store_true", help="强制使用手动粘贴回调 URL/Code 模式授权")
     parser.add_argument("--exchange-url", type=str, default=None, help="直接用手机/浏览器跳转后的完整回调 URL 换取令牌并同步")
+    parser.add_argument("--print-auth-url", action="store_true", help="打印一条可直接用于手机/浏览器续签的 OAuth 授权链接")
     parser.add_argument("--status", action="store_true", help="检查本地凭据与令牌状态")
     parser.add_argument("--days", type=int, default=14, help="拉取最近 N 天数据（默认 14 天）")
+    parser.add_argument("--min-interval-min", type=int, default=0, help="防抖节流：距上次同步不足 N 分钟则自动跳过（默认 0 不跳过）")
+    parser.add_argument("--soft-fail", action="store_true", help="温和降级模式：同步或续签失败时输出提示并返回 0，不阻塞记餐/发布流程")
     parser.add_argument(
         "--source-family",
         default="users/me/dataSourceFamilies/all-sources",
@@ -779,6 +799,23 @@ def main() -> int:
 
     if args.status:
         return print_status(args.client_secret)
+
+    if args.print_auth_url:
+        try:
+            cfg = load_client_config(args.client_secret)
+            print(build_auth_url(cfg, LOOPBACK_REDIRECT_URI, state_tag="mobile"))
+            return 0
+        except Exception as exc:
+            print(f"❌ 无法生成授权链接：{exc}", file=sys.stderr)
+            return 1
+
+    if args.min_interval_min > 0 and not (args.auth or args.manual_auth or args.exchange_url):
+        elapsed = minutes_since_last_sync()
+        if elapsed is not None and 0 <= elapsed < args.min_interval_min:
+            print(
+                f"⏭️ 距离上次手环同步仅 {elapsed:.1f} 分钟（节流阈值 {args.min_interval_min} 分钟），跳过重复拉取。"
+            )
+            return 0
 
     try:
         if args.exchange_url:
@@ -826,7 +863,17 @@ def main() -> int:
 
         return 0
     except Exception as exc:
-        print(f"❌ 同步失败：{exc}", file=sys.stderr)
+        err_msg = str(exc)
+        if args.soft_fail:
+            print(f"⚠️ 手环顺手同步未完成（已温和跳过，不影响饮食记录与发布）：{err_msg}")
+            if "过期" in err_msg or "授权" in err_msg or "refresh_token" in err_msg:
+                try:
+                    cfg = load_client_config(args.client_secret)
+                    print(f"🔗 手机 15 秒续签链接：{build_auth_url(cfg, LOOPBACK_REDIRECT_URI, state_tag='renew')}")
+                except Exception:
+                    pass
+            return 0
+        print(f"❌ 同步失败：{err_msg}", file=sys.stderr)
         return 1
 
 
