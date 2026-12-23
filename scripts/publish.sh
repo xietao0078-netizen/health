@@ -3,6 +3,11 @@ set -euo pipefail
 
 cd /Users/XT/Project/Health
 
+echo "🔍 发布前强校验：检查 health_data.json 结构/宏量与 app.js 语法..."
+python3 scripts/validate_health.py
+node --check app.js
+echo "✅ 前端脚本 app.js 语法校验通过"
+
 MSG="${1:-update: sync health data $(date '+%Y-%m-%d %H:%M')}"
 
 git add .

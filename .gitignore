@@ -2,7 +2,8 @@
 .DS_Store
 Thumbs.db
 
-# 隐私保护：原始体检 PDF 报告、待归档中转文件与本地同步日志不推送到公开仓库
+# 隐私保护：原始体检 PDF 报告、待归档中转文件、本地同步日志与本机常驻规则不推送到公开仓库
+AGENTS.md
 reports/**/*.pdf
 reports/*.pdf
 inbox/
