@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-title" content="健康仪表盘" />
   <meta name="theme-color" content="#f7f4ee" />
   <title>个人健康与营养仪表盘 · Health Hub</title>
-  <link rel="stylesheet" href="./styles.css?v=2.8" />
+  <link rel="stylesheet" href="./styles.css?v=2.9" />
 </head>
 <body>
   <div class="app-shell">
@@ -94,6 +94,44 @@
         </div>
         <div class="metrics-grid" id="body-metrics-grid"></div>
       </section>
+
+      <!-- 3. Wearable Daily Tracking (Fitbit Google Air via Google Health API v4) -->
+      <section class="card wearable-card" id="wearable-section">
+        <div class="card-head">
+          <div>
+            <h2>穿戴设备追踪 · <span id="wearable-device-name">Fitbit Google Air</span></h2>
+            <p class="section-desc" id="wearable-subtitle">同步步数、实测消耗、睡眠分期、静息心率与 HRV</p>
+          </div>
+          <div class="card-head-actions">
+            <span class="pill-tag muted" id="wearable-sync-pill">待接入授权</span>
+            <div class="date-picker-wrap hidden" id="wearable-date-wrap">
+              <label for="wearable-date-select" class="sr-only">选择穿戴记录日期</label>
+              <select id="wearable-date-select"></select>
+            </div>
+          </div>
+        </div>
+
+        <div id="wearable-empty-state" class="wearable-empty hidden"></div>
+        <div id="wearable-content" class="hidden">
+          <div class="wearable-kpi-grid" id="wearable-kpi-grid"></div>
+          <div class="wearable-trend-wrap">
+            <div class="wearable-trend-head">
+              <div>
+                <h3 class="wearable-subhead">近期趋势</h3>
+                <span class="small-text muted" id="wearable-trend-note">最近 14 天手环实测走势</span>
+              </div>
+              <div class="filter-pills" id="wearable-trend-pills" role="group" aria-label="手环趋势指标">
+                <button class="filter-btn active" data-wearable-metric="steps" type="button">步数</button>
+                <button class="filter-btn" data-wearable-metric="sleep" type="button">睡眠</button>
+                <button class="filter-btn" data-wearable-metric="rhr" type="button">静息心率</button>
+                <button class="filter-btn" data-wearable-metric="hrv" type="button">HRV</button>
+                <button class="filter-btn" data-wearable-metric="calories" type="button">总消耗</button>
+              </div>
+            </div>
+            <div class="chart-box wearable-chart-box" id="wearable-trend-chart"></div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- ==================== PAGE 2: 今日饮食与营养达成 ==================== -->
@@ -141,6 +179,9 @@
             </div>
           </div>
         </div>
+
+        <!-- Wearable Daily Bridge (shown when Fitbit Google Air data exists for selected date) -->
+        <div id="wearable-diet-bridge" class="wearable-diet-bridge hidden"></div>
       </section>
 
       <!-- 2. Meals List (Default Collapsed) -->
@@ -757,6 +798,6 @@
     </button>
   </nav>
 
-  <script src="./app.js?v=2.8"></script>
+  <script src="./app.js?v=2.9"></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
   "meta": {
     "title": "XT 个人健康与营养仪表盘",
     "subtitle": "身体目标测算 · 每日饮食追踪 · 体检指标随访",
-    "lastUpdated": "2026-12-23 21:06",
+    "lastUpdated": "2026-12-23 23:07",
     "version": "v2.4",
     "githubRepo": "xietao0078-netizen/health",
     "githubBranch": "main",
@@ -37,10 +37,26 @@
       "paceDeficit": 550
     },
     "waterPresets": [
-      { "id": "wp_200", "ml": 200, "label": "小杯" },
-      { "id": "wp_250", "ml": 250, "label": "标准杯" },
-      { "id": "wp_500", "ml": 500, "label": "一瓶水" },
-      { "id": "wp_m200", "ml": -200, "label": "" }
+      {
+        "id": "wp_200",
+        "ml": 200,
+        "label": "小杯"
+      },
+      {
+        "id": "wp_250",
+        "ml": 250,
+        "label": "标准杯"
+      },
+      {
+        "id": "wp_500",
+        "ml": 500,
+        "label": "一瓶水"
+      },
+      {
+        "id": "wp_m200",
+        "ml": -200,
+        "label": ""
+      }
     ]
   },
   "bodyMetrics": {
@@ -146,10 +162,42 @@
           "rating": "优秀",
           "comment": "赛百味6英寸黑胡椒厚切牛排三明治（全麦热烤、去三角芝士减42kcal、无酱、仅生菜黄瓜）+ 加香烤牛肉半份，精准核对官方 397-42+32=387 kcal！单餐蛋白飙至 32.6g、脂肪仅 9.7g，饱腹感与宏量极佳。",
           "items": [
-            { "name": "赛百味6英寸全麦面包胚（热烤）", "portion": "1个（约70～75g，无酱无芝士）", "calories": 190, "protein": 6.5, "fat": 2.0, "carbs": 36.5, "fiber": 1.8 },
-            { "name": "黑胡椒厚切牛排（标准1份）", "portion": "约85g熟牛排肉（对照去芝士355kcal校准）", "calories": 153, "protein": 19.5, "fat": 6.8, "carbs": 3.5, "fiber": 0.0 },
-            { "name": "加香烤牛肉（半份）", "portion": "额外加料1半份（约28g瘦烤牛肉片）", "calories": 32, "protein": 6.0, "fat": 0.8, "carbs": 0.3, "fiber": 0.0 },
-            { "name": "标配鲜蔬（生菜+黄瓜）", "portion": "约50g（不要配料、无酸辣椒洋葱）", "calories": 12, "protein": 0.6, "fat": 0.1, "carbs": 2.3, "fiber": 1.0 }
+            {
+              "name": "赛百味6英寸全麦面包胚（热烤）",
+              "portion": "1个（约70～75g，无酱无芝士）",
+              "calories": 190,
+              "protein": 6.5,
+              "fat": 2.0,
+              "carbs": 36.5,
+              "fiber": 1.8
+            },
+            {
+              "name": "黑胡椒厚切牛排（标准1份）",
+              "portion": "约85g熟牛排肉（对照去芝士355kcal校准）",
+              "calories": 153,
+              "protein": 19.5,
+              "fat": 6.8,
+              "carbs": 3.5,
+              "fiber": 0.0
+            },
+            {
+              "name": "加香烤牛肉（半份）",
+              "portion": "额外加料1半份（约28g瘦烤牛肉片）",
+              "calories": 32,
+              "protein": 6.0,
+              "fat": 0.8,
+              "carbs": 0.3,
+              "fiber": 0.0
+            },
+            {
+              "name": "标配鲜蔬（生菜+黄瓜）",
+              "portion": "约50g（不要配料、无酸辣椒洋葱）",
+              "calories": 12,
+              "protein": 0.6,
+              "fat": 0.1,
+              "carbs": 2.3,
+              "fiber": 1.0
+            }
           ]
         },
         {
@@ -165,11 +213,51 @@
           "rating": "良好",
           "comment": "食堂红烧土豆牛肉+满满双格清炒菜心+小碗白米饭：前后对比清晰留剩了全部红油烧汁与两格菜汤浮油，省下 150+ kcal 隐形油脂且补足 6.3g 温和熟菜纤维！因米饭+土豆双碳水且红烧底微辣带油，晚餐走极低脂无辣纯瘦蛋白路线即可完美闭环。",
           "items": [
-            { "name": "白米饭（熟）", "portion": "食堂小碗六七分满（约130g）", "calories": 151, "protein": 3.4, "fat": 0.4, "carbs": 33.7, "fiber": 0.4 },
-            { "name": "红烧牛肉/牛腩", "portion": "熟重约80g（控去红油汤汁）", "calories": 155, "protein": 19.2, "fat": 8.0, "carbs": 1.2, "fiber": 0.0 },
-            { "name": "红烧土豆块（含香菜）", "portion": "熟重约115g", "calories": 88, "protein": 2.3, "fat": 0.2, "carbs": 19.6, "fiber": 2.1 },
-            { "name": "红烧汁挂油与调味", "portion": "盘底红油汁全留剩，仅计挂油约7g+微量糖芡", "calories": 73, "protein": 0.0, "fat": 7.0, "carbs": 2.5, "fiber": 0.0 },
-            { "name": "清炒菜心（双格满份）", "portion": "熟重约240g（控去盘底油汤，挂油约5g）", "calories": 88, "protein": 3.8, "fat": 5.5, "carbs": 6.0, "fiber": 3.8 }
+            {
+              "name": "白米饭（熟）",
+              "portion": "食堂小碗六七分满（约130g）",
+              "calories": 151,
+              "protein": 3.4,
+              "fat": 0.4,
+              "carbs": 33.7,
+              "fiber": 0.4
+            },
+            {
+              "name": "红烧牛肉/牛腩",
+              "portion": "熟重约80g（控去红油汤汁）",
+              "calories": 155,
+              "protein": 19.2,
+              "fat": 8.0,
+              "carbs": 1.2,
+              "fiber": 0.0
+            },
+            {
+              "name": "红烧土豆块（含香菜）",
+              "portion": "熟重约115g",
+              "calories": 88,
+              "protein": 2.3,
+              "fat": 0.2,
+              "carbs": 19.6,
+              "fiber": 2.1
+            },
+            {
+              "name": "红烧汁挂油与调味",
+              "portion": "盘底红油汁全留剩，仅计挂油约7g+微量糖芡",
+              "calories": 73,
+              "protein": 0.0,
+              "fat": 7.0,
+              "carbs": 2.5,
+              "fiber": 0.0
+            },
+            {
+              "name": "清炒菜心（双格满份）",
+              "portion": "熟重约240g（控去盘底油汤，挂油约5g）",
+              "calories": 88,
+              "protein": 3.8,
+              "fat": 5.5,
+              "carbs": 6.0,
+              "fiber": 3.8
+            }
           ]
         },
         {
@@ -185,7 +273,15 @@
           "rating": "优秀",
           "comment": "非常贴心的低卡果胶加餐（仅 53 kcal / 0.2g 脂）：补入可溶性柑橘果胶、维 C 与钾元素，温和润肠并协助排掉昨晚酸汤及中午红烧菜的钠盐。",
           "items": [
-            { "name": "皇帝柑（贡柑，去皮果肉）", "portion": "1个中等（约115g果肉）", "calories": 53, "protein": 0.9, "fat": 0.2, "carbs": 12.4, "fiber": 2.1 }
+            {
+              "name": "皇帝柑（贡柑，去皮果肉）",
+              "portion": "1个中等（约115g果肉）",
+              "calories": 53,
+              "protein": 0.9,
+              "fat": 0.2,
+              "carbs": 12.4,
+              "fiber": 2.1
+            }
           ]
         },
         {
@@ -201,9 +297,33 @@
           "rating": "优秀",
           "comment": "补录铁扒蔬菜内同锅扒制的第二份鸡胸肉！双份鸡胸单餐提供 100.9g 纯瘦蛋白且零主食无辣，主动留剩约 1/3 浸油蔬菜及盒底积油，全天精准贴线收在 1639 kcal、晚间纤维稳控 4.2g 极护肠。",
           "items": [
-            { "name": "彼得西餐煎烤整块鸡胸肉（单点）", "portion": "1整块全吃完（熟重约160g，含少量扒炉底油）", "calories": 288, "protein": 49.6, "fat": 8.3, "carbs": 0.5, "fiber": 0.0 },
-            { "name": "铁扒蔬菜内加配鸡胸肉（同锅扒制）", "portion": "约155g熟重全吃完（共用扒炉底油不重复计油）", "calories": 270, "protein": 48.0, "fat": 7.5, "carbs": 0.5, "fiber": 0.0 },
-            { "name": "彼得西餐铁扒蔬菜（实吃约2/3）", "portion": "实吃约175g（留剩约1/3及盒底积油，挂油约3.5g）", "calories": 86, "protein": 3.3, "fat": 3.9, "carbs": 10.7, "fiber": 4.2 }
+            {
+              "name": "彼得西餐煎烤整块鸡胸肉（单点）",
+              "portion": "1整块全吃完（熟重约160g，含少量扒炉底油）",
+              "calories": 288,
+              "protein": 49.6,
+              "fat": 8.3,
+              "carbs": 0.5,
+              "fiber": 0.0
+            },
+            {
+              "name": "铁扒蔬菜内加配鸡胸肉（同锅扒制）",
+              "portion": "约155g熟重全吃完（共用扒炉底油不重复计油）",
+              "calories": 270,
+              "protein": 48.0,
+              "fat": 7.5,
+              "carbs": 0.5,
+              "fiber": 0.0
+            },
+            {
+              "name": "彼得西餐铁扒蔬菜（实吃约2/3）",
+              "portion": "实吃约175g（留剩约1/3及盒底积油，挂油约3.5g）",
+              "calories": 86,
+              "protein": 3.3,
+              "fat": 3.9,
+              "carbs": 10.7,
+              "fiber": 4.2
+            }
           ]
         },
         {
@@ -219,7 +339,15 @@
           "rating": "良好",
           "comment": "果断选微糖砍掉大半糖分且 0 脂肪，扣青柠块与少冰有效补水 +500 ml 直接把今日饮水推上 2000 ml（95%）！注意 21 点喝绿茶底含一定咖啡因，今晚提前放松助眠，睡前清水漱口护牙釉质。",
           "items": [
-            { "name": "麒麟大口茶招牌柠檬茶（微糖·少冰）", "portion": "约650ml（青柠+糯香绿茶+微糖浆，有效补水+500ml）", "calories": 110, "protein": 0.5, "fat": 0.0, "carbs": 26.8, "fiber": 0.2 }
+            {
+              "name": "麒麟大口茶招牌柠檬茶（微糖·少冰）",
+              "portion": "约650ml（青柠+糯香绿茶+微糖浆，有效补水+500ml）",
+              "calories": 110,
+              "protein": 0.5,
+              "fat": 0.0,
+              "carbs": 26.8,
+              "fiber": 0.2
+            }
           ]
         }
       ],
@@ -260,11 +388,51 @@
           "rating": "优秀",
           "comment": "原备餐 551 kcal 实吃约 2/3：轻盈收在 367 kcal / 蛋白 28.2g / 脂肪仅 7.8g / 纤维 4.8g，全程无辣稳守昨夜满分香蕉便，午晚餐空间极其宽裕（剩 1228 kcal）。",
           "items": [
-            { "name": "盒马非遗五谷杂粮煎饼皮", "portion": "实吃约30g（45g×2/3）", "calories": 105, "protein": 2.4, "fat": 0.7, "carbs": 21.9, "fiber": 1.3 },
-            { "name": "无油无糖小红薯饼（芝麻）", "portion": "实吃约48g（72g×2/3）", "calories": 72, "protein": 0.9, "fat": 0.7, "carbs": 15.6, "fiber": 1.2 },
-            { "name": "熟鸡胸肉", "portion": "实吃约77g（116g×2/3）", "calories": 127, "protein": 24.0, "fat": 2.8, "carbs": 0.0, "fiber": 0.0 },
-            { "name": "熟胡萝卜", "portion": "实吃约89g（133g×2/3）", "calories": 33, "protein": 0.9, "fat": 0.3, "carbs": 6.8, "fiber": 2.3 },
-            { "name": "特级初榨橄榄油", "portion": "实吃约3.3g（5g×2/3）", "calories": 30, "protein": 0.0, "fat": 3.3, "carbs": 0.0, "fiber": 0.0 }
+            {
+              "name": "盒马非遗五谷杂粮煎饼皮",
+              "portion": "实吃约30g（45g×2/3）",
+              "calories": 105,
+              "protein": 2.4,
+              "fat": 0.7,
+              "carbs": 21.9,
+              "fiber": 1.3
+            },
+            {
+              "name": "无油无糖小红薯饼（芝麻）",
+              "portion": "实吃约48g（72g×2/3）",
+              "calories": 72,
+              "protein": 0.9,
+              "fat": 0.7,
+              "carbs": 15.6,
+              "fiber": 1.2
+            },
+            {
+              "name": "熟鸡胸肉",
+              "portion": "实吃约77g（116g×2/3）",
+              "calories": 127,
+              "protein": 24.0,
+              "fat": 2.8,
+              "carbs": 0.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "熟胡萝卜",
+              "portion": "实吃约89g（133g×2/3）",
+              "calories": 33,
+              "protein": 0.9,
+              "fat": 0.3,
+              "carbs": 6.8,
+              "fiber": 2.3
+            },
+            {
+              "name": "特级初榨橄榄油",
+              "portion": "实吃约3.3g（5g×2/3）",
+              "calories": 30,
+              "protein": 0.0,
+              "fat": 3.3,
+              "carbs": 0.0,
+              "fiber": 0.0
+            }
           ]
         },
         {
@@ -280,9 +448,33 @@
           "rating": "优秀",
           "comment": "干净利落的高蛋白午餐！无酱无芝士+双块火烤无皮鸡腿排单顿轰出 50.3g 蛋白而脂肪仅 14.8g（配 330 ml 无糖可乐 0 卡、有效补水 +300 ml）；果木鸡排带微辣腌料，今晚保持无辣温热熟菜即可。",
           "items": [
-            { "name": "汉堡王火烤无皮果木鸡腿排", "portion": "2块（约170g熟重）", "calories": 296, "protein": 43.0, "fat": 12.0, "carbs": 3.6, "fiber": 0.0 },
-            { "name": "长条燕麦汉堡胚", "portion": "1整套（约70g，无酱无芝士）", "calories": 188, "protein": 6.3, "fat": 2.6, "carbs": 34.8, "fiber": 2.2 },
-            { "name": "加倍脆生菜叶", "portion": "加倍（约90g）", "calories": 15, "protein": 1.0, "fat": 0.2, "carbs": 2.5, "fiber": 1.3 }
+            {
+              "name": "汉堡王火烤无皮果木鸡腿排",
+              "portion": "2块（约170g熟重）",
+              "calories": 296,
+              "protein": 43.0,
+              "fat": 12.0,
+              "carbs": 3.6,
+              "fiber": 0.0
+            },
+            {
+              "name": "长条燕麦汉堡胚",
+              "portion": "1整套（约70g，无酱无芝士）",
+              "calories": 188,
+              "protein": 6.3,
+              "fat": 2.6,
+              "carbs": 34.8,
+              "fiber": 2.2
+            },
+            {
+              "name": "加倍脆生菜叶",
+              "portion": "加倍（约90g）",
+              "calories": 15,
+              "protein": 1.0,
+              "fat": 0.2,
+              "carbs": 2.5,
+              "fiber": 1.3
+            }
           ]
         },
         {
@@ -298,7 +490,15 @@
           "rating": "优秀",
           "comment": "13:09 取餐且主动备注「热 + 减一份浓缩」，既早于睡眠咖啡因红线又大幅减轻刺激，仅 11 kcal / 0g 脂并有效补水 +500 ml。",
           "items": [
-            { "name": "瑞幸标准美式（热 · 减一份浓缩）", "portion": "特大杯553ml（无糖无奶，有效补水+500ml）", "calories": 11, "protein": 0.6, "fat": 0.0, "carbs": 2.0, "fiber": 0.0 }
+            {
+              "name": "瑞幸标准美式（热 · 减一份浓缩）",
+              "portion": "特大杯553ml（无糖无奶，有效补水+500ml）",
+              "calories": 11,
+              "protein": 0.6,
+              "fat": 0.0,
+              "carbs": 2.0,
+              "fiber": 0.0
+            }
           ]
         },
         {
@@ -314,13 +514,69 @@
           "rating": "优秀",
           "comment": "自煮永辉百香果酸汤火锅（零蘸料不喝汤、全熟重称量）堪称减脂期教科书！乌鱼片+嫩牛肉+吊龙+花甲单餐提供 101.4g 优质蛋白，芋头+煮软贡菜稳控碳水与纤维；注意底料高钠且含微辣酱、用餐至 21:30 略晚，睡前小口温水、明早多补水排钠。",
           "items": [
-            { "name": "水煮乌鱼片（黑鱼片）", "portion": "熟重172.2g", "calories": 186, "protein": 37.9, "fat": 3.1, "carbs": 0.0, "fiber": 0.0 },
-            { "name": "煮嫩牛肉", "portion": "熟重71.2g", "calories": 110, "protein": 19.6, "fat": 3.2, "carbs": 0.4, "fiber": 0.0 },
-            { "name": "煮吊龙（牛脊背肉）", "portion": "熟重127.0g", "calories": 248, "protein": 32.4, "fat": 12.7, "carbs": 0.6, "fiber": 0.0 },
-            { "name": "清蒸蒜蓉花甲", "portion": "19个（肉约57g+微量蒜蓉油）", "calories": 69, "protein": 6.8, "fat": 3.6, "carbs": 2.2, "fiber": 0.2 },
-            { "name": "煮荔浦芋头", "portion": "熟重95.5g", "calories": 107, "protein": 2.1, "fat": 0.2, "carbs": 24.4, "fiber": 3.1 },
-            { "name": "煮软干贡菜", "portion": "熟重123.0g", "calories": 30, "protein": 1.7, "fat": 0.2, "carbs": 5.2, "fiber": 3.2 },
-            { "name": "百香果酸汤锅底挂汁", "portion": "约25g底料附着（无蘸料）", "calories": 40, "protein": 0.9, "fat": 2.7, "carbs": 3.2, "fiber": 0.0 }
+            {
+              "name": "水煮乌鱼片（黑鱼片）",
+              "portion": "熟重172.2g",
+              "calories": 186,
+              "protein": 37.9,
+              "fat": 3.1,
+              "carbs": 0.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "煮嫩牛肉",
+              "portion": "熟重71.2g",
+              "calories": 110,
+              "protein": 19.6,
+              "fat": 3.2,
+              "carbs": 0.4,
+              "fiber": 0.0
+            },
+            {
+              "name": "煮吊龙（牛脊背肉）",
+              "portion": "熟重127.0g",
+              "calories": 248,
+              "protein": 32.4,
+              "fat": 12.7,
+              "carbs": 0.6,
+              "fiber": 0.0
+            },
+            {
+              "name": "清蒸蒜蓉花甲",
+              "portion": "19个（肉约57g+微量蒜蓉油）",
+              "calories": 69,
+              "protein": 6.8,
+              "fat": 3.6,
+              "carbs": 2.2,
+              "fiber": 0.2
+            },
+            {
+              "name": "煮荔浦芋头",
+              "portion": "熟重95.5g",
+              "calories": 107,
+              "protein": 2.1,
+              "fat": 0.2,
+              "carbs": 24.4,
+              "fiber": 3.1
+            },
+            {
+              "name": "煮软干贡菜",
+              "portion": "熟重123.0g",
+              "calories": 30,
+              "protein": 1.7,
+              "fat": 0.2,
+              "carbs": 5.2,
+              "fiber": 3.2
+            },
+            {
+              "name": "百香果酸汤锅底挂汁",
+              "portion": "约25g底料附着（无蘸料）",
+              "calories": 40,
+              "protein": 0.9,
+              "fat": 2.7,
+              "carbs": 3.2,
+              "fiber": 0.0
+            }
           ]
         },
         {
@@ -336,7 +592,15 @@
           "rating": "优秀",
           "comment": "不另外加糖、去冰全水的大杯冰鲜柠檬水热量仅 ~15 kcal，且把全天饮水从 62% 拉升到 90%（1900 ml）！鲜柠檬中的柠檬酸盐还有助于碱化尿液、帮排花甲嘌呤；注意无糖柠檬水酸度较高，睡前用清水漱口护牙釉质。",
           "items": [
-            { "name": "蜜雪冰城冰鲜柠檬水（不另外加糖 · 去冰）", "portion": "大杯660ml（无冰全水，有效补水+600ml）", "calories": 15, "protein": 0.3, "fat": 0.0, "carbs": 3.5, "fiber": 0.2 }
+            {
+              "name": "蜜雪冰城冰鲜柠檬水（不另外加糖 · 去冰）",
+              "portion": "大杯660ml（无冰全水，有效补水+600ml）",
+              "calories": 15,
+              "protein": 0.3,
+              "fat": 0.0,
+              "carbs": 3.5,
+              "fiber": 0.2
+            }
           ]
         }
       ],
@@ -377,10 +641,42 @@
           "rating": "优秀",
           "comment": "极低脂高蛋白的完美回正早餐（仅 318 kcal / 脂肪 5.4g / 蛋白 26.4g）：自觉未喝含糖饮料且热烤无酱无辣，刚好唤醒肠道又温柔对冲昨日高脂聚餐。",
           "items": [
-            { "name": "赛百味6英寸白面包胚（热烤）", "portion": "1个（约70~75g，无酱无芝士）", "calories": 190, "protein": 6.5, "fat": 2.0, "carbs": 37.5, "fiber": 0.8 },
-            { "name": "双份轻盈牛肉（香烤牛+厚切牛）", "portion": "基础双牛份量", "calories": 76, "protein": 12.9, "fat": 2.4, "carbs": 1.0, "fiber": 0.0 },
-            { "name": "加香烤牛肉（半份）", "portion": "额外加料1份（约28g瘦烤牛肉）", "calories": 32, "protein": 6.0, "fat": 0.8, "carbs": 0.3, "fiber": 0.0 },
-            { "name": "标配鲜蔬（生菜+番茄+黄瓜+益生菌紫甘蓝）", "portion": "约70g鲜蔬（无酸辣椒无洋葱）", "calories": 20, "protein": 1.0, "fat": 0.2, "carbs": 3.5, "fiber": 1.6 }
+            {
+              "name": "赛百味6英寸白面包胚（热烤）",
+              "portion": "1个（约70~75g，无酱无芝士）",
+              "calories": 190,
+              "protein": 6.5,
+              "fat": 2.0,
+              "carbs": 37.5,
+              "fiber": 0.8
+            },
+            {
+              "name": "双份轻盈牛肉（香烤牛+厚切牛）",
+              "portion": "基础双牛份量",
+              "calories": 76,
+              "protein": 12.9,
+              "fat": 2.4,
+              "carbs": 1.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "加香烤牛肉（半份）",
+              "portion": "额外加料1份（约28g瘦烤牛肉）",
+              "calories": 32,
+              "protein": 6.0,
+              "fat": 0.8,
+              "carbs": 0.3,
+              "fiber": 0.0
+            },
+            {
+              "name": "标配鲜蔬（生菜+番茄+黄瓜+益生菌紫甘蓝）",
+              "portion": "约70g鲜蔬（无酸辣椒无洋葱）",
+              "calories": 20,
+              "protein": 1.0,
+              "fat": 0.2,
+              "carbs": 3.5,
+              "fiber": 1.6
+            }
           ]
         },
         {
@@ -396,7 +692,15 @@
           "rating": "优秀",
           "comment": "严格听劝放到饭后半小时吃 4 颗大果脆蜜金桔（约 110g，78 kcal），一口气补进 7.2g 柑橘果胶纤维，完美软化昨夜偏干大便并吸油护肝！",
           "items": [
-            { "name": "脆蜜金桔（大果带皮）", "portion": "4颗（共约110g）", "calories": 78, "protein": 2.1, "fat": 1.0, "carbs": 17.5, "fiber": 7.2 }
+            {
+              "name": "脆蜜金桔（大果带皮）",
+              "portion": "4颗（共约110g）",
+              "calories": 78,
+              "protein": 2.1,
+              "fat": 1.0,
+              "carbs": 17.5,
+              "fiber": 7.2
+            }
           ]
         },
         {
@@ -412,10 +716,42 @@
           "rating": "优秀",
           "comment": "极低脂高蛋白回正午餐（446 kcal / 蛋白 40.0g / 脂仅 12.0g）：双块去皮无酱板烧堡配 0 钠 0 脂苹果片（31 kcal），截至午饭全天仅 842 kcal 与 18.4g 脂肪！",
           "items": [
-            { "name": "麦当劳去皮板烧鸡腿肉", "portion": "2块去皮（约145g）", "calories": 228, "protein": 33.5, "fat": 9.6, "carbs": 2.0, "fiber": 0.0 },
-            { "name": "长条玉米面汉堡胚", "portion": "1整套（约65g，无酱无芝士）", "calories": 172, "protein": 5.5, "fat": 2.2, "carbs": 32.5, "fiber": 1.5 },
-            { "name": "加倍脆生菜叶", "portion": "加倍（约90g）", "calories": 15, "protein": 1.0, "fat": 0.2, "carbs": 2.5, "fiber": 1.3 },
-            { "name": "麦当劳即食苹果片", "portion": "1袋（60g，实拍213kJ/100g，0脂0钠）", "calories": 31, "protein": 0.0, "fat": 0.0, "carbs": 7.2, "fiber": 1.4 }
+            {
+              "name": "麦当劳去皮板烧鸡腿肉",
+              "portion": "2块去皮（约145g）",
+              "calories": 228,
+              "protein": 33.5,
+              "fat": 9.6,
+              "carbs": 2.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "长条玉米面汉堡胚",
+              "portion": "1整套（约65g，无酱无芝士）",
+              "calories": 172,
+              "protein": 5.5,
+              "fat": 2.2,
+              "carbs": 32.5,
+              "fiber": 1.5
+            },
+            {
+              "name": "加倍脆生菜叶",
+              "portion": "加倍（约90g）",
+              "calories": 15,
+              "protein": 1.0,
+              "fat": 0.2,
+              "carbs": 2.5,
+              "fiber": 1.3
+            },
+            {
+              "name": "麦当劳即食苹果片",
+              "portion": "1袋（60g，实拍213kJ/100g，0脂0钠）",
+              "calories": 31,
+              "protein": 0.0,
+              "fat": 0.0,
+              "carbs": 7.2,
+              "fiber": 1.4
+            }
           ]
         },
         {
@@ -431,11 +767,51 @@
           "rating": "优秀",
           "comment": "超高蛋白无辣精准称重晚餐（743 kcal / 蛋白 71.4g / 纤维 6.7g）：把昨日聚餐后的周一完美收官在 1585 kcal、139.9g 蛋白与 46.1g 脂肪！（注：迷你牛肉饼按常规熟重暂估，如补发营养表可再精准校准）",
           "items": [
-            { "name": "盒马非遗五谷杂粮煎饼皮", "portion": "45g（实称）", "calories": 158, "protein": 3.6, "fat": 1.0, "carbs": 32.9, "fiber": 1.9 },
-            { "name": "熟鸡胸肉", "portion": "120g（实称熟重）", "calories": 198, "protein": 37.2, "fat": 4.3, "carbs": 0.0, "fiber": 0.0 },
-            { "name": "迷你牛肉饼", "portion": "120g（实称熟重，常规原切款暂估）", "calories": 276, "protein": 28.8, "fat": 16.8, "carbs": 2.4, "fiber": 0.0 },
-            { "name": "熟胡萝卜", "portion": "180g（实称熟重）", "calories": 66, "protein": 1.8, "fat": 0.6, "carbs": 13.8, "fiber": 4.8 },
-            { "name": "特级初榨橄榄油", "portion": "5g（清煎）", "calories": 45, "protein": 0.0, "fat": 5.0, "carbs": 0.0, "fiber": 0.0 }
+            {
+              "name": "盒马非遗五谷杂粮煎饼皮",
+              "portion": "45g（实称）",
+              "calories": 158,
+              "protein": 3.6,
+              "fat": 1.0,
+              "carbs": 32.9,
+              "fiber": 1.9
+            },
+            {
+              "name": "熟鸡胸肉",
+              "portion": "120g（实称熟重）",
+              "calories": 198,
+              "protein": 37.2,
+              "fat": 4.3,
+              "carbs": 0.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "迷你牛肉饼",
+              "portion": "120g（实称熟重，常规原切款暂估）",
+              "calories": 276,
+              "protein": 28.8,
+              "fat": 16.8,
+              "carbs": 2.4,
+              "fiber": 0.0
+            },
+            {
+              "name": "熟胡萝卜",
+              "portion": "180g（实称熟重）",
+              "calories": 66,
+              "protein": 1.8,
+              "fat": 0.6,
+              "carbs": 13.8,
+              "fiber": 4.8
+            },
+            {
+              "name": "特级初榨橄榄油",
+              "portion": "5g（清煎）",
+              "calories": 45,
+              "protein": 0.0,
+              "fat": 5.0,
+              "carbs": 0.0,
+              "fiber": 0.0
+            }
           ]
         }
       ],
@@ -476,7 +852,15 @@
           "rating": "良好",
           "comment": "极简零油糖低钠的纯杂粮开局（仅 158 kcal / 脂 1.0g），距离 1603 kcal 目标还留出 1445 kcal 宽裕空间；因早餐仅含 3.6g 蛋白，上午若微饿可补零脂酸奶/蛋白，午晚餐放开吃足高瘦蛋白！",
           "items": [
-            { "name": "盒马非遗五谷杂粮煎饼皮", "portion": "1张（约45g，零油糖极低钠）", "calories": 158, "protein": 3.6, "fat": 1.0, "carbs": 32.9, "fiber": 1.9 }
+            {
+              "name": "盒马非遗五谷杂粮煎饼皮",
+              "portion": "1张（约45g，零油糖极低钠）",
+              "calories": 158,
+              "protein": 3.6,
+              "fat": 1.0,
+              "carbs": 32.9,
+              "fiber": 1.9
+            }
           ]
         },
         {
@@ -492,8 +876,24 @@
           "rating": "优秀",
           "comment": "5.5 颗生五彩花生（62 kcal）配 3 颗大果脆蜜金桔（约 83g，59 kcal），既补了不饱和好脂肪又带皮拿进 5.4g 柑橘果胶纤维！截至 14:22 全天仅 279 kcal，正餐放开吃足纯瘦蛋白。",
           "items": [
-            { "name": "生五彩花生（去壳花生仁）", "portion": "约5.5颗/15粒仁（净仁约12~18g）", "calories": 62, "protein": 2.7, "fat": 5.3, "carbs": 2.1, "fiber": 1.0 },
-            { "name": "脆蜜金桔（大果带皮）", "portion": "3个（大果共约83g）", "calories": 59, "protein": 1.6, "fat": 0.7, "carbs": 13.1, "fiber": 5.4 }
+            {
+              "name": "生五彩花生（去壳花生仁）",
+              "portion": "约5.5颗/15粒仁（净仁约12~18g）",
+              "calories": 62,
+              "protein": 2.7,
+              "fat": 5.3,
+              "carbs": 2.1,
+              "fiber": 1.0
+            },
+            {
+              "name": "脆蜜金桔（大果带皮）",
+              "portion": "3个（大果共约83g）",
+              "calories": 59,
+              "protein": 1.6,
+              "fat": 0.7,
+              "carbs": 13.1,
+              "fiber": 5.4
+            }
           ]
         },
         {
@@ -509,12 +909,60 @@
           "rating": "需注意",
           "comment": "精准按单位图计数核算：这顿聚餐零主食且蛋白轰出 134.6g，但 26 单位蒜苗回锅肉+羊肉汤+肝腰合炒带来 125.3g 高油脂与高嘌呤/胆固醇；好在早上极轻，截至目前 2058 kcal 仍低于 TDEE（2153 kcal），今晚直接停食或只吃清烫青菜/1个苹果即可稳住！",
           "items": [
-            { "name": "清炖羊肉（带少量筋膜肥边）", "portion": "10单位（约220g熟肉）", "calories": 447, "protein": 56.1, "fat": 24.2, "carbs": 1.1, "fiber": 0.0 },
-            { "name": "羊肉原汤 + 腐乳蘸碟", "portion": "原汤约200ml + 腐乳约15g", "calories": 90, "protein": 4.5, "fat": 6.3, "carbs": 3.0, "fiber": 0.2 },
-            { "name": "肝腰合炒（1肝+1腰/单位）", "portion": "10单位（约180g）", "calories": 324, "protein": 29.7, "fat": 18.9, "carbs": 8.1, "fiber": 0.4 },
-            { "name": "蒜苗回锅肉", "portion": "26单位（约350g：肉片约200g+过油蒜苗约150g）", "calories": 785, "protein": 37.0, "fat": 66.6, "carbs": 15.0, "fiber": 3.2 },
-            { "name": "拌折耳根及配菜", "portion": "7单位（约105g，含少量红油）", "calories": 100, "protein": 1.5, "fat": 8.3, "carbs": 5.5, "fiber": 2.8 },
-            { "name": "清汤涮鲜鱼片", "portion": "1单位（约30g）", "calories": 33, "protein": 5.8, "fat": 1.0, "carbs": 0.0, "fiber": 0.0 }
+            {
+              "name": "清炖羊肉（带少量筋膜肥边）",
+              "portion": "10单位（约220g熟肉）",
+              "calories": 447,
+              "protein": 56.1,
+              "fat": 24.2,
+              "carbs": 1.1,
+              "fiber": 0.0
+            },
+            {
+              "name": "羊肉原汤 + 腐乳蘸碟",
+              "portion": "原汤约200ml + 腐乳约15g",
+              "calories": 90,
+              "protein": 4.5,
+              "fat": 6.3,
+              "carbs": 3.0,
+              "fiber": 0.2
+            },
+            {
+              "name": "肝腰合炒（1肝+1腰/单位）",
+              "portion": "10单位（约180g）",
+              "calories": 324,
+              "protein": 29.7,
+              "fat": 18.9,
+              "carbs": 8.1,
+              "fiber": 0.4
+            },
+            {
+              "name": "蒜苗回锅肉",
+              "portion": "26单位（约350g：肉片约200g+过油蒜苗约150g）",
+              "calories": 785,
+              "protein": 37.0,
+              "fat": 66.6,
+              "carbs": 15.0,
+              "fiber": 3.2
+            },
+            {
+              "name": "拌折耳根及配菜",
+              "portion": "7单位（约105g，含少量红油）",
+              "calories": 100,
+              "protein": 1.5,
+              "fat": 8.3,
+              "carbs": 5.5,
+              "fiber": 2.8
+            },
+            {
+              "name": "清汤涮鲜鱼片",
+              "portion": "1单位（约30g）",
+              "calories": 33,
+              "protein": 5.8,
+              "fat": 1.0,
+              "carbs": 0.0,
+              "fiber": 0.0
+            }
           ]
         },
         {
@@ -530,7 +978,15 @@
           "rating": "良好",
           "comment": "及时刹住只喝 4 小口（约 70 ml，仅 72 kcal），直接省下整杯约 410 kcal 与 ~60g 游离糖！算上这 4 口全天 2130 kcal 依然压在 2153 kcal TDEE 之下。",
           "items": [
-            { "name": "兵立王 火焰山·抹茶布蕾（七分糖）", "portion": "4小口（约70ml，约整杯15%）", "calories": 72, "protein": 0.9, "fat": 2.7, "carbs": 11.0, "fiber": 0.2 }
+            {
+              "name": "兵立王 火焰山·抹茶布蕾（七分糖）",
+              "portion": "4小口（约70ml，约整杯15%）",
+              "calories": 72,
+              "protein": 0.9,
+              "fat": 2.7,
+              "carbs": 11.0,
+              "fiber": 0.2
+            }
           ]
         }
       ],
@@ -571,11 +1027,51 @@
           "rating": "优秀",
           "comment": "接在昨晚微辣夜宵后的教科书级清淡开局！全程无辣、实称熟重，仅 436 kcal 便拿下 39.5g 优质瘦蛋白与 5.6g 温和纤维，脂肪低至 10.7g（近一半来自橄榄油）。",
           "items": [
-            { "name": "盒马非遗五谷杂粮煎饼皮", "portion": "45g（实称，零油糖极低钠）", "calories": 158, "protein": 3.6, "fat": 1.0, "carbs": 32.9, "fiber": 1.9 },
-            { "name": "熟牛腱肉", "portion": "95g（实称熟重，按语音牛腱肉核定）", "calories": 148, "protein": 27.1, "fat": 4.0, "carbs": 1.0, "fiber": 0.0 },
-            { "name": "鸡蛋白（去全部蛋黄）", "portion": "2个蛋白（约68g）", "calories": 34, "protein": 7.4, "fat": 0.2, "carbs": 0.8, "fiber": 0.0 },
-            { "name": "熟胡萝卜", "portion": "140g（实称熟重）", "calories": 51, "protein": 1.4, "fat": 0.5, "carbs": 10.7, "fiber": 3.7 },
-            { "name": "特级初榨橄榄油", "portion": "5g（清煎内馅）", "calories": 45, "protein": 0.0, "fat": 5.0, "carbs": 0.0, "fiber": 0.0 }
+            {
+              "name": "盒马非遗五谷杂粮煎饼皮",
+              "portion": "45g（实称，零油糖极低钠）",
+              "calories": 158,
+              "protein": 3.6,
+              "fat": 1.0,
+              "carbs": 32.9,
+              "fiber": 1.9
+            },
+            {
+              "name": "熟牛腱肉",
+              "portion": "95g（实称熟重，按语音牛腱肉核定）",
+              "calories": 148,
+              "protein": 27.1,
+              "fat": 4.0,
+              "carbs": 1.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "鸡蛋白（去全部蛋黄）",
+              "portion": "2个蛋白（约68g）",
+              "calories": 34,
+              "protein": 7.4,
+              "fat": 0.2,
+              "carbs": 0.8,
+              "fiber": 0.0
+            },
+            {
+              "name": "熟胡萝卜",
+              "portion": "140g（实称熟重）",
+              "calories": 51,
+              "protein": 1.4,
+              "fat": 0.5,
+              "carbs": 10.7,
+              "fiber": 3.7
+            },
+            {
+              "name": "特级初榨橄榄油",
+              "portion": "5g（清煎内馅）",
+              "calories": 45,
+              "protein": 0.0,
+              "fat": 5.0,
+              "carbs": 0.0,
+              "fiber": 0.0
+            }
           ]
         },
         {
@@ -591,11 +1087,51 @@
           "rating": "优秀",
           "comment": "堪称减脂执行天花板！主动挑掉全部油炸鹰嘴豆且坚持沙拉无酱，精准称重单顿轰出 74.1g 优质蛋白与 8.8g 纤维（763 kcal / 脂 24.6g），两餐累计蛋白直接冲上 113.6g！",
           "items": [
-            { "name": "盒马非遗五谷杂粮煎饼皮", "portion": "50g（实称）", "calories": 175, "protein": 4.1, "fat": 1.2, "carbs": 36.6, "fiber": 2.1 },
-            { "name": "阿拉伯烤鸡肉串（烤鸡块）", "portion": "约140g（3串总重206g去配菜约66g）", "calories": 250, "protein": 35.0, "fat": 11.2, "carbs": 2.1, "fiber": 0.0 },
-            { "name": "烤鸡串配菜（圣女果/青椒/酸辣椒圈）", "portion": "约66g", "calories": 16, "protein": 0.7, "fat": 0.2, "carbs": 3.3, "fiber": 1.1 },
-            { "name": "沙拉烤鸡肉片", "portion": "112g（实称）", "calories": 205, "protein": 28.6, "fat": 9.5, "carbs": 1.1, "fiber": 0.0 },
-            { "name": "无酱杂蔬沙拉底（去油炸鹰嘴豆）", "portion": "250g（实称：生菜黄瓜番茄+红腰豆+玉米+黑橄榄）", "calories": 117, "protein": 5.7, "fat": 2.5, "carbs": 20.6, "fiber": 5.6 }
+            {
+              "name": "盒马非遗五谷杂粮煎饼皮",
+              "portion": "50g（实称）",
+              "calories": 175,
+              "protein": 4.1,
+              "fat": 1.2,
+              "carbs": 36.6,
+              "fiber": 2.1
+            },
+            {
+              "name": "阿拉伯烤鸡肉串（烤鸡块）",
+              "portion": "约140g（3串总重206g去配菜约66g）",
+              "calories": 250,
+              "protein": 35.0,
+              "fat": 11.2,
+              "carbs": 2.1,
+              "fiber": 0.0
+            },
+            {
+              "name": "烤鸡串配菜（圣女果/青椒/酸辣椒圈）",
+              "portion": "约66g",
+              "calories": 16,
+              "protein": 0.7,
+              "fat": 0.2,
+              "carbs": 3.3,
+              "fiber": 1.1
+            },
+            {
+              "name": "沙拉烤鸡肉片",
+              "portion": "112g（实称）",
+              "calories": 205,
+              "protein": 28.6,
+              "fat": 9.5,
+              "carbs": 1.1,
+              "fiber": 0.0
+            },
+            {
+              "name": "无酱杂蔬沙拉底（去油炸鹰嘴豆）",
+              "portion": "250g（实称：生菜黄瓜番茄+红腰豆+玉米+黑橄榄）",
+              "calories": 117,
+              "protein": 5.7,
+              "fat": 2.5,
+              "carbs": 20.6,
+              "fiber": 5.6
+            }
           ]
         },
         {
@@ -611,7 +1147,15 @@
           "rating": "优秀",
           "comment": "整颗带皮 338g 实吃 55%～60%（约 160g 果肉，仅 76 kcal / +2.9g 柑橘果胶），时机精准避开晚间产气，把全天膳食纤维正好推到 17.3g 黄金线！",
           "items": [
-            { "name": "爱媛 38 号果冻橙（去皮果肉）", "portion": "带皮338g吃55%~60%（约160g果肉）", "calories": 76, "protein": 1.3, "fat": 0.3, "carbs": 18.4, "fiber": 2.9 }
+            {
+              "name": "爱媛 38 号果冻橙（去皮果肉）",
+              "portion": "带皮338g吃55%~60%（约160g果肉）",
+              "calories": 76,
+              "protein": 1.3,
+              "fat": 0.3,
+              "carbs": 18.4,
+              "fiber": 2.9
+            }
           ]
         },
         {
@@ -627,9 +1171,33 @@
           "rating": "优秀",
           "comment": "精准卡点收官！主动免酱+去鸡皮整堡仅 294 kcal / 脂肪 7.1g / 蛋白 22.8g，把全天稳稳送到 1569 kcal（紧贴 1603 kcal 目标线）与 137.7g 顶配高蛋白。",
           "items": [
-            { "name": "麦当劳去皮板烧鸡腿肉", "portion": "1块去皮（约72.5g）", "calories": 114, "protein": 16.8, "fat": 4.8, "carbs": 1.0, "fiber": 0.0 },
-            { "name": "长条玉米面汉堡胚", "portion": "1整套（约65g，无酱）", "calories": 172, "protein": 5.5, "fat": 2.2, "carbs": 32.5, "fiber": 1.5 },
-            { "name": "鲜脆生菜叶", "portion": "常规量（约45g）", "calories": 8, "protein": 0.5, "fat": 0.1, "carbs": 1.3, "fiber": 0.7 }
+            {
+              "name": "麦当劳去皮板烧鸡腿肉",
+              "portion": "1块去皮（约72.5g）",
+              "calories": 114,
+              "protein": 16.8,
+              "fat": 4.8,
+              "carbs": 1.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "长条玉米面汉堡胚",
+              "portion": "1整套（约65g，无酱）",
+              "calories": 172,
+              "protein": 5.5,
+              "fat": 2.2,
+              "carbs": 32.5,
+              "fiber": 1.5
+            },
+            {
+              "name": "鲜脆生菜叶",
+              "portion": "常规量（约45g）",
+              "calories": 8,
+              "protein": 0.5,
+              "fat": 0.1,
+              "carbs": 1.3,
+              "fiber": 0.7
+            }
           ]
         }
       ],
@@ -670,11 +1238,51 @@
           "rating": "优秀",
           "comment": "实拍确认无酱无芝士且肉蛋菜结构完整（蛋白 32.9g）：两片厚切烤吐司自带少量肉松馅，仅比恰巴塔款多出 ~31 kcal / ~3.7g 脂肪（合计 571 kcal），上午很扎实抗饿。",
           "items": [
-            { "name": "厚切烤吐司面包胚", "portion": "2大片（约105g，微烤表面）", "calories": 295, "protein": 9.0, "fat": 5.5, "carbs": 52.0, "fiber": 2.2 },
-            { "name": "吐司夹心肉松馅", "portion": "少量（约14g）", "calories": 55, "protein": 3.5, "fat": 2.2, "carbs": 5.3, "fiber": 0.0 },
-            { "name": "黑椒咸牛肉片", "portion": "约60g熟重（3~4片）", "calories": 104, "protein": 13.2, "fat": 4.8, "carbs": 1.3, "fiber": 0.0 },
-            { "name": "煎蛋（整蛋含煎油）", "portion": "1个整蛋约52g+煎油4g", "calories": 108, "protein": 6.6, "fat": 8.9, "carbs": 0.4, "fiber": 0.0 },
-            { "name": "脆生菜叶", "portion": "约55g", "calories": 9, "protein": 0.6, "fat": 0.1, "carbs": 1.5, "fiber": 0.8 }
+            {
+              "name": "厚切烤吐司面包胚",
+              "portion": "2大片（约105g，微烤表面）",
+              "calories": 295,
+              "protein": 9.0,
+              "fat": 5.5,
+              "carbs": 52.0,
+              "fiber": 2.2
+            },
+            {
+              "name": "吐司夹心肉松馅",
+              "portion": "少量（约14g）",
+              "calories": 55,
+              "protein": 3.5,
+              "fat": 2.2,
+              "carbs": 5.3,
+              "fiber": 0.0
+            },
+            {
+              "name": "黑椒咸牛肉片",
+              "portion": "约60g熟重（3~4片）",
+              "calories": 104,
+              "protein": 13.2,
+              "fat": 4.8,
+              "carbs": 1.3,
+              "fiber": 0.0
+            },
+            {
+              "name": "煎蛋（整蛋含煎油）",
+              "portion": "1个整蛋约52g+煎油4g",
+              "calories": 108,
+              "protein": 6.6,
+              "fat": 8.9,
+              "carbs": 0.4,
+              "fiber": 0.0
+            },
+            {
+              "name": "脆生菜叶",
+              "portion": "约55g",
+              "calories": 9,
+              "protein": 0.6,
+              "fat": 0.1,
+              "carbs": 1.5,
+              "fiber": 0.8
+            }
           ]
         },
         {
@@ -690,7 +1298,15 @@
           "rating": "优秀",
           "comment": "上午稳稳补进柑橘果胶（+3.4g 纤维）与钾元素助排钠！截至 10:11 累计 661 kcal / 蛋白 34.4g / 脂 21.9g / 碳水 82.4g / 纤维 6.4g，剩 ~900～1000 kcal 空间可午晚各拿 43～48g 纯瘦蛋白。",
           "items": [
-            { "name": "爱媛 38 号果冻橙（去皮果肉）", "portion": "1个中等偏大（约190g果肉）", "calories": 90, "protein": 1.5, "fat": 0.4, "carbs": 21.9, "fiber": 3.4 }
+            {
+              "name": "爱媛 38 号果冻橙（去皮果肉）",
+              "portion": "1个中等偏大（约190g果肉）",
+              "calories": 90,
+              "protein": 1.5,
+              "fat": 0.4,
+              "carbs": 21.9,
+              "fiber": 3.4
+            }
           ]
         },
         {
@@ -706,10 +1322,42 @@
           "rating": "良好",
           "comment": "同款无酱无芝士三明治稳定输出 30.4g 蛋白，但早午连吃两顿三明治后，截至 11:44 全天已累计 1201 kcal / 脂肪 39.7g / 碳水 144.4g；今晚务必零主食+几乎无油，专注纯瘦高蛋白与清烫熟菜收尾。",
           "items": [
-            { "name": "鸡枞菌恰巴塔面包胚", "portion": "1个约125g（沿用同款实称校准值）", "calories": 319, "protein": 10.0, "fat": 4.0, "carbs": 58.8, "fiber": 3.0 },
-            { "name": "黑椒咸牛肉片", "portion": "约60g熟重（3~4片）", "calories": 104, "protein": 13.2, "fat": 4.8, "carbs": 1.3, "fiber": 0.0 },
-            { "name": "煎蛋（整蛋含煎油）", "portion": "1个整蛋约52g+煎油4g", "calories": 108, "protein": 6.6, "fat": 8.9, "carbs": 0.4, "fiber": 0.0 },
-            { "name": "脆生菜叶", "portion": "约55g", "calories": 9, "protein": 0.6, "fat": 0.1, "carbs": 1.5, "fiber": 0.8 }
+            {
+              "name": "鸡枞菌恰巴塔面包胚",
+              "portion": "1个约125g（沿用同款实称校准值）",
+              "calories": 319,
+              "protein": 10.0,
+              "fat": 4.0,
+              "carbs": 58.8,
+              "fiber": 3.0
+            },
+            {
+              "name": "黑椒咸牛肉片",
+              "portion": "约60g熟重（3~4片）",
+              "calories": 104,
+              "protein": 13.2,
+              "fat": 4.8,
+              "carbs": 1.3,
+              "fiber": 0.0
+            },
+            {
+              "name": "煎蛋（整蛋含煎油）",
+              "portion": "1个整蛋约52g+煎油4g",
+              "calories": 108,
+              "protein": 6.6,
+              "fat": 8.9,
+              "carbs": 0.4,
+              "fiber": 0.0
+            },
+            {
+              "name": "脆生菜叶",
+              "portion": "约55g",
+              "calories": 9,
+              "protein": 0.6,
+              "fat": 0.1,
+              "carbs": 1.5,
+              "fiber": 0.8
+            }
           ]
         },
         {
@@ -725,7 +1373,15 @@
           "rating": "优秀",
           "comment": "午后 13:03 选热无糖黑咖啡时机完美（杯身实标约 16 kcal / 0g 脂，有效折算补水 +480 ml），富含绿原酸护肝提神且不扰夜间睡眠。",
           "items": [
-            { "name": "瑞幸标准美式（热 · 意式豆010）", "portion": "特大杯535ml（无糖无奶，有效补水+480ml）", "calories": 16, "protein": 0.9, "fat": 0.0, "carbs": 2.9, "fiber": 0.0 }
+            {
+              "name": "瑞幸标准美式（热 · 意式豆010）",
+              "portion": "特大杯535ml（无糖无奶，有效补水+480ml）",
+              "calories": 16,
+              "protein": 0.9,
+              "fat": 0.0,
+              "carbs": 2.9,
+              "fiber": 0.0
+            }
           ]
         },
         {
@@ -741,10 +1397,42 @@
           "rating": "优秀",
           "comment": "精准称重零主食收尾（仅 311 kcal / 蛋白 41.9g / 脂 10.2g，其中 5g 为橄榄油好脂肪；二荆条剩 1/4 实吃约 26g），把吃过两顿三明治的全天精准拉回 1528 kcal 与 49.9g 脂肪！",
           "items": [
-            { "name": "熟鸡胸肉", "portion": "130g（实称熟重）", "calories": 215, "protein": 40.3, "fat": 4.7, "carbs": 0.0, "fiber": 0.0 },
-            { "name": "特级初榨橄榄油", "portion": "5g（清煎底油）", "calories": 45, "protein": 0.0, "fat": 5.0, "carbs": 0.0, "fiber": 0.0 },
-            { "name": "熟胡萝卜", "portion": "120g（实称熟重）", "calories": 44, "protein": 1.2, "fat": 0.4, "carbs": 9.2, "fiber": 3.2 },
-            { "name": "二荆条青椒", "portion": "实吃约26g（35g熟重剩1/4）", "calories": 7, "protein": 0.4, "fat": 0.1, "carbs": 1.5, "fiber": 0.5 }
+            {
+              "name": "熟鸡胸肉",
+              "portion": "130g（实称熟重）",
+              "calories": 215,
+              "protein": 40.3,
+              "fat": 4.7,
+              "carbs": 0.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "特级初榨橄榄油",
+              "portion": "5g（清煎底油）",
+              "calories": 45,
+              "protein": 0.0,
+              "fat": 5.0,
+              "carbs": 0.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "熟胡萝卜",
+              "portion": "120g（实称熟重）",
+              "calories": 44,
+              "protein": 1.2,
+              "fat": 0.4,
+              "carbs": 9.2,
+              "fiber": 3.2
+            },
+            {
+              "name": "二荆条青椒",
+              "portion": "实吃约26g（35g熟重剩1/4）",
+              "calories": 7,
+              "protein": 0.4,
+              "fat": 0.1,
+              "carbs": 1.5,
+              "fiber": 0.5
+            }
           ]
         },
         {
@@ -760,7 +1448,15 @@
           "rating": "需注意",
           "comment": "及时刹住只吃了 4 口（约 70g，~160 kcal / 9g 油脂），全天 1688 kcal 仍在稳妥减脂缺口内；唯一需注意与晚餐二荆条叠加辣刺激，睡前小口抿温水、可温水坐浴，明天严格无辣清淡。",
           "items": [
-            { "name": "糖醋麻辣味狼牙土豆", "portion": "4口（约70g，含油炸吸油及红油糖醋拌料）", "calories": 160, "protein": 1.5, "fat": 9.0, "carbs": 18.5, "fiber": 1.4 }
+            {
+              "name": "糖醋麻辣味狼牙土豆",
+              "portion": "4口（约70g，含油炸吸油及红油糖醋拌料）",
+              "calories": 160,
+              "protein": 1.5,
+              "fat": 9.0,
+              "carbs": 18.5,
+              "fiber": 1.4
+            }
           ]
         }
       ],
@@ -801,9 +1497,33 @@
           "rating": "优秀",
           "comment": "按实拍与去皮核准：双小块去皮板烧肉合重仅约73g（相当于1块标准板烧鸡腿堡去皮鸡排），整顿仅 253 kcal / 脂肪仅 6.0g / 蛋白 21.9g！直接比原估省回 181 kcal 与 10.4g 脂；但因早间蛋白仅 21.9g，午晚餐需各吃足 ~50g 纯瘦蛋白追上 120g+。",
           "items": [
-            { "name": "英式松饼面包胚", "portion": "1个（约58g）", "calories": 135, "protein": 4.8, "fat": 1.2, "carbs": 26.5, "fiber": 1.3 },
-            { "name": "去皮双层板烧鸡腿肉", "portion": "2小块合重约73g（约等于1片标准去皮板烧鸡排）", "calories": 114, "protein": 16.8, "fat": 4.8, "carbs": 1.0, "fiber": 0.0 },
-            { "name": "鲜脆生菜叶", "portion": "约25g（无烤味酱）", "calories": 4, "protein": 0.3, "fat": 0.0, "carbs": 0.7, "fiber": 0.3 }
+            {
+              "name": "英式松饼面包胚",
+              "portion": "1个（约58g）",
+              "calories": 135,
+              "protein": 4.8,
+              "fat": 1.2,
+              "carbs": 26.5,
+              "fiber": 1.3
+            },
+            {
+              "name": "去皮双层板烧鸡腿肉",
+              "portion": "2小块合重约73g（约等于1片标准去皮板烧鸡排）",
+              "calories": 114,
+              "protein": 16.8,
+              "fat": 4.8,
+              "carbs": 1.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "鲜脆生菜叶",
+              "portion": "约25g（无烤味酱）",
+              "calories": 4,
+              "protein": 0.3,
+              "fat": 0.0,
+              "carbs": 0.7,
+              "fiber": 0.3
+            }
           ]
         },
         {
@@ -819,7 +1539,15 @@
           "rating": "优秀",
           "comment": "精准上午补进水溶性果胶（94 kcal / 纤维 +4.3g）！截至 11:15 累计仅 347 kcal / 脂肪 6.4g / 纤维 5.9g，午晚餐重点各补 ~50g 纯瘦蛋白追上 120g+。",
           "items": [
-            { "name": "红苹果（去核可食果肉）", "portion": "1个中等（约180g果肉）", "calories": 94, "protein": 0.5, "fat": 0.4, "carbs": 20.5, "fiber": 4.3 }
+            {
+              "name": "红苹果（去核可食果肉）",
+              "portion": "1个中等（约180g果肉）",
+              "calories": 94,
+              "protein": 0.5,
+              "fat": 0.4,
+              "carbs": 20.5,
+              "fiber": 4.3
+            }
           ]
         },
         {
@@ -835,10 +1563,42 @@
           "rating": "优秀",
           "comment": "干净稳定的无酱无芝士三明治午餐（540 kcal / 蛋白 30.4g / 脂 17.8g）：截至 11:43 全天累计仅 887 kcal / 脂肪 24.2g / 碳水 110.7g / 纤维 9.7g！今晚免主食重仓 220～250g 纯瘦蛋白 + ~240g 温和熟软蔬菜即可完美闭环 1400～1550 kcal 与 122g+ 蛋白。",
           "items": [
-            { "name": "鸡枞菌恰巴塔面包胚", "portion": "1个约125g（沿用同款实称校准值）", "calories": 319, "protein": 10.0, "fat": 4.0, "carbs": 58.8, "fiber": 3.0 },
-            { "name": "黑椒咸牛肉片", "portion": "约60g熟重（3~4片）", "calories": 104, "protein": 13.2, "fat": 4.8, "carbs": 1.3, "fiber": 0.0 },
-            { "name": "煎蛋（整蛋含煎油）", "portion": "1个整蛋约52g+煎油4g", "calories": 108, "protein": 6.6, "fat": 8.9, "carbs": 0.4, "fiber": 0.0 },
-            { "name": "脆生菜叶", "portion": "约55g", "calories": 9, "protein": 0.6, "fat": 0.1, "carbs": 1.5, "fiber": 0.8 }
+            {
+              "name": "鸡枞菌恰巴塔面包胚",
+              "portion": "1个约125g（沿用同款实称校准值）",
+              "calories": 319,
+              "protein": 10.0,
+              "fat": 4.0,
+              "carbs": 58.8,
+              "fiber": 3.0
+            },
+            {
+              "name": "黑椒咸牛肉片",
+              "portion": "约60g熟重（3~4片）",
+              "calories": 104,
+              "protein": 13.2,
+              "fat": 4.8,
+              "carbs": 1.3,
+              "fiber": 0.0
+            },
+            {
+              "name": "煎蛋（整蛋含煎油）",
+              "portion": "1个整蛋约52g+煎油4g",
+              "calories": 108,
+              "protein": 6.6,
+              "fat": 8.9,
+              "carbs": 0.4,
+              "fiber": 0.0
+            },
+            {
+              "name": "脆生菜叶",
+              "portion": "约55g",
+              "calories": 9,
+              "protein": 0.6,
+              "fat": 0.1,
+              "carbs": 1.5,
+              "fiber": 0.8
+            }
           ]
         },
         {
@@ -854,13 +1614,69 @@
           "rating": "优秀",
           "comment": "主动备注关东煮不要汤、鸡蛋去蛋黄，麦当劳板烧堡无酱去鸡皮还加倍生菜，一整套仅 502 kcal / 蛋白 50.6g / 脂 12.8g / 纤维 7.9g！搭配 0 卡中杯带冰无糖可口可乐不影响热控。",
           "items": [
-            { "name": "罗森关东煮娃娃菜卷", "portion": "4串（纯菜约200g）", "calories": 30, "protein": 2.4, "fat": 0.4, "carbs": 4.8, "fiber": 3.2 },
-            { "name": "罗森关东煮鸡蛋白", "portion": "2个去蛋黄（约62g）", "calories": 32, "protein": 6.8, "fat": 0.2, "carbs": 0.8, "fiber": 0.0 },
-            { "name": "罗森关东煮水煮萝卜", "portion": "1个（80g）", "calories": 15, "protein": 0.6, "fat": 0.1, "carbs": 3.0, "fiber": 1.0 },
-            { "name": "罗森关东煮香菇串", "portion": "1串（35g）", "calories": 10, "protein": 0.8, "fat": 0.1, "carbs": 1.8, "fiber": 0.9 },
-            { "name": "麦当劳去皮板烧鸡腿肉", "portion": "2块去皮（约145g）", "calories": 228, "protein": 33.5, "fat": 9.6, "carbs": 2.0, "fiber": 0.0 },
-            { "name": "长条玉米面汉堡胚", "portion": "1整套（约65g，无酱）", "calories": 172, "protein": 5.5, "fat": 2.2, "carbs": 32.5, "fiber": 1.5 },
-            { "name": "加倍脆生菜叶", "portion": "图中×2（约90g）", "calories": 15, "protein": 1.0, "fat": 0.2, "carbs": 2.5, "fiber": 1.3 }
+            {
+              "name": "罗森关东煮娃娃菜卷",
+              "portion": "4串（纯菜约200g）",
+              "calories": 30,
+              "protein": 2.4,
+              "fat": 0.4,
+              "carbs": 4.8,
+              "fiber": 3.2
+            },
+            {
+              "name": "罗森关东煮鸡蛋白",
+              "portion": "2个去蛋黄（约62g）",
+              "calories": 32,
+              "protein": 6.8,
+              "fat": 0.2,
+              "carbs": 0.8,
+              "fiber": 0.0
+            },
+            {
+              "name": "罗森关东煮水煮萝卜",
+              "portion": "1个（80g）",
+              "calories": 15,
+              "protein": 0.6,
+              "fat": 0.1,
+              "carbs": 3.0,
+              "fiber": 1.0
+            },
+            {
+              "name": "罗森关东煮香菇串",
+              "portion": "1串（35g）",
+              "calories": 10,
+              "protein": 0.8,
+              "fat": 0.1,
+              "carbs": 1.8,
+              "fiber": 0.9
+            },
+            {
+              "name": "麦当劳去皮板烧鸡腿肉",
+              "portion": "2块去皮（约145g）",
+              "calories": 228,
+              "protein": 33.5,
+              "fat": 9.6,
+              "carbs": 2.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "长条玉米面汉堡胚",
+              "portion": "1整套（约65g，无酱）",
+              "calories": 172,
+              "protein": 5.5,
+              "fat": 2.2,
+              "carbs": 32.5,
+              "fiber": 1.5
+            },
+            {
+              "name": "加倍脆生菜叶",
+              "portion": "图中×2（约90g）",
+              "calories": 15,
+              "protein": 1.0,
+              "fat": 0.2,
+              "carbs": 2.5,
+              "fiber": 1.3
+            }
           ]
         }
       ],
@@ -901,10 +1717,42 @@
           "rating": "优秀",
           "comment": "极干净护肠的低脂早餐（318 kcal / 蛋白 26.4g / 脂仅 5.4g / 纤维 3.4g）：基础6英寸双牛无酱 286 kcal 上主动加半份香烤牛肉（+6.0g蛋白），避开青椒/洋葱/酸辣椒/酱料，配热烤全麦与益生菌紫甘蓝，温和守住昨晚满分 Bristol 4 型香蕉便！",
           "items": [
-            { "name": "赛百味6英寸全麦面包胚（热烤）", "portion": "1个（约70～75g，无酱无芝士）", "calories": 190, "protein": 6.5, "fat": 2.0, "carbs": 36.5, "fiber": 1.8 },
-            { "name": "双份轻盈牛肉（香烤牛+厚切牛）", "portion": "基础双牛份量（官方标注蛋白20.4g体系）", "calories": 76, "protein": 12.9, "fat": 2.4, "carbs": 1.0, "fiber": 0.0 },
-            { "name": "加香烤牛肉（半份）", "portion": "额外加料1份（约28g瘦烤牛肉）", "calories": 32, "protein": 6.0, "fat": 0.8, "carbs": 0.3, "fiber": 0.0 },
-            { "name": "标配鲜蔬（生菜+番茄+黄瓜+益生菌紫甘蓝）", "portion": "约70g鲜蔬（无酸辣椒无洋葱）", "calories": 20, "protein": 1.0, "fat": 0.2, "carbs": 3.5, "fiber": 1.6 }
+            {
+              "name": "赛百味6英寸全麦面包胚（热烤）",
+              "portion": "1个（约70～75g，无酱无芝士）",
+              "calories": 190,
+              "protein": 6.5,
+              "fat": 2.0,
+              "carbs": 36.5,
+              "fiber": 1.8
+            },
+            {
+              "name": "双份轻盈牛肉（香烤牛+厚切牛）",
+              "portion": "基础双牛份量（官方标注蛋白20.4g体系）",
+              "calories": 76,
+              "protein": 12.9,
+              "fat": 2.4,
+              "carbs": 1.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "加香烤牛肉（半份）",
+              "portion": "额外加料1份（约28g瘦烤牛肉）",
+              "calories": 32,
+              "protein": 6.0,
+              "fat": 0.8,
+              "carbs": 0.3,
+              "fiber": 0.0
+            },
+            {
+              "name": "标配鲜蔬（生菜+番茄+黄瓜+益生菌紫甘蓝）",
+              "portion": "约70g鲜蔬（无酸辣椒无洋葱）",
+              "calories": 20,
+              "protein": 1.0,
+              "fat": 0.2,
+              "carbs": 3.5,
+              "fiber": 1.6
+            }
           ]
         },
         {
@@ -920,7 +1768,15 @@
           "rating": "优秀",
           "comment": "精准上午补进柑橘果胶（90 kcal / 纤维 +3.4g），同步喝下 500 ml 热白水，最温和养肠不产气！截至 11:27 仅 408 kcal / 脂肪 5.8g / 纤维 6.8g，午晚餐放开吃足纯瘦蛋白即可。",
           "items": [
-            { "name": "爱媛 38 号果冻橙（去皮果肉）", "portion": "1个中等偏大（约190g果肉）", "calories": 90, "protein": 1.5, "fat": 0.4, "carbs": 21.9, "fiber": 3.4 }
+            {
+              "name": "爱媛 38 号果冻橙（去皮果肉）",
+              "portion": "1个中等偏大（约190g果肉）",
+              "calories": 90,
+              "protein": 1.5,
+              "fat": 0.4,
+              "carbs": 21.9,
+              "fiber": 3.4
+            }
           ]
         },
         {
@@ -936,10 +1792,42 @@
           "rating": "优秀",
           "comment": "干净低脂无酱三明治延续（540 kcal / 蛋白 30.4g / 脂 17.8g）：截至 11:28 累计仅 948 kcal / 脂肪仅 23.6g / 碳水 125.2g / 纤维 10.6g！今晚只需免主食吃 200～240g 纯瘦高蛋白 + ~220g 温和熟软蔬菜即可满分落靶 1500～1600 kcal 与 125g+ 蛋白。",
           "items": [
-            { "name": "鸡枞菌恰巴塔面包胚", "portion": "1个约125g（沿用同款实称校准值）", "calories": 319, "protein": 10.0, "fat": 4.0, "carbs": 58.8, "fiber": 3.0 },
-            { "name": "黑椒咸牛肉片", "portion": "约60g熟重（3~4片）", "calories": 104, "protein": 13.2, "fat": 4.8, "carbs": 1.3, "fiber": 0.0 },
-            { "name": "煎蛋（整蛋含煎油）", "portion": "1个整蛋约52g+煎油4g", "calories": 108, "protein": 6.6, "fat": 8.9, "carbs": 0.4, "fiber": 0.0 },
-            { "name": "脆生菜叶", "portion": "约55g", "calories": 9, "protein": 0.6, "fat": 0.1, "carbs": 1.5, "fiber": 0.8 }
+            {
+              "name": "鸡枞菌恰巴塔面包胚",
+              "portion": "1个约125g（沿用同款实称校准值）",
+              "calories": 319,
+              "protein": 10.0,
+              "fat": 4.0,
+              "carbs": 58.8,
+              "fiber": 3.0
+            },
+            {
+              "name": "黑椒咸牛肉片",
+              "portion": "约60g熟重（3~4片）",
+              "calories": 104,
+              "protein": 13.2,
+              "fat": 4.8,
+              "carbs": 1.3,
+              "fiber": 0.0
+            },
+            {
+              "name": "煎蛋（整蛋含煎油）",
+              "portion": "1个整蛋约52g+煎油4g",
+              "calories": 108,
+              "protein": 6.6,
+              "fat": 8.9,
+              "carbs": 0.4,
+              "fiber": 0.0
+            },
+            {
+              "name": "脆生菜叶",
+              "portion": "约55g",
+              "calories": 9,
+              "protein": 0.6,
+              "fat": 0.1,
+              "carbs": 1.5,
+              "fiber": 0.8
+            }
           ]
         },
         {
@@ -955,8 +1843,24 @@
           "rating": "优秀",
           "comment": "精准高效的零主食晚餐（418 kcal / 蛋白 54.4g / 脂 14.4g / 纤维 6.2g）：铁扒蔬菜 260g 补足多色熟软纤维而不过量，整块煎烤鸡胸肉直接把全天蛋白拉到 112.7g，而全天脂肪仅 38.0g、总热量仅 1366 kcal！若微饿可加 1 杯零脂酸奶冲上 122.7g 蛋白。",
           "items": [
-            { "name": "彼得西餐铁扒蔬菜", "portion": "约260g（西兰花/彩椒/洋葱/香菇/四季豆等，含约5.5g底油）", "calories": 130, "protein": 4.8, "fat": 6.1, "carbs": 15.7, "fiber": 6.2 },
-            { "name": "彼得西餐煎烤整块鸡胸肉（改花刀）", "portion": "1整块（熟重约160g / 沿用12-13同款校准值）", "calories": 288, "protein": 49.6, "fat": 8.3, "carbs": 0.5, "fiber": 0.0 }
+            {
+              "name": "彼得西餐铁扒蔬菜",
+              "portion": "约260g（西兰花/彩椒/洋葱/香菇/四季豆等，含约5.5g底油）",
+              "calories": 130,
+              "protein": 4.8,
+              "fat": 6.1,
+              "carbs": 15.7,
+              "fiber": 6.2
+            },
+            {
+              "name": "彼得西餐煎烤整块鸡胸肉（改花刀）",
+              "portion": "1整块（熟重约160g / 沿用12-13同款校准值）",
+              "calories": 288,
+              "protein": 49.6,
+              "fat": 8.3,
+              "carbs": 0.5,
+              "fiber": 0.0
+            }
           ]
         },
         {
@@ -972,7 +1876,15 @@
           "rating": "优秀",
           "comment": "克制控制在6颗甜区（仅 35 kcal / 纤维 +2.1g），既解馋补花青素与维C，又没给晚间增添过多产气负担，把全天纤维顺滑推到 18.9g！",
           "items": [
-            { "name": "新鲜草莓", "portion": "6颗中等（去蒂可食部约110g）", "calories": 35, "protein": 0.8, "fat": 0.2, "carbs": 7.8, "fiber": 2.1 }
+            {
+              "name": "新鲜草莓",
+              "portion": "6颗中等（去蒂可食部约110g）",
+              "calories": 35,
+              "protein": 0.8,
+              "fat": 0.2,
+              "carbs": 7.8,
+              "fiber": 2.1
+            }
           ]
         }
       ],
@@ -1013,12 +1925,60 @@
           "rating": "优秀",
           "comment": "超高蛋白黄金早餐（460 kcal / 蛋白 52.2g / 脂肪 17.1g / 碳水仅 24.1g）：半张盒马五谷煎饼皮控碳，搭配 150g 熟牛腱 + 1 整蛋 + 5g 橄榄油 + 香菜与二荆条，一口气拿下全天 40%+ 蛋白！因含 1 根二荆条微辣，今天午晚餐注意避辣并把熟软蔬果匀到白天。",
           "items": [
-            { "name": "盒马非遗五谷杂粮煎饼皮", "portion": "昨日一半（约27.5g）", "calories": 96, "protein": 2.2, "fat": 0.6, "carbs": 20.1, "fiber": 1.2 },
-            { "name": "熟牛腱肉", "portion": "150g（熟重）", "calories": 234, "protein": 42.8, "fat": 6.3, "carbs": 1.5, "fiber": 0.0 },
-            { "name": "全蛋", "portion": "1个（可食部约52g）", "calories": 72, "protein": 6.3, "fat": 5.0, "carbs": 0.4, "fiber": 0.0 },
-            { "name": "二荆条青椒", "portion": "1根（约18g）", "calories": 5, "protein": 0.3, "fat": 0.0, "carbs": 1.0, "fiber": 0.4 },
-            { "name": "新鲜香菜", "portion": "图分量4～5倍（约30g）", "calories": 8, "protein": 0.6, "fat": 0.2, "carbs": 1.1, "fiber": 0.8 },
-            { "name": "特级初榨橄榄油 + 盐", "portion": "5g橄榄油（清煎内馅）+ 微盐", "calories": 45, "protein": 0.0, "fat": 5.0, "carbs": 0.0, "fiber": 0.0 }
+            {
+              "name": "盒马非遗五谷杂粮煎饼皮",
+              "portion": "昨日一半（约27.5g）",
+              "calories": 96,
+              "protein": 2.2,
+              "fat": 0.6,
+              "carbs": 20.1,
+              "fiber": 1.2
+            },
+            {
+              "name": "熟牛腱肉",
+              "portion": "150g（熟重）",
+              "calories": 234,
+              "protein": 42.8,
+              "fat": 6.3,
+              "carbs": 1.5,
+              "fiber": 0.0
+            },
+            {
+              "name": "全蛋",
+              "portion": "1个（可食部约52g）",
+              "calories": 72,
+              "protein": 6.3,
+              "fat": 5.0,
+              "carbs": 0.4,
+              "fiber": 0.0
+            },
+            {
+              "name": "二荆条青椒",
+              "portion": "1根（约18g）",
+              "calories": 5,
+              "protein": 0.3,
+              "fat": 0.0,
+              "carbs": 1.0,
+              "fiber": 0.4
+            },
+            {
+              "name": "新鲜香菜",
+              "portion": "图分量4～5倍（约30g）",
+              "calories": 8,
+              "protein": 0.6,
+              "fat": 0.2,
+              "carbs": 1.1,
+              "fiber": 0.8
+            },
+            {
+              "name": "特级初榨橄榄油 + 盐",
+              "portion": "5g橄榄油（清煎内馅）+ 微盐",
+              "calories": 45,
+              "protein": 0.0,
+              "fat": 5.0,
+              "carbs": 0.0,
+              "fiber": 0.0
+            }
           ]
         },
         {
@@ -1034,7 +1994,15 @@
           "rating": "优秀",
           "comment": "完美践行上午先吃果胶纤维！94 kcal / 脂 0.4g 直接再添 +4.3g 温和果胶，上午累计已达 554 kcal / 蛋白 52.7g / 纤维 6.7g，绝不拖到晚间集中产气。恭喜最新体重降至 80.4 kg（BMI 25.96 正式跌破 26）！",
           "items": [
-            { "name": "红苹果（去核可食果肉）", "portion": "1个中等（约180g果肉）", "calories": 94, "protein": 0.5, "fat": 0.4, "carbs": 20.5, "fiber": 4.3 }
+            {
+              "name": "红苹果（去核可食果肉）",
+              "portion": "1个中等（约180g果肉）",
+              "calories": 94,
+              "protein": 0.5,
+              "fat": 0.4,
+              "carbs": 20.5,
+              "fiber": 4.3
+            }
           ]
         },
         {
@@ -1050,10 +2018,42 @@
           "rating": "优秀",
           "comment": "干净稳定的无酱无芝士三明治午餐（540 kcal / 蛋白 30.4g / 脂 17.8g）：直接省下 130～200 kcal 沙拉酱与芝士饱和脂肪！截至 11:56 全天已达 1094 kcal / 蛋白 83.1g / 纤维 10.5g，晚上免主食集中吃纯瘦蛋白 + ~220g 温和熟菜即可完美收官。",
           "items": [
-            { "name": "鸡枞菌恰巴塔面包胚", "portion": "1个约125g（沿用同款实称校准值）", "calories": 319, "protein": 10.0, "fat": 4.0, "carbs": 58.8, "fiber": 3.0 },
-            { "name": "黑椒咸牛肉片", "portion": "约60g熟重（3~4片）", "calories": 104, "protein": 13.2, "fat": 4.8, "carbs": 1.3, "fiber": 0.0 },
-            { "name": "煎蛋（整蛋含煎油）", "portion": "1个整蛋约52g+煎油4g", "calories": 108, "protein": 6.6, "fat": 8.9, "carbs": 0.4, "fiber": 0.0 },
-            { "name": "脆生菜叶", "portion": "约55g", "calories": 9, "protein": 0.6, "fat": 0.1, "carbs": 1.5, "fiber": 0.8 }
+            {
+              "name": "鸡枞菌恰巴塔面包胚",
+              "portion": "1个约125g（沿用同款实称校准值）",
+              "calories": 319,
+              "protein": 10.0,
+              "fat": 4.0,
+              "carbs": 58.8,
+              "fiber": 3.0
+            },
+            {
+              "name": "黑椒咸牛肉片",
+              "portion": "约60g熟重（3~4片）",
+              "calories": 104,
+              "protein": 13.2,
+              "fat": 4.8,
+              "carbs": 1.3,
+              "fiber": 0.0
+            },
+            {
+              "name": "煎蛋（整蛋含煎油）",
+              "portion": "1个整蛋约52g+煎油4g",
+              "calories": 108,
+              "protein": 6.6,
+              "fat": 8.9,
+              "carbs": 0.4,
+              "fiber": 0.0
+            },
+            {
+              "name": "脆生菜叶",
+              "portion": "约55g",
+              "calories": 9,
+              "protein": 0.6,
+              "fat": 0.1,
+              "carbs": 1.5,
+              "fiber": 0.8
+            }
           ]
         },
         {
@@ -1069,7 +2069,15 @@
           "rating": "优秀",
           "comment": "下午选无糖热美式（500 ml 仅 13 kcal，有效折算补水 +450 ml）既暖胃无冷刺激，又有绿原酸护肝提神！注意咖啡有轻微利尿感，晚间睡前 1 小时前记得补喝 2～3 杯纯温白水。",
           "items": [
-            { "name": "无糖热美式咖啡（黑咖啡）", "portion": "1杯工作水杯（500ml，无糖无奶，有效补水+450ml）", "calories": 13, "protein": 0.7, "fat": 0.0, "carbs": 2.1, "fiber": 0.0 }
+            {
+              "name": "无糖热美式咖啡（黑咖啡）",
+              "portion": "1杯工作水杯（500ml，无糖无奶，有效补水+450ml）",
+              "calories": 13,
+              "protein": 0.7,
+              "fat": 0.0,
+              "carbs": 2.1,
+              "fiber": 0.0
+            }
           ]
         },
         {
@@ -1085,13 +2093,69 @@
           "rating": "优秀",
           "comment": "精准高效的低脂高蛋白煎饼卷收官（436 kcal / 蛋白 40.1g / 脂肪仅 10.2g / 纤维 4.5g）：全天完美收在 1530 kcal、蛋白达标 123.2g、总脂肪极净 45.5g！纤维均匀分在早(2.4)+苹果(4.3)+午(3.8)+晚(4.5)=15.0g，对肠道非常温和。唯注意今日早晚均有二荆条，明后天避辣并用温水坐浴护痔，晚间补足温白水。",
           "items": [
-            { "name": "盒马非遗五谷杂粮煎饼皮", "portion": "50g", "calories": 175, "protein": 4.1, "fat": 1.2, "carbs": 36.6, "fiber": 2.1 },
-            { "name": "熟鸡胸肉", "portion": "100g（熟重）", "calories": 165, "protein": 31.0, "fat": 3.6, "carbs": 0.0, "fiber": 0.0 },
-            { "name": "特级初榨橄榄油", "portion": "5g（煎制）", "calories": 45, "protein": 0.0, "fat": 5.0, "carbs": 0.0, "fiber": 0.0 },
-            { "name": "甜椒丝（三色彩椒）", "portion": "50g（熟重）", "calories": 15, "protein": 0.6, "fat": 0.1, "carbs": 3.0, "fiber": 1.0 },
-            { "name": "二荆条青椒", "portion": "30g（熟重）", "calories": 8, "protein": 0.4, "fat": 0.1, "carbs": 1.7, "fiber": 0.6 },
-            { "name": "胡萝卜丝", "portion": "30g（熟重）", "calories": 11, "protein": 0.3, "fat": 0.1, "carbs": 2.3, "fiber": 0.8 },
-            { "name": "鸡蛋白（去1蛋黄）", "portion": "1个熟蛋白（约34g）", "calories": 17, "protein": 3.7, "fat": 0.1, "carbs": 0.5, "fiber": 0.0 }
+            {
+              "name": "盒马非遗五谷杂粮煎饼皮",
+              "portion": "50g",
+              "calories": 175,
+              "protein": 4.1,
+              "fat": 1.2,
+              "carbs": 36.6,
+              "fiber": 2.1
+            },
+            {
+              "name": "熟鸡胸肉",
+              "portion": "100g（熟重）",
+              "calories": 165,
+              "protein": 31.0,
+              "fat": 3.6,
+              "carbs": 0.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "特级初榨橄榄油",
+              "portion": "5g（煎制）",
+              "calories": 45,
+              "protein": 0.0,
+              "fat": 5.0,
+              "carbs": 0.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "甜椒丝（三色彩椒）",
+              "portion": "50g（熟重）",
+              "calories": 15,
+              "protein": 0.6,
+              "fat": 0.1,
+              "carbs": 3.0,
+              "fiber": 1.0
+            },
+            {
+              "name": "二荆条青椒",
+              "portion": "30g（熟重）",
+              "calories": 8,
+              "protein": 0.4,
+              "fat": 0.1,
+              "carbs": 1.7,
+              "fiber": 0.6
+            },
+            {
+              "name": "胡萝卜丝",
+              "portion": "30g（熟重）",
+              "calories": 11,
+              "protein": 0.3,
+              "fat": 0.1,
+              "carbs": 2.3,
+              "fiber": 0.8
+            },
+            {
+              "name": "鸡蛋白（去1蛋黄）",
+              "portion": "1个熟蛋白（约34g）",
+              "calories": 17,
+              "protein": 3.7,
+              "fat": 0.1,
+              "carbs": 0.5,
+              "fiber": 0.0
+            }
           ]
         },
         {
@@ -1107,7 +2171,15 @@
           "rating": "优秀",
           "comment": "完美收官分量！6颗草莓仅 35 kcal，精准添入 +2.1g 温和纤维与维 C 花青素，既解馋不刺激肠胃，又把全天纤维顺滑凑到 17.1g！",
           "items": [
-            { "name": "新鲜草莓", "portion": "6颗中等（去蒂可食部约110g）", "calories": 35, "protein": 0.8, "fat": 0.2, "carbs": 7.8, "fiber": 2.1 }
+            {
+              "name": "新鲜草莓",
+              "portion": "6颗中等（去蒂可食部约110g）",
+              "calories": 35,
+              "protein": 0.8,
+              "fat": 0.2,
+              "carbs": 7.8,
+              "fiber": 2.1
+            }
           ]
         }
       ],
@@ -1148,10 +2220,42 @@
           "rating": "优秀",
           "comment": "已按盒马非遗五谷杂粮煎饼实拍营养表核准（1466 kJ/蛋白8.1g/脂2.3g/碳水73.1g/钠8mg 每100g，8种谷物+水零额外油盐糖）：早餐合计 487 kcal / 蛋白 44.9g / 脂肪 13.1g / 纤维 3.5g！全天开局非常均衡护肠，上午/午餐匀吃果蔬，晚餐纤维控在 5～7g。",
           "items": [
-            { "name": "昨晚剩煎烤鸡胸肉（鸡排）", "portion": "4/5块（熟重约128g）", "calories": 230, "protein": 39.7, "fat": 6.6, "carbs": 0.4, "fiber": 0.0 },
-            { "name": "三色彩椒", "portion": "70g", "calories": 19, "protein": 0.7, "fat": 0.2, "carbs": 3.9, "fiber": 1.2 },
-            { "name": "特级初榨橄榄油", "portion": "5g（煎制）", "calories": 45, "protein": 0.0, "fat": 5.0, "carbs": 0.0, "fiber": 0.0 },
-            { "name": "盒马非遗五谷杂粮煎饼", "portion": "55g（实拍营养表：1466kJ/8.1g蛋白/2.3g脂/73.1g碳水/100g）", "calories": 193, "protein": 4.5, "fat": 1.3, "carbs": 40.2, "fiber": 2.3 }
+            {
+              "name": "昨晚剩煎烤鸡胸肉（鸡排）",
+              "portion": "4/5块（熟重约128g）",
+              "calories": 230,
+              "protein": 39.7,
+              "fat": 6.6,
+              "carbs": 0.4,
+              "fiber": 0.0
+            },
+            {
+              "name": "三色彩椒",
+              "portion": "70g",
+              "calories": 19,
+              "protein": 0.7,
+              "fat": 0.2,
+              "carbs": 3.9,
+              "fiber": 1.2
+            },
+            {
+              "name": "特级初榨橄榄油",
+              "portion": "5g（煎制）",
+              "calories": 45,
+              "protein": 0.0,
+              "fat": 5.0,
+              "carbs": 0.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "盒马非遗五谷杂粮煎饼",
+              "portion": "55g（实拍营养表：1466kJ/8.1g蛋白/2.3g脂/73.1g碳水/100g）",
+              "calories": 193,
+              "protein": 4.5,
+              "fat": 1.3,
+              "carbs": 40.2,
+              "fiber": 2.3
+            }
           ]
         },
         {
@@ -1167,16 +2271,96 @@
           "rating": "良好",
           "comment": "虽是丰盛川菜桌餐，但主动控量极好：麻婆豆腐仅1小勺、辣子牛/回锅肉/红烧鱼均只吃3～4口、米饭留出25g剩饭，并用170g清汤豌豆尖+75g笋片在中午铺好8.5g纤维！全天截至13:01已达1334 kcal / 蛋白96.8g / 脂肪61.0g / 纤维12.0g。",
           "items": [
-            { "name": "白米饭（熟）", "portion": "整碗150g减剩饭25g（实吃约125g）", "calories": 145, "protein": 3.3, "fat": 0.4, "carbs": 32.3, "fiber": 0.4 },
-            { "name": "清汤豌豆尖", "portion": "分2次实吃共约170g熟重（微油焯煮）", "calories": 54, "protein": 4.6, "fat": 1.8, "carbs": 5.0, "fiber": 4.2 },
-            { "name": "绍子蒸蛋", "portion": "分2次共约160g蒸蛋（含顶面肉沫绍子及微油）", "calories": 145, "protein": 10.8, "fat": 10.5, "carbs": 2.0, "fiber": 0.0 },
-            { "name": "炒笋片", "portion": "图分量3倍（熟重约75g，含焖炒挂油）", "calories": 55, "protein": 1.8, "fat": 3.7, "carbs": 3.7, "fiber": 1.6 },
-            { "name": "辣子牛肉", "portion": "图分量3倍（3块干香熟牛肉约35g）", "calories": 83, "protein": 9.8, "fat": 4.5, "carbs": 0.8, "fiber": 0.1 },
-            { "name": "红烧鱼", "portion": "图分量4倍（4小块去刺纯鱼肉约40g）", "calories": 62, "protein": 8.0, "fat": 3.1, "carbs": 0.5, "fiber": 0.0 },
-            { "name": "油渣莲白", "portion": "图分量2倍（约75g挂油莲白，未见实体油渣）", "calories": 51, "protein": 1.0, "fat": 3.7, "carbs": 3.4, "fiber": 1.2 },
-            { "name": "麻婆豆腐", "portion": "图1小勺（约40g豆腐带肉沫辣油芡汁）", "calories": 55, "protein": 3.0, "fat": 4.0, "carbs": 1.7, "fiber": 0.2 },
-            { "name": "盐菜蒜苗回锅肉", "portion": "3夹（3～4片五花肉+盐菜蒜苗，约56g）", "calories": 149, "protein": 6.3, "fat": 13.0, "carbs": 1.8, "fiber": 0.5 },
-            { "name": "甜椒丝仔姜牛肉丝", "portion": "1夹（约25g）", "calories": 48, "protein": 3.3, "fat": 3.2, "carbs": 1.5, "fiber": 0.3 }
+            {
+              "name": "白米饭（熟）",
+              "portion": "整碗150g减剩饭25g（实吃约125g）",
+              "calories": 145,
+              "protein": 3.3,
+              "fat": 0.4,
+              "carbs": 32.3,
+              "fiber": 0.4
+            },
+            {
+              "name": "清汤豌豆尖",
+              "portion": "分2次实吃共约170g熟重（微油焯煮）",
+              "calories": 54,
+              "protein": 4.6,
+              "fat": 1.8,
+              "carbs": 5.0,
+              "fiber": 4.2
+            },
+            {
+              "name": "绍子蒸蛋",
+              "portion": "分2次共约160g蒸蛋（含顶面肉沫绍子及微油）",
+              "calories": 145,
+              "protein": 10.8,
+              "fat": 10.5,
+              "carbs": 2.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "炒笋片",
+              "portion": "图分量3倍（熟重约75g，含焖炒挂油）",
+              "calories": 55,
+              "protein": 1.8,
+              "fat": 3.7,
+              "carbs": 3.7,
+              "fiber": 1.6
+            },
+            {
+              "name": "辣子牛肉",
+              "portion": "图分量3倍（3块干香熟牛肉约35g）",
+              "calories": 83,
+              "protein": 9.8,
+              "fat": 4.5,
+              "carbs": 0.8,
+              "fiber": 0.1
+            },
+            {
+              "name": "红烧鱼",
+              "portion": "图分量4倍（4小块去刺纯鱼肉约40g）",
+              "calories": 62,
+              "protein": 8.0,
+              "fat": 3.1,
+              "carbs": 0.5,
+              "fiber": 0.0
+            },
+            {
+              "name": "油渣莲白",
+              "portion": "图分量2倍（约75g挂油莲白，未见实体油渣）",
+              "calories": 51,
+              "protein": 1.0,
+              "fat": 3.7,
+              "carbs": 3.4,
+              "fiber": 1.2
+            },
+            {
+              "name": "麻婆豆腐",
+              "portion": "图1小勺（约40g豆腐带肉沫辣油芡汁）",
+              "calories": 55,
+              "protein": 3.0,
+              "fat": 4.0,
+              "carbs": 1.7,
+              "fiber": 0.2
+            },
+            {
+              "name": "盐菜蒜苗回锅肉",
+              "portion": "3夹（3～4片五花肉+盐菜蒜苗，约56g）",
+              "calories": 149,
+              "protein": 6.3,
+              "fat": 13.0,
+              "carbs": 1.8,
+              "fiber": 0.5
+            },
+            {
+              "name": "甜椒丝仔姜牛肉丝",
+              "portion": "1夹（约25g）",
+              "calories": 48,
+              "protein": 3.3,
+              "fat": 3.2,
+              "carbs": 1.5,
+              "fiber": 0.3
+            }
           ]
         },
         {
@@ -1192,8 +2376,24 @@
           "rating": "优秀",
           "comment": "已按反馈移除未吃的红苹果（-94 kcal / -4.3g 纤维）：极轻零脂收官仅 90 kcal / 脂肪 0.6g / 纤维 3.6g！全天精准落靶 1424 kcal / 蛋白 106.2g / 纤维 15.6g（早3.5+午8.5+晚3.6 分布极其温和护肠）/ 饮水 2100 ml。",
           "items": [
-            { "name": "鸡蛋白（去全部蛋黄）", "portion": "2个蛋白（约68g，无油）", "calories": 34, "protein": 7.4, "fat": 0.2, "carbs": 0.8, "fiber": 0.0 },
-            { "name": "三色彩椒丝", "portion": "200g（按无油计）", "calories": 56, "protein": 2.0, "fat": 0.4, "carbs": 11.2, "fiber": 3.6 }
+            {
+              "name": "鸡蛋白（去全部蛋黄）",
+              "portion": "2个蛋白（约68g，无油）",
+              "calories": 34,
+              "protein": 7.4,
+              "fat": 0.2,
+              "carbs": 0.8,
+              "fiber": 0.0
+            },
+            {
+              "name": "三色彩椒丝",
+              "portion": "200g（按无油计）",
+              "calories": 56,
+              "protein": 2.0,
+              "fat": 0.4,
+              "carbs": 11.2,
+              "fiber": 3.6
+            }
           ]
         }
       ],
@@ -1234,7 +2434,15 @@
           "rating": "优秀",
           "comment": "干净低脂高蛋白的周日早开局（106 kcal / 蛋白 13.7g / 脂肪 5.1g）：主动去2个蛋黄直省约 110 kcal 与 10.0g 脂肪。关东煮带轻微卤汁钠，上午尽早先喝温白水；因早起无碳水与纤维，上午加餐或午餐记得补 1 个苹果/橙子 + 熟软蔬菜与全谷物！",
           "items": [
-            { "name": "罗森关东煮鸡蛋（1整蛋+2蛋白）", "portion": "3个鸡蛋去2蛋黄（约120g，含微量汤卤渗入）", "calories": 106, "protein": 13.7, "fat": 5.1, "carbs": 1.2, "fiber": 0.0 }
+            {
+              "name": "罗森关东煮鸡蛋（1整蛋+2蛋白）",
+              "portion": "3个鸡蛋去2蛋黄（约120g，含微量汤卤渗入）",
+              "calories": 106,
+              "protein": 13.7,
+              "fat": 5.1,
+              "carbs": 1.2,
+              "fiber": 0.0
+            }
           ]
         },
         {
@@ -1250,7 +2458,15 @@
           "rating": "良好",
           "comment": "主动不蘸图中红油花生蘸料直接省下 ~150 kcal 辣油并护痔！猪肉虾仁饺本身自带猪肉馅脂肪（29.0g）与中等面皮碳水（57.5g），截至 14:44 全天仅 718 kcal，但蛋白只到 43.7g、纤维仅 2.8g，晚间重点吃纯瘦高蛋白+大量熟软蔬菜。",
           "items": [
-            { "name": "袁记云饺猪肉虾仁水饺（清汤煮）", "portion": "12个（生重约280g / 熟重约350g，未蘸蘸料）", "calories": 612, "protein": 30.0, "fat": 29.0, "carbs": 57.5, "fiber": 2.8 }
+            {
+              "name": "袁记云饺猪肉虾仁水饺（清汤煮）",
+              "portion": "12个（生重约280g / 熟重约350g，未蘸蘸料）",
+              "calories": 612,
+              "protein": 30.0,
+              "fat": 29.0,
+              "carbs": 57.5,
+              "fiber": 2.8
+            }
           ]
         },
         {
@@ -1266,8 +2482,24 @@
           "rating": "良好",
           "comment": "共吃 2 小方格吐司（约整份 1/2，196 kcal）配无糖 310 ml 冰美式（8 kcal，有效补水 +280 ml）。截至 15:30 全天累计 922 kcal（碳水 84.8g / 脂 43.5g），15:30 后不再饮含咖啡因饮品护今晚睡眠；晚餐完全免主食与额外油脂，专注纯瘦高蛋白 + 大份熟软绿叶菜 + 1 个水果。",
           "items": [
-            { "name": "咖椰黄油烤吐司（西多士）", "portion": "2小块（约5.5×5.5cm方块×2、约整份1/2，重约52g）", "calories": 196, "protein": 3.2, "fat": 9.4, "carbs": 24.8, "fiber": 0.8 },
-            { "name": "冰美式咖啡（无糖黑咖啡）", "portion": "1杯（310ml，无糖无奶，有效补水+280ml）", "calories": 8, "protein": 0.4, "fat": 0.0, "carbs": 1.3, "fiber": 0.0 }
+            {
+              "name": "咖椰黄油烤吐司（西多士）",
+              "portion": "2小块（约5.5×5.5cm方块×2、约整份1/2，重约52g）",
+              "calories": 196,
+              "protein": 3.2,
+              "fat": 9.4,
+              "carbs": 24.8,
+              "fiber": 0.8
+            },
+            {
+              "name": "冰美式咖啡（无糖黑咖啡）",
+              "portion": "1杯（310ml，无糖无奶，有效补水+280ml）",
+              "calories": 8,
+              "protein": 0.4,
+              "fat": 0.0,
+              "carbs": 1.3,
+              "fiber": 0.0
+            }
           ]
         },
         {
@@ -1283,7 +2515,15 @@
           "rating": "优秀",
           "comment": "精准兑现果胶纤维缺口！1个中等红苹果仅 94 kcal / 脂 0.4g，直接把今日纤维从 3.6g 翻倍到 7.9g！截至 19:33 累计 1016 kcal（碳水已达 105.3g），晚餐只吃纯瘦高蛋白 + 大份无油熟软绿叶菜即可完美收官。",
           "items": [
-            { "name": "红苹果（去核可食果肉）", "portion": "1个中等（约180g果肉）", "calories": 94, "protein": 0.5, "fat": 0.4, "carbs": 20.5, "fiber": 4.3 }
+            {
+              "name": "红苹果（去核可食果肉）",
+              "portion": "1个中等（约180g果肉）",
+              "calories": 94,
+              "protein": 0.5,
+              "fat": 0.4,
+              "carbs": 20.5,
+              "fiber": 4.3
+            }
           ]
         },
         {
@@ -1299,8 +2539,24 @@
           "rating": "优秀",
           "comment": "已按反馈移除整块煎鸡胸（-288 kcal / -49.6g 蛋白）：实吃约 85g 鸡肉条 + 370g 熟软多色杂蔬（西兰花/胡萝卜/彩椒/芦笋/四季豆/菌菇），仅 311 kcal / 脂 9.5g 而稳拿 9.0g 纤维！全天总热量仅 1327 kcal、纤维达 16.9g，若还未饱可补 1 杯零脂酸奶或少量鸡胸肉把蛋白再推近 100g+。",
           "items": [
-            { "name": "锡纸烤杂蔬拼盘（西兰花+胡萝卜+四季豆/芦笋）", "portion": "熟重约150g（含约1.5g烤制喷油）", "calories": 59, "protein": 3.0, "fat": 1.9, "carbs": 8.5, "fiber": 3.8 },
-            { "name": "鸡胸肉炒杂蔬碗", "portion": "熟重约305g（鸡肉条约85g+多色蔬菜约220g）", "calories": 252, "protein": 30.4, "fat": 7.6, "carbs": 15.0, "fiber": 5.2 }
+            {
+              "name": "锡纸烤杂蔬拼盘（西兰花+胡萝卜+四季豆/芦笋）",
+              "portion": "熟重约150g（含约1.5g烤制喷油）",
+              "calories": 59,
+              "protein": 3.0,
+              "fat": 1.9,
+              "carbs": 8.5,
+              "fiber": 3.8
+            },
+            {
+              "name": "鸡胸肉炒杂蔬碗",
+              "portion": "熟重约305g（鸡肉条约85g+多色蔬菜约220g）",
+              "calories": 252,
+              "protein": 30.4,
+              "fat": 7.6,
+              "carbs": 15.0,
+              "fiber": 5.2
+            }
           ]
         }
       ],
@@ -1341,9 +2597,33 @@
           "rating": "优秀",
           "comment": "干净低卡的周六早午餐开局（254 kcal / 23.1g 蛋白 / 14.6g 脂肪，坚果全为健康不饱和脂肪酸）！昨晚已把周四烤肉彻底抹平，今日剩余空间高达 1300～1400 kcal，下午记得补个水果（苹果/爱媛橙），晚餐重点吃足瘦蛋白与熟软蔬菜，坚果务必嚼碎成糊护痔。",
           "items": [
-            { "name": "混合原味坚果仁（盖装实数）", "portion": "约17.5g（6巴旦木+5腰果+1夏威夷果+1开心果）", "calories": 109, "protein": 3.2, "fat": 9.6, "carbs": 3.2, "fiber": 1.4 },
-            { "name": "鸡蛋（去1个蛋黄）", "portion": "1整蛋+1蛋白（约86g，无额外烹调油）", "calories": 88, "protein": 9.9, "fat": 5.0, "carbs": 0.6, "fiber": 0.0 },
-            { "name": "盒马零脂肪零乳糖希腊酸奶", "portion": "1杯（净含量100g，238kJ/100g）", "calories": 57, "protein": 10.0, "fat": 0.0, "carbs": 4.0, "fiber": 0.0 }
+            {
+              "name": "混合原味坚果仁（盖装实数）",
+              "portion": "约17.5g（6巴旦木+5腰果+1夏威夷果+1开心果）",
+              "calories": 109,
+              "protein": 3.2,
+              "fat": 9.6,
+              "carbs": 3.2,
+              "fiber": 1.4
+            },
+            {
+              "name": "鸡蛋（去1个蛋黄）",
+              "portion": "1整蛋+1蛋白（约86g，无额外烹调油）",
+              "calories": 88,
+              "protein": 9.9,
+              "fat": 5.0,
+              "carbs": 0.6,
+              "fiber": 0.0
+            },
+            {
+              "name": "盒马零脂肪零乳糖希腊酸奶",
+              "portion": "1杯（净含量100g，238kJ/100g）",
+              "calories": 57,
+              "protein": 10.0,
+              "fat": 0.0,
+              "carbs": 4.0,
+              "fiber": 0.0
+            }
           ]
         },
         {
@@ -1359,10 +2639,42 @@
           "rating": "优秀",
           "comment": "按单块实拍比例重算：去皮鲶鱼单块偏小（8块共约185g，降118 kcal），而黑豆花大块扎实（4块约320g）与牛蛙整腿肉多（2块去骨约120g）合计补回122 kcal与1.2g纤维，净微调+6 kcal；全程清汤侧去皮避红油，单顿拿78.3g优质蛋白！",
           "items": [
-            { "name": "清汤煮去皮鲶鱼块（过油后煮）", "portion": "8块（按图单块约23g，共约185g，含薄淀粉及微量渗脂）", "calories": 256, "protein": 33.0, "fat": 10.6, "carbs": 5.1, "fiber": 0.0 },
-            { "name": "清汤煮牛蛙块", "portion": "2大块（按图整腿带骨约105g/块，去骨瘦肉共约120g）", "calories": 93, "protein": 19.8, "fat": 1.5, "carbs": 0.0, "fiber": 0.0 },
-            { "name": "清汤煮黑豆花", "portion": "4大块（按图单块约80g，共约320g）", "calories": 252, "protein": 25.0, "fat": 13.0, "carbs": 7.0, "fiber": 2.6 },
-            { "name": "清汤煮冬瓜片", "portion": "6片（按图宽薄大片约22g/片，共约130g）", "calories": 20, "protein": 0.5, "fat": 0.7, "carbs": 3.0, "fiber": 1.0 }
+            {
+              "name": "清汤煮去皮鲶鱼块（过油后煮）",
+              "portion": "8块（按图单块约23g，共约185g，含薄淀粉及微量渗脂）",
+              "calories": 256,
+              "protein": 33.0,
+              "fat": 10.6,
+              "carbs": 5.1,
+              "fiber": 0.0
+            },
+            {
+              "name": "清汤煮牛蛙块",
+              "portion": "2大块（按图整腿带骨约105g/块，去骨瘦肉共约120g）",
+              "calories": 93,
+              "protein": 19.8,
+              "fat": 1.5,
+              "carbs": 0.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "清汤煮黑豆花",
+              "portion": "4大块（按图单块约80g，共约320g）",
+              "calories": 252,
+              "protein": 25.0,
+              "fat": 13.0,
+              "carbs": 7.0,
+              "fiber": 2.6
+            },
+            {
+              "name": "清汤煮冬瓜片",
+              "portion": "6片（按图宽薄大片约22g/片，共约130g）",
+              "calories": 20,
+              "protein": 0.5,
+              "fat": 0.7,
+              "carbs": 3.0,
+              "fiber": 1.0
+            }
           ]
         },
         {
@@ -1378,8 +2690,24 @@
           "rating": "优秀",
           "comment": "克制解馋典范！超大杯低因热美式（15 kcal，有效补水 550 ml），芝士蛋糕仅吃图中木勺舀起那一小块（约 28g，93 kcal / 脂肪 6.3g），直接省回 257 kcal 与 17.2g 脂肪！截至 16:42 全天仅 983 kcal、脂肪仅 46.7g。",
           "items": [
-            { "name": "星巴克超大杯低因热美式（Venti）", "portion": "1杯约591ml（2低因萃取，无糖无奶）", "calories": 15, "protein": 0.8, "fat": 0.0, "carbs": 2.5, "fiber": 0.0 },
-            { "name": "星巴克芝士蛋糕（木勺那一小块）", "portion": "约28g（约整块的1/4）", "calories": 93, "protein": 1.7, "fat": 6.3, "carbs": 7.5, "fiber": 0.1 }
+            {
+              "name": "星巴克超大杯低因热美式（Venti）",
+              "portion": "1杯约591ml（2低因萃取，无糖无奶）",
+              "calories": 15,
+              "protein": 0.8,
+              "fat": 0.0,
+              "carbs": 2.5,
+              "fiber": 0.0
+            },
+            {
+              "name": "星巴克芝士蛋糕（木勺那一小块）",
+              "portion": "约28g（约整块的1/4）",
+              "calories": 93,
+              "protein": 1.7,
+              "fat": 6.3,
+              "carbs": 7.5,
+              "fiber": 0.1
+            }
           ]
         },
         {
@@ -1395,8 +2723,24 @@
           "rating": "优秀",
           "comment": "三样面极聪明的轻盈收尾（322 kcal / 蛋白 21.3g）：3大夹熟软清汤莲花白先垫肚补纤维（+2.9g），1两小份鸡汤鱿鱼面坚持不喝汤，直接避开大部分鸡汤浮油与高钠；全天累计仅 1305 kcal、蛋白完美达标 125.2g！",
           "items": [
-            { "name": "清汤莲花白", "portion": "3夹（按图大筷叠夹约60g/夹，共约180g）", "calories": 47, "protein": 2.3, "fat": 1.2, "carbs": 8.1, "fiber": 2.9 },
-            { "name": "鸡汤鱿鱼面（不喝汤）", "portion": "1两面（生湿面约55g+炖鸡35g+水发鱿鱼30g+挂面微量汤油）", "calories": 275, "protein": 19.0, "fat": 7.2, "carbs": 32.7, "fiber": 1.2 }
+            {
+              "name": "清汤莲花白",
+              "portion": "3夹（按图大筷叠夹约60g/夹，共约180g）",
+              "calories": 47,
+              "protein": 2.3,
+              "fat": 1.2,
+              "carbs": 8.1,
+              "fiber": 2.9
+            },
+            {
+              "name": "鸡汤鱿鱼面（不喝汤）",
+              "portion": "1两面（生湿面约55g+炖鸡35g+水发鱿鱼30g+挂面微量汤油）",
+              "calories": 275,
+              "protein": 19.0,
+              "fat": 7.2,
+              "carbs": 32.7,
+              "fiber": 1.2
+            }
           ]
         }
       ],
@@ -1437,7 +2781,15 @@
           "rating": "优秀",
           "comment": "精准按杯身实拍营养表折算（238kJ≈57kcal / 蛋白10.0g / 脂0g / 乳糖0g / 钙110mg）。昨晚烤肉高脂后今早零脂开局让肠胃充分喘息；但单杯仅 57 kcal，午晚餐记得吃足纯瘦蛋白 + 熟软绿叶菜与苹果果胶防偏软便，全天稳拿 1450～1550 kcal 清减回正。",
           "items": [
-            { "name": "盒马零脂肪零乳糖希腊酸奶", "portion": "1杯（净含量100g，238kJ/100g）", "calories": 57, "protein": 10.0, "fat": 0.0, "carbs": 4.0, "fiber": 0.0 }
+            {
+              "name": "盒马零脂肪零乳糖希腊酸奶",
+              "portion": "1杯（净含量100g，238kJ/100g）",
+              "calories": 57,
+              "protein": 10.0,
+              "fat": 0.0,
+              "carbs": 4.0,
+              "fiber": 0.0
+            }
           ]
         },
         {
@@ -1453,7 +2805,15 @@
           "rating": "优秀",
           "comment": "零脂希腊酸奶后紧接 1 个爱媛橙（90 kcal / 3.4g 柑橘果胶纤维 + 丰富钾元素），截至 11:24 全天仅 147 kcal、脂肪 0.4g，温和帮排昨晚烤肉高钠并为肠道铺垫吸脂凝胶骨架。",
           "items": [
-            { "name": "爱媛 38 号果冻橙（去皮果肉）", "portion": "1个中等偏大（约190g果肉）", "calories": 90, "protein": 1.5, "fat": 0.4, "carbs": 21.9, "fiber": 3.4 }
+            {
+              "name": "爱媛 38 号果冻橙（去皮果肉）",
+              "portion": "1个中等偏大（约190g果肉）",
+              "calories": 90,
+              "protein": 1.5,
+              "fat": 0.4,
+              "carbs": 21.9,
+              "fiber": 3.4
+            }
           ]
         },
         {
@@ -1469,10 +2829,42 @@
           "rating": "优秀",
           "comment": "按吃前（满盘）与吃后（剩约 40% 杂粮、70% 大青椒与底油菜汤）前后比对，实吃仅 346 kcal / 脂肪 16.7g，杂粮与绿叶菜也补入 4.5g 温和纤维！唯一短板是食堂荤菜太少（截至午饭蛋白仅 29.3g），下午+晚餐需重点吃足纯瘦蛋白。",
           "items": [
-            { "name": "杂粮饭（黑米/糙米/燕麦仁）", "portion": "吃约60%碗（实吃约90g，留约40%）", "calories": 108, "protein": 2.6, "fat": 0.8, "carbs": 22.0, "fiber": 1.5 },
-            { "name": "番茄炒蛋（挑吃蛋块·留底油汤）", "portion": "实吃约1.2蛋(~62g)+番茄~65g+挂油4.5g", "calories": 143, "protein": 8.4, "fat": 10.7, "carbs": 3.2, "fiber": 0.8 },
-            { "name": "清炒绿叶青菜", "portion": "吃约55%（熟菜~80g+挂油2g，未喝菜汁）", "calories": 34, "protein": 1.4, "fat": 2.2, "carbs": 2.2, "fiber": 1.6 },
-            { "name": "青椒肉片（挑肉少吃青椒）", "portion": "瘦肉片~25g + 吃约30%青椒~30g + 挂油2g", "calories": 61, "protein": 5.4, "fat": 3.0, "carbs": 2.5, "fiber": 0.6 }
+            {
+              "name": "杂粮饭（黑米/糙米/燕麦仁）",
+              "portion": "吃约60%碗（实吃约90g，留约40%）",
+              "calories": 108,
+              "protein": 2.6,
+              "fat": 0.8,
+              "carbs": 22.0,
+              "fiber": 1.5
+            },
+            {
+              "name": "番茄炒蛋（挑吃蛋块·留底油汤）",
+              "portion": "实吃约1.2蛋(~62g)+番茄~65g+挂油4.5g",
+              "calories": 143,
+              "protein": 8.4,
+              "fat": 10.7,
+              "carbs": 3.2,
+              "fiber": 0.8
+            },
+            {
+              "name": "清炒绿叶青菜",
+              "portion": "吃约55%（熟菜~80g+挂油2g，未喝菜汁）",
+              "calories": 34,
+              "protein": 1.4,
+              "fat": 2.2,
+              "carbs": 2.2,
+              "fiber": 1.6
+            },
+            {
+              "name": "青椒肉片（挑肉少吃青椒）",
+              "portion": "瘦肉片~25g + 吃约30%青椒~30g + 挂油2g",
+              "calories": 61,
+              "protein": 5.4,
+              "fat": 3.0,
+              "carbs": 2.5,
+              "fiber": 0.6
+            }
           ]
         },
         {
@@ -1488,10 +2880,42 @@
           "rating": "优秀",
           "comment": "干净低脂无酱三明治（540 kcal / 脂肪 17.8g），直接把全天总脂肪稳控在 34.9g 完美对冲昨晚高脂烤肉！因 17:07 进餐较早且目前全天仅 1033 kcal / 蛋白 59.7g / 纤维 11.7g，建议回家后再加一份无油鸡胸/虾仁/希腊酸奶配苹果或熟软青菜补齐蛋白与纤维。",
           "items": [
-            { "name": "鸡枞菌恰巴塔面包胚", "portion": "1个约125g（沿用同款实称校准值）", "calories": 319, "protein": 10.0, "fat": 4.0, "carbs": 58.8, "fiber": 3.0 },
-            { "name": "黑椒咸牛肉片", "portion": "约60g熟重（2~3厚片）", "calories": 104, "protein": 13.2, "fat": 4.8, "carbs": 1.3, "fiber": 0.0 },
-            { "name": "煎蛋（整蛋含煎油）", "portion": "1个整蛋约52g+煎油4g", "calories": 108, "protein": 6.6, "fat": 8.9, "carbs": 0.4, "fiber": 0.0 },
-            { "name": "脆生菜叶", "portion": "约55g", "calories": 9, "protein": 0.6, "fat": 0.1, "carbs": 1.5, "fiber": 0.8 }
+            {
+              "name": "鸡枞菌恰巴塔面包胚",
+              "portion": "1个约125g（沿用同款实称校准值）",
+              "calories": 319,
+              "protein": 10.0,
+              "fat": 4.0,
+              "carbs": 58.8,
+              "fiber": 3.0
+            },
+            {
+              "name": "黑椒咸牛肉片",
+              "portion": "约60g熟重（2~3厚片）",
+              "calories": 104,
+              "protein": 13.2,
+              "fat": 4.8,
+              "carbs": 1.3,
+              "fiber": 0.0
+            },
+            {
+              "name": "煎蛋（整蛋含煎油）",
+              "portion": "1个整蛋约52g+煎油4g",
+              "calories": 108,
+              "protein": 6.6,
+              "fat": 8.9,
+              "carbs": 0.4,
+              "fiber": 0.0
+            },
+            {
+              "name": "脆生菜叶",
+              "portion": "约55g",
+              "calories": 9,
+              "protein": 0.6,
+              "fat": 0.1,
+              "carbs": 1.5,
+              "fiber": 0.8
+            }
           ]
         },
         {
@@ -1507,8 +2931,24 @@
           "rating": "优秀",
           "comment": "精准控制的一小把原味混合坚果（手心实数约 14g：4巴旦木+3腰果+1夏威夷果+半碧根果+1开心果，87 kcal / 7.7g 优质不饱和脂肪）配 1 杯盒马零脂希腊酸奶（57 kcal / 10.0g 蛋白），既解馋补蛋白又不破坏今天清减成效；注意坚果务必嚼碎成糊以防刮带内痔。",
           "items": [
-            { "name": "混合原味坚果仁", "portion": "约14g（4巴旦木+3腰果+1夏威夷果+半碧根果+1开心果）", "calories": 87, "protein": 2.5, "fat": 7.7, "carbs": 2.5, "fiber": 1.1 },
-            { "name": "盒马零脂肪零乳糖希腊酸奶", "portion": "1杯（净含量100g，238kJ/100g）", "calories": 57, "protein": 10.0, "fat": 0.0, "carbs": 4.0, "fiber": 0.0 }
+            {
+              "name": "混合原味坚果仁",
+              "portion": "约14g（4巴旦木+3腰果+1夏威夷果+半碧根果+1开心果）",
+              "calories": 87,
+              "protein": 2.5,
+              "fat": 7.7,
+              "carbs": 2.5,
+              "fiber": 1.1
+            },
+            {
+              "name": "盒马零脂肪零乳糖希腊酸奶",
+              "portion": "1杯（净含量100g，238kJ/100g）",
+              "calories": 57,
+              "protein": 10.0,
+              "fat": 0.0,
+              "carbs": 4.0,
+              "fiber": 0.0
+            }
           ]
         }
       ],
@@ -1549,9 +2989,33 @@
           "rating": "优秀",
           "comment": "极低脂控卡开局（官方标注无酱 286 kcal / 蛋白 20.4g），主动未喝可乐且加了益生菌紫甘蓝，脂肪仅 4.6g！因早餐非常轻，今天剩余蛋白与可溶性纤维额度很大，午晚餐记得重点安排瘦肉鱼虾并补 1 个苹果或蒸南瓜帮昨晚便便收得更光滑。",
           "items": [
-            { "name": "赛百味6英寸面包胚", "portion": "1个（约70~75g）", "calories": 190, "protein": 6.5, "fat": 2.0, "carbs": 36.5, "fiber": 1.8 },
-            { "name": "双份轻盈牛肉（无芝士无酱料）", "portion": "烤牛肉片+牛肉条/饼（按总蛋白20.4g校准）", "calories": 76, "protein": 12.9, "fat": 2.4, "carbs": 1.0, "fiber": 0.0 },
-            { "name": "益生菌紫甘蓝+番茄+黄瓜+生菜", "portion": "约70g鲜蔬", "calories": 20, "protein": 1.0, "fat": 0.2, "carbs": 3.5, "fiber": 1.6 }
+            {
+              "name": "赛百味6英寸面包胚",
+              "portion": "1个（约70~75g）",
+              "calories": 190,
+              "protein": 6.5,
+              "fat": 2.0,
+              "carbs": 36.5,
+              "fiber": 1.8
+            },
+            {
+              "name": "双份轻盈牛肉（无芝士无酱料）",
+              "portion": "烤牛肉片+牛肉条/饼（按总蛋白20.4g校准）",
+              "calories": 76,
+              "protein": 12.9,
+              "fat": 2.4,
+              "carbs": 1.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "益生菌紫甘蓝+番茄+黄瓜+生菜",
+              "portion": "约70g鲜蔬",
+              "calories": 20,
+              "protein": 1.0,
+              "fat": 0.2,
+              "carbs": 3.5,
+              "fiber": 1.6
+            }
           ]
         },
         {
@@ -1567,7 +3031,15 @@
           "rating": "优秀",
           "comment": "上午吃橙子比晚间更温和不易胀气，90 kcal 补足 3.4g 柑橘果胶可溶性纤维 + 丰富钾离子，恰好对接昨晚大便略毛糙所需的抱团顺滑感。",
           "items": [
-            { "name": "爱媛 38 号果冻橙（去皮果肉）", "portion": "1个中等偏大（约190g果肉）", "calories": 90, "protein": 1.5, "fat": 0.4, "carbs": 21.9, "fiber": 3.4 }
+            {
+              "name": "爱媛 38 号果冻橙（去皮果肉）",
+              "portion": "1个中等偏大（约190g果肉）",
+              "calories": 90,
+              "protein": 1.5,
+              "fat": 0.4,
+              "carbs": 21.9,
+              "fiber": 3.4
+            }
           ]
         },
         {
@@ -1583,12 +3055,60 @@
           "rating": "优秀",
           "comment": "快餐扒皮去蛋黄控饭神操作！照烧鸡腿不加酱且全去皮、半颗蛋只吃蛋白（去蛋黄）、手枪腿撕掉 80% 油炸脆皮、白米饭只吃约 1/3 盒、杏皮茶只抿一口，将原本 1350+ kcal 的炸鸡饭压成 586 kcal / 63.4g 超高蛋白低脂餐！注意快餐盐分较高且蔬菜仅 1.7g 纤维，下午多喝温水+补苹果+晚餐吃软烂熟菜即可。",
           "items": [
-            { "name": "白米饭（熟）", "portion": "仅吃约1/3盒（实吃约80g，留约2/3）", "calories": 93, "protein": 2.1, "fat": 0.2, "carbs": 20.7, "fiber": 0.3 },
-            { "name": "玉米粒+胡萝卜丝+毛豆配菜", "portion": "表面三色配菜基本吃完（约40g）", "calories": 42, "protein": 2.2, "fat": 0.7, "carbs": 6.6, "fiber": 1.4 },
-            { "name": "半颗熟鸡蛋白（去蛋黄）", "portion": "1/2颗蛋白约17g（已去除半个蛋黄）", "calories": 9, "protein": 1.9, "fat": 0.0, "carbs": 0.3, "fiber": 0.0 },
-            { "name": "德克士照烧鸡腿排（无酱去皮）", "portion": "去皮后纯鸡腿肉约75g（未加酱包）", "calories": 128, "protein": 18.5, "fat": 5.5, "carbs": 0.8, "fiber": 0.0 },
-            { "name": "德克士脆皮手枪腿（去80%外皮）", "portion": "去骨纯鸡腿肉~155g + 留20%脆皮~12g", "calories": 300, "protein": 38.7, "fat": 13.9, "carbs": 4.6, "fiber": 0.0 },
-            { "name": "杏皮茶", "portion": "一小口约35ml", "calories": 14, "protein": 0.0, "fat": 0.0, "carbs": 3.5, "fiber": 0.0 }
+            {
+              "name": "白米饭（熟）",
+              "portion": "仅吃约1/3盒（实吃约80g，留约2/3）",
+              "calories": 93,
+              "protein": 2.1,
+              "fat": 0.2,
+              "carbs": 20.7,
+              "fiber": 0.3
+            },
+            {
+              "name": "玉米粒+胡萝卜丝+毛豆配菜",
+              "portion": "表面三色配菜基本吃完（约40g）",
+              "calories": 42,
+              "protein": 2.2,
+              "fat": 0.7,
+              "carbs": 6.6,
+              "fiber": 1.4
+            },
+            {
+              "name": "半颗熟鸡蛋白（去蛋黄）",
+              "portion": "1/2颗蛋白约17g（已去除半个蛋黄）",
+              "calories": 9,
+              "protein": 1.9,
+              "fat": 0.0,
+              "carbs": 0.3,
+              "fiber": 0.0
+            },
+            {
+              "name": "德克士照烧鸡腿排（无酱去皮）",
+              "portion": "去皮后纯鸡腿肉约75g（未加酱包）",
+              "calories": 128,
+              "protein": 18.5,
+              "fat": 5.5,
+              "carbs": 0.8,
+              "fiber": 0.0
+            },
+            {
+              "name": "德克士脆皮手枪腿（去80%外皮）",
+              "portion": "去骨纯鸡腿肉~155g + 留20%脆皮~12g",
+              "calories": 300,
+              "protein": 38.7,
+              "fat": 13.9,
+              "carbs": 4.6,
+              "fiber": 0.0
+            },
+            {
+              "name": "杏皮茶",
+              "portion": "一小口约35ml",
+              "calories": 14,
+              "protein": 0.0,
+              "fat": 0.0,
+              "carbs": 3.5,
+              "fiber": 0.0
+            }
           ]
         },
         {
@@ -1604,17 +3124,105 @@
           "rating": "一般",
           "comment": "再加 5 块高脂腌制烤牛小肠（+260 kcal / +24.8g 脂）后，本餐合计 2080 kcal / 脂肪 126.1g，全天来到 3042 kcal（+870 kcal 盈余，蛋白 183.4g / 纤维 20.0g）。牛小肠胆固醇、嘌呤与微甜辣红酱均偏高，今晚多喝温水并留意明早排便性状，周五周六走两天极低脂清减即可完全抹平。",
           "items": [
-            { "name": "韩式细腻南瓜粥", "portion": "1小碗（约170g）", "calories": 105, "protein": 1.5, "fat": 0.4, "carbs": 24.0, "fiber": 1.5 },
-            { "name": "凉拌熟土豆块（微油，挑除青椒）", "portion": "4块（约140g熟土豆+2g拌油）", "calories": 126, "protein": 2.8, "fat": 2.2, "carbs": 24.1, "fiber": 2.2 },
-            { "name": "韩式拌饭（两次合计 1.4 小碗）", "portion": "第1碗~185g(236kcal) + 另吃~75g(94kcal)", "calories": 330, "protein": 10.8, "fat": 10.4, "carbs": 48.9, "fiber": 2.5 },
-            { "name": "烤牛肋条（熟块）", "portion": "11块（熟重共约143g / 生重约185g）", "calories": 375, "protein": 35.8, "fat": 25.0, "carbs": 1.0, "fiber": 0.0 },
-            { "name": "轻蘸香油盐碟附着油脂", "portion": "11块累计约3g", "calories": 27, "protein": 0.0, "fat": 3.0, "carbs": 0.0, "fiber": 0.0 },
-            { "name": "烤猪五花（厚切烤出部分油脂）", "portion": "4块（熟重约60g / 生重约88g）", "calories": 258, "protein": 10.2, "fat": 24.0, "carbs": 0.0, "fiber": 0.0 },
-            { "name": "烤藕片（清烤微油）", "portion": "4片（熟重约75g + 烤盘微油1g）", "calories": 64, "protein": 1.4, "fat": 1.2, "carbs": 12.3, "fiber": 1.7 },
-            { "name": "烤西葫芦片（烤盘微油）", "portion": "6片（熟重约90g + 烤盘微油1.5g）", "calories": 30, "protein": 1.1, "fat": 1.7, "carbs": 3.0, "fiber": 1.0 },
-            { "name": "烤红薯片（烤盘微油）", "portion": "6片（熟重约100g + 烤盘微油1.5g）", "calories": 109, "protein": 1.6, "fat": 1.7, "carbs": 21.8, "fiber": 2.6 },
-            { "name": "烤牛舌（薄切熟片）", "portion": "15片（熟重约135g + 烤油2g）", "calories": 396, "protein": 25.7, "fat": 31.7, "carbs": 0.5, "fiber": 0.0 },
-            { "name": "烤牛小肠（腌制熟块）", "portion": "5块（熟重约55g，高脂带微辣甜酱）", "calories": 260, "protein": 7.2, "fat": 24.8, "carbs": 1.8, "fiber": 0.0 }
+            {
+              "name": "韩式细腻南瓜粥",
+              "portion": "1小碗（约170g）",
+              "calories": 105,
+              "protein": 1.5,
+              "fat": 0.4,
+              "carbs": 24.0,
+              "fiber": 1.5
+            },
+            {
+              "name": "凉拌熟土豆块（微油，挑除青椒）",
+              "portion": "4块（约140g熟土豆+2g拌油）",
+              "calories": 126,
+              "protein": 2.8,
+              "fat": 2.2,
+              "carbs": 24.1,
+              "fiber": 2.2
+            },
+            {
+              "name": "韩式拌饭（两次合计 1.4 小碗）",
+              "portion": "第1碗~185g(236kcal) + 另吃~75g(94kcal)",
+              "calories": 330,
+              "protein": 10.8,
+              "fat": 10.4,
+              "carbs": 48.9,
+              "fiber": 2.5
+            },
+            {
+              "name": "烤牛肋条（熟块）",
+              "portion": "11块（熟重共约143g / 生重约185g）",
+              "calories": 375,
+              "protein": 35.8,
+              "fat": 25.0,
+              "carbs": 1.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "轻蘸香油盐碟附着油脂",
+              "portion": "11块累计约3g",
+              "calories": 27,
+              "protein": 0.0,
+              "fat": 3.0,
+              "carbs": 0.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "烤猪五花（厚切烤出部分油脂）",
+              "portion": "4块（熟重约60g / 生重约88g）",
+              "calories": 258,
+              "protein": 10.2,
+              "fat": 24.0,
+              "carbs": 0.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "烤藕片（清烤微油）",
+              "portion": "4片（熟重约75g + 烤盘微油1g）",
+              "calories": 64,
+              "protein": 1.4,
+              "fat": 1.2,
+              "carbs": 12.3,
+              "fiber": 1.7
+            },
+            {
+              "name": "烤西葫芦片（烤盘微油）",
+              "portion": "6片（熟重约90g + 烤盘微油1.5g）",
+              "calories": 30,
+              "protein": 1.1,
+              "fat": 1.7,
+              "carbs": 3.0,
+              "fiber": 1.0
+            },
+            {
+              "name": "烤红薯片（烤盘微油）",
+              "portion": "6片（熟重约100g + 烤盘微油1.5g）",
+              "calories": 109,
+              "protein": 1.6,
+              "fat": 1.7,
+              "carbs": 21.8,
+              "fiber": 2.6
+            },
+            {
+              "name": "烤牛舌（薄切熟片）",
+              "portion": "15片（熟重约135g + 烤油2g）",
+              "calories": 396,
+              "protein": 25.7,
+              "fat": 31.7,
+              "carbs": 0.5,
+              "fiber": 0.0
+            },
+            {
+              "name": "烤牛小肠（腌制熟块）",
+              "portion": "5块（熟重约55g，高脂带微辣甜酱）",
+              "calories": 260,
+              "protein": 7.2,
+              "fat": 24.8,
+              "carbs": 1.8,
+              "fiber": 0.0
+            }
           ]
         }
       ],
@@ -1655,10 +3263,42 @@
           "rating": "优秀",
           "comment": "干净高蛋白低脂早餐（50.7g 蛋白 / 仅 16.6g 脂肪）！按昨日同款 150g 帕斯雀牛肉整份及实测校准 125g 鸡枞菌恰巴塔估算；昨晚便便呈软糊状提示近两日纤维偏低，今日午餐与晚餐注意补足熟软蔬菜并多喝温白水排掉约 789mg 钠。",
           "items": [
-            { "name": "鸡枞菌恰巴塔面包胚", "portion": "1个约125g（沿用实测校准值）", "calories": 319, "protein": 10.0, "fat": 4.0, "carbs": 58.8, "fiber": 3.0 },
-            { "name": "盒马工坊 HPP 帕斯雀牛肉片", "portion": "150g（按昨日整份折算，钠约789mg）", "calories": 212, "protein": 34.1, "fat": 2.7, "carbs": 12.2, "fiber": 0.0 },
-            { "name": "鸡蛋（全蛋）", "portion": "1个（约52g可食部）", "calories": 72, "protein": 6.6, "fat": 4.9, "carbs": 0.4, "fiber": 0.0 },
-            { "name": "特级初榨橄榄油", "portion": "5g", "calories": 45, "protein": 0.0, "fat": 5.0, "carbs": 0.0, "fiber": 0.0 }
+            {
+              "name": "鸡枞菌恰巴塔面包胚",
+              "portion": "1个约125g（沿用实测校准值）",
+              "calories": 319,
+              "protein": 10.0,
+              "fat": 4.0,
+              "carbs": 58.8,
+              "fiber": 3.0
+            },
+            {
+              "name": "盒马工坊 HPP 帕斯雀牛肉片",
+              "portion": "150g（按昨日整份折算，钠约789mg）",
+              "calories": 212,
+              "protein": 34.1,
+              "fat": 2.7,
+              "carbs": 12.2,
+              "fiber": 0.0
+            },
+            {
+              "name": "鸡蛋（全蛋）",
+              "portion": "1个（约52g可食部）",
+              "calories": 72,
+              "protein": 6.6,
+              "fat": 4.9,
+              "carbs": 0.4,
+              "fiber": 0.0
+            },
+            {
+              "name": "特级初榨橄榄油",
+              "portion": "5g",
+              "calories": 45,
+              "protein": 0.0,
+              "fat": 5.0,
+              "carbs": 0.0,
+              "fiber": 0.0
+            }
           ]
         },
         {
@@ -1674,11 +3314,51 @@
           "rating": "优秀",
           "comment": "前后对比扣减剩面、完整蛋黄和整碗面汤后实吃仅约 426 kcal（脂肪仅 12.6g）！主动加吃整盘白灼豌豆尖拿下 3.2g 纤维、去掉蛋黄控脂、且不喝汤避开大量油脂与盐分，是外食面食里的标准控卡范本。",
           "items": [
-            { "name": "细圆碱水面（熟）", "portion": "吃约3/4碗（实吃约220g，留约1/4）", "calories": 245, "protein": 7.8, "fat": 0.9, "carbs": 50.5, "fiber": 1.5 },
-            { "name": "杂酱肉沫", "portion": "实吃约85%~90%（约32g肉沫酱）", "calories": 95, "protein": 5.4, "fat": 6.8, "fiber": 0.2, "carbs": 3.0 },
-            { "name": "面汤附着油（未喝汤）", "portion": "仅计面条挂油约3g（碗汤留底未喝）", "calories": 27, "protein": 0.0, "fat": 3.0, "carbs": 0.0, "fiber": 0.0 },
-            { "name": "白灼豌豆尖（含碗内菜叶）", "portion": "小盘整盘+碗中菜叶（熟重约130g）", "calories": 42, "protein": 3.5, "fat": 1.8, "carbs": 3.8, "fiber": 3.2 },
-            { "name": "卤蛋蛋白（去蛋黄）", "portion": "1个蛋白约34g（完整蛋黄未吃）", "calories": 17, "protein": 3.7, "fat": 0.1, "carbs": 0.5, "fiber": 0.0 }
+            {
+              "name": "细圆碱水面（熟）",
+              "portion": "吃约3/4碗（实吃约220g，留约1/4）",
+              "calories": 245,
+              "protein": 7.8,
+              "fat": 0.9,
+              "carbs": 50.5,
+              "fiber": 1.5
+            },
+            {
+              "name": "杂酱肉沫",
+              "portion": "实吃约85%~90%（约32g肉沫酱）",
+              "calories": 95,
+              "protein": 5.4,
+              "fat": 6.8,
+              "fiber": 0.2,
+              "carbs": 3.0
+            },
+            {
+              "name": "面汤附着油（未喝汤）",
+              "portion": "仅计面条挂油约3g（碗汤留底未喝）",
+              "calories": 27,
+              "protein": 0.0,
+              "fat": 3.0,
+              "carbs": 0.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "白灼豌豆尖（含碗内菜叶）",
+              "portion": "小盘整盘+碗中菜叶（熟重约130g）",
+              "calories": 42,
+              "protein": 3.5,
+              "fat": 1.8,
+              "carbs": 3.8,
+              "fiber": 3.2
+            },
+            {
+              "name": "卤蛋蛋白（去蛋黄）",
+              "portion": "1个蛋白约34g（完整蛋黄未吃）",
+              "calories": 17,
+              "protein": 3.7,
+              "fat": 0.1,
+              "carbs": 0.5,
+              "fiber": 0.0
+            }
           ]
         },
         {
@@ -1694,10 +3374,42 @@
           "rating": "优秀",
           "comment": "果断避开外食油酱辛辣菜，自制零主食超高蛋白低脂收尾餐（仅 328 kcal、脂肪 9.2g、蛋白 43.7g、纤维 7.3g）！西兰花萝卜硫素护肝抑菌，胡萝卜温和助便便成形，尽量焖煮软烂更护肠。",
           "items": [
-            { "name": "白羽鸡胸肉（生重）", "portion": "2片约170g（850g/10片装）", "calories": 184, "protein": 38.2, "fat": 3.4, "carbs": 0.0, "fiber": 0.0 },
-            { "name": "西兰花", "portion": "约160g（约11~12朵花蕾）", "calories": 58, "protein": 4.5, "fat": 0.6, "carbs": 10.6, "fiber": 4.2 },
-            { "name": "胡萝卜", "portion": "约110g（厚切片）", "calories": 41, "protein": 1.0, "fat": 0.2, "carbs": 8.5, "fiber": 3.1 },
-            { "name": "特级初榨橄榄油", "portion": "5g（少盐+少许黑胡椒）", "calories": 45, "protein": 0.0, "fat": 5.0, "carbs": 0.0, "fiber": 0.0 }
+            {
+              "name": "白羽鸡胸肉（生重）",
+              "portion": "2片约170g（850g/10片装）",
+              "calories": 184,
+              "protein": 38.2,
+              "fat": 3.4,
+              "carbs": 0.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "西兰花",
+              "portion": "约160g（约11~12朵花蕾）",
+              "calories": 58,
+              "protein": 4.5,
+              "fat": 0.6,
+              "carbs": 10.6,
+              "fiber": 4.2
+            },
+            {
+              "name": "胡萝卜",
+              "portion": "约110g（厚切片）",
+              "calories": 41,
+              "protein": 1.0,
+              "fat": 0.2,
+              "carbs": 8.5,
+              "fiber": 3.1
+            },
+            {
+              "name": "特级初榨橄榄油",
+              "portion": "5g（少盐+少许黑胡椒）",
+              "calories": 45,
+              "protein": 0.0,
+              "fat": 5.0,
+              "carbs": 0.0,
+              "fiber": 0.0
+            }
           ]
         }
       ],
@@ -1738,10 +3450,42 @@
           "rating": "优秀",
           "comment": "合并当作今日早午餐，蛋白极为扎实（单餐 55.5g）！150g 盒马 HPP 帕斯雀牛肉片高蛋白（34.1g）而脂肪仅 2.7g，去 1 个蛋黄且未另加盐很合理；含约 789mg 钠，下午多喝温白水排钠。",
           "items": [
-            { "name": "「年如意」果干坚果 Kiri 奶酪欧包", "portion": "3片厚切约135g（手掌对比）", "calories": 392, "protein": 11.5, "fat": 11.5, "carbs": 58.7, "fiber": 4.7 },
-            { "name": "盒马工坊 HPP 帕斯雀牛肉片", "portion": "150g（包装表精确折算，钠约789mg）", "calories": 212, "protein": 34.1, "fat": 2.7, "carbs": 12.2, "fiber": 0.0 },
-            { "name": "鸡蛋（去1个蛋黄）", "portion": "1整蛋+1蛋白（约86g）", "calories": 88, "protein": 9.9, "fat": 5.0, "carbs": 0.6, "fiber": 0.0 },
-            { "name": "特级初榨橄榄油", "portion": "5g", "calories": 45, "protein": 0.0, "fat": 5.0, "carbs": 0.0, "fiber": 0.0 }
+            {
+              "name": "「年如意」果干坚果 Kiri 奶酪欧包",
+              "portion": "3片厚切约135g（手掌对比）",
+              "calories": 392,
+              "protein": 11.5,
+              "fat": 11.5,
+              "carbs": 58.7,
+              "fiber": 4.7
+            },
+            {
+              "name": "盒马工坊 HPP 帕斯雀牛肉片",
+              "portion": "150g（包装表精确折算，钠约789mg）",
+              "calories": 212,
+              "protein": 34.1,
+              "fat": 2.7,
+              "carbs": 12.2,
+              "fiber": 0.0
+            },
+            {
+              "name": "鸡蛋（去1个蛋黄）",
+              "portion": "1整蛋+1蛋白（约86g）",
+              "calories": 88,
+              "protein": 9.9,
+              "fat": 5.0,
+              "carbs": 0.6,
+              "fiber": 0.0
+            },
+            {
+              "name": "特级初榨橄榄油",
+              "portion": "5g",
+              "calories": 45,
+              "protein": 0.0,
+              "fat": 5.0,
+              "carbs": 0.0,
+              "fiber": 0.0
+            }
           ]
         },
         {
@@ -1757,7 +3501,15 @@
           "rating": "优秀",
           "comment": "温和优质的午后水果加餐！苹果果胶为可溶性膳食纤维，非常有助于改善昨晚偏低纤维并协助形成香蕉便，同时补钾排掉帕斯雀牛肉的钠。",
           "items": [
-            { "name": "红苹果（去核果肉）", "portion": "1个中等（约180g果肉）", "calories": 94, "protein": 0.5, "fat": 0.4, "carbs": 20.5, "fiber": 4.3 }
+            {
+              "name": "红苹果（去核果肉）",
+              "portion": "1个中等（约180g果肉）",
+              "calories": 94,
+              "protein": 0.5,
+              "fat": 0.4,
+              "carbs": 20.5,
+              "fiber": 4.3
+            }
           ]
         },
         {
@@ -1773,10 +3525,42 @@
           "rating": "良好",
           "comment": "前后对比扣减剩菜后实吃约 493 kcal！主动只吃约 1/4 盒白米饭控住了碳水，且青椒肉丝碗底大量油汤完全没喝、青椒也留了约 1/3 避免过辣刺激，非常理智；苦瓜清淡补钾。唯一提醒晚间若微饿可加 1 份纯瘦蛋白补齐蛋白缺口，并记得多喝温水排外卖钠。",
           "items": [
-            { "name": "白米饭（熟）", "portion": "约1/4盒实吃（约65g）", "calories": 75, "protein": 1.7, "fat": 0.2, "carbs": 16.8, "fiber": 0.2 },
-            { "name": "青椒肉丝（瘦肉丝+青椒）", "portion": "实吃约90%肉丝+65%青椒（未喝油汤）", "calories": 135, "protein": 15.9, "fat": 5.7, "carbs": 5.7, "fiber": 1.5 },
-            { "name": "苦瓜炒蛋", "portion": "实吃约90%（鸡蛋~90g+苦瓜~140g）", "calories": 157, "protein": 12.7, "fat": 8.9, "carbs": 6.4, "fiber": 2.0 },
-            { "name": "外卖菜肴表面吸附烹调油", "portion": "约14g（碗底大量油汤已留底）", "calories": 126, "protein": 0.0, "fat": 14.0, "carbs": 0.0, "fiber": 0.0 }
+            {
+              "name": "白米饭（熟）",
+              "portion": "约1/4盒实吃（约65g）",
+              "calories": 75,
+              "protein": 1.7,
+              "fat": 0.2,
+              "carbs": 16.8,
+              "fiber": 0.2
+            },
+            {
+              "name": "青椒肉丝（瘦肉丝+青椒）",
+              "portion": "实吃约90%肉丝+65%青椒（未喝油汤）",
+              "calories": 135,
+              "protein": 15.9,
+              "fat": 5.7,
+              "carbs": 5.7,
+              "fiber": 1.5
+            },
+            {
+              "name": "苦瓜炒蛋",
+              "portion": "实吃约90%（鸡蛋~90g+苦瓜~140g）",
+              "calories": 157,
+              "protein": 12.7,
+              "fat": 8.9,
+              "carbs": 6.4,
+              "fiber": 2.0
+            },
+            {
+              "name": "外卖菜肴表面吸附烹调油",
+              "portion": "约14g（碗底大量油汤已留底）",
+              "calories": 126,
+              "protein": 0.0,
+              "fat": 14.0,
+              "carbs": 0.0,
+              "fiber": 0.0
+            }
           ]
         }
       ],
@@ -1817,11 +3601,51 @@
           "rating": "优秀",
           "comment": "干净温和零额外盐调料的高蛋白早餐（33.2g 蛋白 / 12.7g 脂肪），刚好帮身体清排昨晚串串的高钠，并契合回归低油护肠的周一节奏。",
           "items": [
-            { "name": "盒马烘焙原味恰巴塔", "portion": "1个约80g（无油无糖）", "calories": 196, "protein": 6.8, "fat": 1.0, "carbs": 40.0, "fiber": 2.0 },
-            { "name": "白羽鸡胸肉（生重）", "portion": "1片约85g（850g/10片装）", "calories": 92, "protein": 19.1, "fat": 1.7, "carbs": 0.0, "fiber": 0.0 },
-            { "name": "三色彩椒丝", "portion": "约70g", "calories": 20, "protein": 0.7, "fat": 0.1, "carbs": 3.9, "fiber": 1.3 },
-            { "name": "鸡蛋（整蛋）", "portion": "1个（约52g）", "calories": 72, "protein": 6.6, "fat": 4.9, "carbs": 0.4, "fiber": 0.0 },
-            { "name": "特级初榨橄榄油", "portion": "5g", "calories": 45, "protein": 0.0, "fat": 5.0, "carbs": 0.0, "fiber": 0.0 }
+            {
+              "name": "盒马烘焙原味恰巴塔",
+              "portion": "1个约80g（无油无糖）",
+              "calories": 196,
+              "protein": 6.8,
+              "fat": 1.0,
+              "carbs": 40.0,
+              "fiber": 2.0
+            },
+            {
+              "name": "白羽鸡胸肉（生重）",
+              "portion": "1片约85g（850g/10片装）",
+              "calories": 92,
+              "protein": 19.1,
+              "fat": 1.7,
+              "carbs": 0.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "三色彩椒丝",
+              "portion": "约70g",
+              "calories": 20,
+              "protein": 0.7,
+              "fat": 0.1,
+              "carbs": 3.9,
+              "fiber": 1.3
+            },
+            {
+              "name": "鸡蛋（整蛋）",
+              "portion": "1个（约52g）",
+              "calories": 72,
+              "protein": 6.6,
+              "fat": 4.9,
+              "carbs": 0.4,
+              "fiber": 0.0
+            },
+            {
+              "name": "特级初榨橄榄油",
+              "portion": "5g",
+              "calories": 45,
+              "protein": 0.0,
+              "fat": 5.0,
+              "carbs": 0.0,
+              "fiber": 0.0
+            }
           ]
         },
         {
@@ -1837,7 +3661,15 @@
           "rating": "优秀",
           "comment": "零添加糖纯天然椰子水（仅 51 kcal），富含高钾离子，刚好帮身体快速清排昨晚串串的高钠消水肿；注意小口常温饮用，避免冰饮刺激肠道。",
           "items": [
-            { "name": "三麟 100% NFC 纯椰子水", "portion": "1瓶330ml（无额外加糖，约65kJ/100ml）", "calories": 51, "protein": 0.0, "fat": 0.0, "carbs": 12.9, "fiber": 0.0 }
+            {
+              "name": "三麟 100% NFC 纯椰子水",
+              "portion": "1瓶330ml（无额外加糖，约65kJ/100ml）",
+              "calories": 51,
+              "protein": 0.0,
+              "fat": 0.0,
+              "carbs": 12.9,
+              "fiber": 0.0
+            }
           ]
         },
         {
@@ -1853,10 +3685,42 @@
           "rating": "优秀",
           "comment": "无酱无芝士的干净工作午餐！稳拿 30.1g 蛋白且全程零辣，使截至午餐脂肪仍低至 27.9g。注意黑贝果含竹炭/墨鱼汁色素，可能使明后天大便颜色变深发黑灰，属正常食材染色而非出血。",
           "items": [
-            { "name": "墨鱼汁/竹炭黑贝果胚", "portion": "1个饱满贝果约115g（110~125g）", "calories": 295, "protein": 10.9, "fat": 1.8, "carbs": 58.6, "fiber": 2.8 },
-            { "name": "黑椒烟熏咸牛肉片", "portion": "约55g熟重", "calories": 95, "protein": 12.1, "fat": 4.4, "carbs": 1.2, "fiber": 0.0 },
-            { "name": "煎蛋（含煎油）", "portion": "1个整蛋（约52g+煎油约4g）", "calories": 108, "protein": 6.6, "fat": 8.9, "carbs": 0.4, "fiber": 0.0 },
-            { "name": "脆生菜叶", "portion": "约45g", "calories": 8, "protein": 0.5, "fat": 0.1, "carbs": 1.2, "fiber": 0.6 }
+            {
+              "name": "墨鱼汁/竹炭黑贝果胚",
+              "portion": "1个饱满贝果约115g（110~125g）",
+              "calories": 295,
+              "protein": 10.9,
+              "fat": 1.8,
+              "carbs": 58.6,
+              "fiber": 2.8
+            },
+            {
+              "name": "黑椒烟熏咸牛肉片",
+              "portion": "约55g熟重",
+              "calories": 95,
+              "protein": 12.1,
+              "fat": 4.4,
+              "carbs": 1.2,
+              "fiber": 0.0
+            },
+            {
+              "name": "煎蛋（含煎油）",
+              "portion": "1个整蛋（约52g+煎油约4g）",
+              "calories": 108,
+              "protein": 6.6,
+              "fat": 8.9,
+              "carbs": 0.4,
+              "fiber": 0.0
+            },
+            {
+              "name": "脆生菜叶",
+              "portion": "约45g",
+              "calories": 8,
+              "protein": 0.5,
+              "fat": 0.1,
+              "carbs": 1.2,
+              "fiber": 0.6
+            }
           ]
         },
         {
@@ -1872,7 +3736,15 @@
           "rating": "优秀",
           "comment": "午后适量小加餐（仅 96 kcal，边角小片无明显奶酪块）；含少量坚果碎注意细嚼慢咽，并让晚餐自然省掉额外主食。",
           "items": [
-            { "name": "「年如意」果干坚果欧包（边角小片）", "portion": "1小片约35g（手掌对比）", "calories": 96, "protein": 2.9, "fat": 2.2, "carbs": 15.5, "fiber": 1.2 }
+            {
+              "name": "「年如意」果干坚果欧包（边角小片）",
+              "portion": "1小片约35g（手掌对比）",
+              "calories": 96,
+              "protein": 2.9,
+              "fat": 2.2,
+              "carbs": 15.5,
+              "fiber": 1.2
+            }
           ]
         },
         {
@@ -1888,10 +3760,42 @@
           "rating": "优秀",
           "comment": "温和低脂的家常收尾（仅 385 kcal），土豆富含钾离子有助于排掉午间咸牛肉的钠，完美将全天脂肪拉回 45.4g 理想区间；唯一略遗憾是蛋白总计 90.1g 偏少，晚间可按需补一杯酸奶或奶。",
           "items": [
-            { "name": "清炒土豆丝", "portion": "1份（土豆约200g+炒油约8g）", "calories": 226, "protein": 4.0, "fat": 8.4, "carbs": 34.4, "fiber": 3.2 },
-            { "name": "白羽鸡胸肉（生重）", "portion": "1片约85g（850g/10片装）", "calories": 92, "protein": 19.1, "fat": 1.7, "carbs": 0.0, "fiber": 0.0 },
-            { "name": "三色彩椒丝", "portion": "80g", "calories": 22, "protein": 0.8, "fat": 0.2, "carbs": 4.5, "fiber": 1.4 },
-            { "name": "特级初榨橄榄油", "portion": "5g（煎鸡胸肉与彩椒）", "calories": 45, "protein": 0.0, "fat": 5.0, "carbs": 0.0, "fiber": 0.0 }
+            {
+              "name": "清炒土豆丝",
+              "portion": "1份（土豆约200g+炒油约8g）",
+              "calories": 226,
+              "protein": 4.0,
+              "fat": 8.4,
+              "carbs": 34.4,
+              "fiber": 3.2
+            },
+            {
+              "name": "白羽鸡胸肉（生重）",
+              "portion": "1片约85g（850g/10片装）",
+              "calories": 92,
+              "protein": 19.1,
+              "fat": 1.7,
+              "carbs": 0.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "三色彩椒丝",
+              "portion": "80g",
+              "calories": 22,
+              "protein": 0.8,
+              "fat": 0.2,
+              "carbs": 4.5,
+              "fiber": 1.4
+            },
+            {
+              "name": "特级初榨橄榄油",
+              "portion": "5g（煎鸡胸肉与彩椒）",
+              "calories": 45,
+              "protein": 0.0,
+              "fat": 5.0,
+              "carbs": 0.0,
+              "fiber": 0.0
+            }
           ]
         }
       ],
@@ -1932,11 +3836,51 @@
           "rating": "优秀",
           "comment": "极其清爽温和的周日低脂开局！总热量仅 351 kcal、脂肪仅 7.8g（5g 橄榄油为主），精准对冲昨日鱼火锅与奶酪欧包带来的油脂；蛋白占比达 33.8%，零辣无刺激。",
           "items": [
-            { "name": "盒马烘焙原味恰巴塔", "portion": "1个约80g（无油无糖）", "calories": 196, "protein": 6.8, "fat": 1.0, "carbs": 40.0, "fiber": 2.0 },
-            { "name": "白羽鸡胸肉（生重）", "portion": "1片约85g（850g/10片装）", "calories": 92, "protein": 19.1, "fat": 1.7, "carbs": 0.0, "fiber": 0.0 },
-            { "name": "鸡蛋（去蛋黄，纯蛋白）", "portion": "1个（约34g蛋白，去蛋黄）", "calories": 18, "protein": 3.8, "fat": 0.1, "carbs": 0.5, "fiber": 0.0 },
-            { "name": "特级初榨橄榄油", "portion": "5g", "calories": 45, "protein": 0.0, "fat": 5.0, "carbs": 0.0, "fiber": 0.0 },
-            { "name": "盐、生抽", "portion": "少量（微量生抽提鲜）", "calories": 0, "protein": 0.0, "fat": 0.0, "carbs": 0.0, "fiber": 0.0 }
+            {
+              "name": "盒马烘焙原味恰巴塔",
+              "portion": "1个约80g（无油无糖）",
+              "calories": 196,
+              "protein": 6.8,
+              "fat": 1.0,
+              "carbs": 40.0,
+              "fiber": 2.0
+            },
+            {
+              "name": "白羽鸡胸肉（生重）",
+              "portion": "1片约85g（850g/10片装）",
+              "calories": 92,
+              "protein": 19.1,
+              "fat": 1.7,
+              "carbs": 0.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "鸡蛋（去蛋黄，纯蛋白）",
+              "portion": "1个（约34g蛋白，去蛋黄）",
+              "calories": 18,
+              "protein": 3.8,
+              "fat": 0.1,
+              "carbs": 0.5,
+              "fiber": 0.0
+            },
+            {
+              "name": "特级初榨橄榄油",
+              "portion": "5g",
+              "calories": 45,
+              "protein": 0.0,
+              "fat": 5.0,
+              "carbs": 0.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "盐、生抽",
+              "portion": "少量（微量生抽提鲜）",
+              "calories": 0,
+              "protein": 0.0,
+              "fat": 0.0,
+              "carbs": 0.0,
+              "fiber": 0.0
+            }
           ]
         },
         {
@@ -1952,11 +3896,51 @@
           "rating": "优秀",
           "comment": "去油避辣执行极佳！主动挑出大片红辣椒护胃护痔疮、留下半碗多浸汁白米饭（只吃约 100g）、且未喝凉拌西兰苔碗底红油，直接省下 ~280 kcal 多余油脂与精制碳水，稳稳拿下 42.1g 蛋白和 6.1g 纤维。",
           "items": [
-            { "name": "九层塔炒牛肉末", "portion": "约140g熟重（已挑出大块红辣椒）", "calories": 275, "protein": 24.5, "fat": 17.5, "carbs": 4.5, "fiber": 0.8 },
-            { "name": "油煎荷包蛋", "portion": "1个整蛋", "calories": 112, "protein": 6.6, "fat": 9.3, "carbs": 0.4, "fiber": 0.0 },
-            { "name": "白米饭（实际食用）", "portion": "约100g（碗底余约150g未吃）", "calories": 116, "protein": 2.6, "fat": 0.3, "carbs": 25.9, "fiber": 0.3 },
-            { "name": "凉拌西兰苔", "portion": "约150g（碗底红油汤汁未喝）", "calories": 88, "protein": 4.2, "fat": 4.5, "carbs": 9.2, "fiber": 4.0 },
-            { "name": "家常薄蔬菜鸡蛋饼", "portion": "2片共约65g（薄扇形饼）", "calories": 125, "protein": 4.2, "fat": 3.6, "carbs": 19.5, "fiber": 1.0 }
+            {
+              "name": "九层塔炒牛肉末",
+              "portion": "约140g熟重（已挑出大块红辣椒）",
+              "calories": 275,
+              "protein": 24.5,
+              "fat": 17.5,
+              "carbs": 4.5,
+              "fiber": 0.8
+            },
+            {
+              "name": "油煎荷包蛋",
+              "portion": "1个整蛋",
+              "calories": 112,
+              "protein": 6.6,
+              "fat": 9.3,
+              "carbs": 0.4,
+              "fiber": 0.0
+            },
+            {
+              "name": "白米饭（实际食用）",
+              "portion": "约100g（碗底余约150g未吃）",
+              "calories": 116,
+              "protein": 2.6,
+              "fat": 0.3,
+              "carbs": 25.9,
+              "fiber": 0.3
+            },
+            {
+              "name": "凉拌西兰苔",
+              "portion": "约150g（碗底红油汤汁未喝）",
+              "calories": 88,
+              "protein": 4.2,
+              "fat": 4.5,
+              "carbs": 9.2,
+              "fiber": 4.0
+            },
+            {
+              "name": "家常薄蔬菜鸡蛋饼",
+              "portion": "2片共约65g（薄扇形饼）",
+              "calories": 125,
+              "protein": 4.2,
+              "fat": 3.6,
+              "carbs": 19.5,
+              "fiber": 1.0
+            }
           ]
         },
         {
@@ -1972,7 +3956,15 @@
           "rating": "优秀",
           "comment": "餐后低卡清爽饮品（仅 66 kcal），富含 5.0g Fibersol-2 抗性糊精可溶性纤维与茶多酚，顺滑把全天纤维带到 13.1g；含约 14g 糖与苹果醋/气泡，适合餐后喝、忌空腹多饮。",
           "items": [
-            { "name": "BASAO 佰朔黑乌龙康普茶气泡饮", "portion": "1罐310ml（营养表精确折算，钠31mg）", "calories": 66, "protein": 0.0, "fat": 0.0, "carbs": 14.0, "fiber": 5.0 }
+            {
+              "name": "BASAO 佰朔黑乌龙康普茶气泡饮",
+              "portion": "1罐310ml（营养表精确折算，钠31mg）",
+              "calories": 66,
+              "protein": 0.0,
+              "fat": 0.0,
+              "carbs": 14.0,
+              "fiber": 5.0
+            }
           ]
         },
         {
@@ -1988,13 +3980,69 @@
           "rating": "优秀",
           "comment": "串串香里的天花板级吃法！纯白汤无辣且全程未开香油碟，928 kcal 中竟拿下惊人的 153.9g 纯瘦蛋白，脂肪却仅 20.3g（占能量不到 20%），零油炸肥肉与零粉条主食，饱腹拉满且对脂肪肝、血脂及痔疮护胃极友好。",
           "items": [
-            { "name": "纯白味水煮泡发干贡菜", "portion": "1碗约125g（无油无蘸碟）", "calories": 28, "protein": 1.9, "fat": 0.3, "carbs": 5.0, "fiber": 3.5 },
-            { "name": "香菜牛肉串", "portion": "6串（嫩牛肉约72g+香菜约35g）", "calories": 130, "protein": 20.2, "fat": 3.9, "carbs": 3.3, "fiber": 0.9 },
-            { "name": "嫩牛肉串", "portion": "12串（约150g熟瘦嫩牛肉）", "calories": 255, "protein": 39.0, "fat": 9.8, "carbs": 2.3, "fiber": 0.0 },
-            { "name": "清汤煮西兰花", "portion": "5朵/串（约100g）", "calories": 36, "protein": 2.8, "fat": 0.4, "carbs": 6.6, "fiber": 2.6 },
-            { "name": "清汤煮大虾仁（留尾去壳）", "portion": "16只（净虾肉约200g熟重）", "calories": 205, "protein": 43.0, "fat": 2.4, "carbs": 2.0, "fiber": 0.0 },
-            { "name": "清汤煮小墨鱼仔", "portion": "12只（约280g熟重）", "calories": 240, "protein": 46.2, "fat": 3.4, "carbs": 5.0, "fiber": 0.0 },
-            { "name": "清汤煮南瓜块", "portion": "3块（约95g熟重）", "calories": 34, "protein": 0.8, "fat": 0.1, "carbs": 7.8, "fiber": 1.2 }
+            {
+              "name": "纯白味水煮泡发干贡菜",
+              "portion": "1碗约125g（无油无蘸碟）",
+              "calories": 28,
+              "protein": 1.9,
+              "fat": 0.3,
+              "carbs": 5.0,
+              "fiber": 3.5
+            },
+            {
+              "name": "香菜牛肉串",
+              "portion": "6串（嫩牛肉约72g+香菜约35g）",
+              "calories": 130,
+              "protein": 20.2,
+              "fat": 3.9,
+              "carbs": 3.3,
+              "fiber": 0.9
+            },
+            {
+              "name": "嫩牛肉串",
+              "portion": "12串（约150g熟瘦嫩牛肉）",
+              "calories": 255,
+              "protein": 39.0,
+              "fat": 9.8,
+              "carbs": 2.3,
+              "fiber": 0.0
+            },
+            {
+              "name": "清汤煮西兰花",
+              "portion": "5朵/串（约100g）",
+              "calories": 36,
+              "protein": 2.8,
+              "fat": 0.4,
+              "carbs": 6.6,
+              "fiber": 2.6
+            },
+            {
+              "name": "清汤煮大虾仁（留尾去壳）",
+              "portion": "16只（净虾肉约200g熟重）",
+              "calories": 205,
+              "protein": 43.0,
+              "fat": 2.4,
+              "carbs": 2.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "清汤煮小墨鱼仔",
+              "portion": "12只（约280g熟重）",
+              "calories": 240,
+              "protein": 46.2,
+              "fat": 3.4,
+              "carbs": 5.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "清汤煮南瓜块",
+              "portion": "3块（约95g熟重）",
+              "calories": 34,
+              "protein": 0.8,
+              "fat": 0.1,
+              "carbs": 7.8,
+              "fiber": 1.2
+            }
           ]
         }
       ],
@@ -2035,7 +4083,15 @@
           "rating": "碳水偏高",
           "comment": "杂粮面团夹果干（蔓越莓等）、瓜子仁/核桃碎与 Kiri 奶油奶酪块，口感扎实饱腹强，但碳水占比较高（87g）而蛋白偏低（17g）。记得细嚼慢咽嚼碎瓜子坚果，午晚餐重点走高蛋白+熟软蔬菜+极少主食路线。",
           "items": [
-            { "name": "「年如意」果干坚果 Kiri 奶酪欧包", "portion": "5片约200g（手掌对比估重）", "calories": 580, "protein": 17.0, "fat": 17.0, "carbs": 87.0, "fiber": 7.0 }
+            {
+              "name": "「年如意」果干坚果 Kiri 奶酪欧包",
+              "portion": "5片约200g（手掌对比估重）",
+              "calories": 580,
+              "protein": 17.0,
+              "fat": 17.0,
+              "carbs": 87.0,
+              "fiber": 7.0
+            }
           ]
         },
         {
@@ -2051,10 +4107,42 @@
           "rating": "优秀",
           "comment": "精准践行的护肠高蛋白加餐！5g 橄榄油把 135g 胡萝卜煎熟助 β-胡萝卜素吸收且不易刺肠，同时一口气补进 19g+ 虾仁优质蛋白。",
           "items": [
-            { "name": "鲜虾仁（生重）", "portion": "约100g（同12-04用量）", "calories": 90, "protein": 19.0, "fat": 1.0, "carbs": 1.0, "fiber": 0.0 },
-            { "name": "胡萝卜", "portion": "135g（熟煎）", "calories": 50, "protein": 1.2, "fat": 0.3, "carbs": 10.4, "fiber": 3.8 },
-            { "name": "特级初榨橄榄油", "portion": "5g", "calories": 45, "protein": 0.0, "fat": 5.0, "carbs": 0.0, "fiber": 0.0 },
-            { "name": "盐、黑胡椒", "portion": "少量", "calories": 0, "protein": 0.0, "fat": 0.0, "carbs": 0.0, "fiber": 0.0 }
+            {
+              "name": "鲜虾仁（生重）",
+              "portion": "约100g（同12-04用量）",
+              "calories": 90,
+              "protein": 19.0,
+              "fat": 1.0,
+              "carbs": 1.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "胡萝卜",
+              "portion": "135g（熟煎）",
+              "calories": 50,
+              "protein": 1.2,
+              "fat": 0.3,
+              "carbs": 10.4,
+              "fiber": 3.8
+            },
+            {
+              "name": "特级初榨橄榄油",
+              "portion": "5g",
+              "calories": 45,
+              "protein": 0.0,
+              "fat": 5.0,
+              "carbs": 0.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "盐、黑胡椒",
+              "portion": "少量",
+              "calories": 0,
+              "protein": 0.0,
+              "fat": 0.0,
+              "carbs": 0.0,
+              "fiber": 0.0
+            }
           ]
         },
         {
@@ -2070,7 +4158,15 @@
           "rating": "优秀",
           "comment": "解馋适量（4 颗去壳约 35g 果肉 ≈ 1/3 小碗米饭，几乎零脂肪）；注意细嚼慢咽防板栗产气，且今天累计碳水已达 114.5g，午晚餐可省去主食。",
           "items": [
-            { "name": "糖炒板栗（去壳果肉）", "portion": "4颗（约35g可食部）", "calories": 75, "protein": 1.7, "fat": 0.4, "carbs": 16.1, "fiber": 0.9 }
+            {
+              "name": "糖炒板栗（去壳果肉）",
+              "portion": "4颗（约35g可食部）",
+              "calories": 75,
+              "protein": 1.7,
+              "fat": 0.4,
+              "carbs": 16.1,
+              "fiber": 0.9
+            }
           ]
         },
         {
@@ -2086,9 +4182,33 @@
           "rating": "碳水偏高",
           "comment": "温热无辣不生冷，去1个蛋黄且用油控制在5g内很克制；实测该款恰巴塔约 120~130g，带来 58.8g 碳水使全天碳水已达 173.9g，而蛋白目前仅 58.8g。晚餐专攻大份鸡胸/虾仁等纯瘦高蛋白即可完美收尾！",
           "items": [
-            { "name": "鸡枞菌恰巴塔面包胚", "portion": "1个约125g（实测120~130g取中值）", "calories": 319, "protein": 10.0, "fat": 4.0, "carbs": 58.8, "fiber": 3.0 },
-            { "name": "鸡蛋（去1个蛋黄）", "portion": "1整蛋+1蛋白（约86g）", "calories": 88, "protein": 9.9, "fat": 5.0, "carbs": 0.6, "fiber": 0.0 },
-            { "name": "特级初榨橄榄油", "portion": "约4g（不到5g）", "calories": 36, "protein": 0.0, "fat": 4.0, "carbs": 0.0, "fiber": 0.0 }
+            {
+              "name": "鸡枞菌恰巴塔面包胚",
+              "portion": "1个约125g（实测120~130g取中值）",
+              "calories": 319,
+              "protein": 10.0,
+              "fat": 4.0,
+              "carbs": 58.8,
+              "fiber": 3.0
+            },
+            {
+              "name": "鸡蛋（去1个蛋黄）",
+              "portion": "1整蛋+1蛋白（约86g）",
+              "calories": 88,
+              "protein": 9.9,
+              "fat": 5.0,
+              "carbs": 0.6,
+              "fiber": 0.0
+            },
+            {
+              "name": "特级初榨橄榄油",
+              "portion": "约4g（不到5g）",
+              "calories": 36,
+              "protein": 0.0,
+              "fat": 4.0,
+              "carbs": 0.0,
+              "fiber": 0.0
+            }
           ]
         },
         {
@@ -2104,9 +4224,33 @@
           "rating": "偏油注意",
           "comment": "非常会克制的外食鱼火锅！清汤无油碟护胃且省下 250~400 kcal，脆豆腐严格控在 2 块（+75 kcal）改吃低卡高脆干贡菜（4 把仅 34 kcal），单餐拿下 55.4g 蛋白。全天脂肪虽因过油鱼皮+上午奶酪略偏高（73.7g），整体仍稳稳处于净热量缺口。",
           "items": [
-            { "name": "过油清汤煮鲶鱼块（无油碟）", "portion": "7~8块（去骨可食肉约300g，含过油层及原汤碗葱花香菜少许浮油）", "calories": 510, "protein": 49.5, "fat": 30.0, "carbs": 9.0, "fiber": 0.0 },
-            { "name": "清汤煮脆豆腐（薄起泡豆干）", "portion": "2块约35g（含少许吸汤油脂）", "calories": 75, "protein": 4.5, "fat": 5.2, "carbs": 2.5, "fiber": 0.5 },
-            { "name": "清汤煮泡发干贡菜", "portion": "4筷/把约90g（泡发后，含少许原汤微油）", "calories": 34, "protein": 1.4, "fat": 1.8, "carbs": 3.6, "fiber": 2.5 }
+            {
+              "name": "过油清汤煮鲶鱼块（无油碟）",
+              "portion": "7~8块（去骨可食肉约300g，含过油层及原汤碗葱花香菜少许浮油）",
+              "calories": 510,
+              "protein": 49.5,
+              "fat": 30.0,
+              "carbs": 9.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "清汤煮脆豆腐（薄起泡豆干）",
+              "portion": "2块约35g（含少许吸汤油脂）",
+              "calories": 75,
+              "protein": 4.5,
+              "fat": 5.2,
+              "carbs": 2.5,
+              "fiber": 0.5
+            },
+            {
+              "name": "清汤煮泡发干贡菜",
+              "portion": "4筷/把约90g（泡发后，含少许原汤微油）",
+              "calories": 34,
+              "protein": 1.4,
+              "fat": 1.8,
+              "carbs": 3.6,
+              "fiber": 2.5
+            }
           ]
         }
       ],
@@ -2147,13 +4291,69 @@
           "rating": "优秀",
           "comment": "极佳的低脂高蛋白开局！100g 虾仁 + 2 个纯蛋白 + 3 片今日到期的十重种籽吐司，拿下 43.2g 蛋白而脂肪低至 9.7g（仅 5g 橄榄油帮胡萝卜素吸收），且顺畅清完临期吐司。",
           "items": [
-            { "name": "鲜虾仁（生重）", "portion": "100g", "calories": 90, "protein": 19.0, "fat": 1.0, "carbs": 1.0, "fiber": 0.0 },
-            { "name": "鸡蛋（去蛋黄，纯蛋白）", "portion": "2个（约68g蛋白，无蛋黄）", "calories": 35, "protein": 7.5, "fat": 0.1, "carbs": 1.0, "fiber": 0.0 },
-            { "name": "三色彩椒丝", "portion": "半盒约135g（270g盒装的一半）", "calories": 38, "protein": 1.4, "fat": 0.3, "carbs": 7.6, "fiber": 2.4 },
-            { "name": "胡萝卜", "portion": "100g", "calories": 37, "protein": 0.9, "fat": 0.2, "carbs": 7.7, "fiber": 2.8 },
-            { "name": "特级初榨橄榄油", "portion": "5g", "calories": 45, "protein": 0.0, "fat": 5.0, "carbs": 0.0, "fiber": 0.0 },
-            { "name": "盐、黑胡椒", "portion": "少量", "calories": 0, "protein": 0.0, "fat": 0.0, "carbs": 0.0, "fiber": 0.0 },
-            { "name": "盒马十重种籽酸种吐司", "portion": "3片约115g（整袋230g/约6片）", "calories": 245, "protein": 14.4, "fat": 3.1, "carbs": 35.7, "fiber": 7.5 }
+            {
+              "name": "鲜虾仁（生重）",
+              "portion": "100g",
+              "calories": 90,
+              "protein": 19.0,
+              "fat": 1.0,
+              "carbs": 1.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "鸡蛋（去蛋黄，纯蛋白）",
+              "portion": "2个（约68g蛋白，无蛋黄）",
+              "calories": 35,
+              "protein": 7.5,
+              "fat": 0.1,
+              "carbs": 1.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "三色彩椒丝",
+              "portion": "半盒约135g（270g盒装的一半）",
+              "calories": 38,
+              "protein": 1.4,
+              "fat": 0.3,
+              "carbs": 7.6,
+              "fiber": 2.4
+            },
+            {
+              "name": "胡萝卜",
+              "portion": "100g",
+              "calories": 37,
+              "protein": 0.9,
+              "fat": 0.2,
+              "carbs": 7.7,
+              "fiber": 2.8
+            },
+            {
+              "name": "特级初榨橄榄油",
+              "portion": "5g",
+              "calories": 45,
+              "protein": 0.0,
+              "fat": 5.0,
+              "carbs": 0.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "盐、黑胡椒",
+              "portion": "少量",
+              "calories": 0,
+              "protein": 0.0,
+              "fat": 0.0,
+              "carbs": 0.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "盒马十重种籽酸种吐司",
+              "portion": "3片约115g（整袋230g/约6片）",
+              "calories": 245,
+              "protein": 14.4,
+              "fat": 3.1,
+              "carbs": 35.7,
+              "fiber": 7.5
+            }
           ]
         },
         {
@@ -2169,7 +4369,15 @@
           "rating": "优秀",
           "comment": "把水果放到上午吃更护肠胃！柑橘果胶（可溶性纤维）润肠且助降 LDL，目前全天已累计 16.1g 纤维，午晚餐注意只再温和补 2~6g 即可。",
           "items": [
-            { "name": "爱媛 38 号果冻橙（去皮果肉）", "portion": "1个中等偏大（约190g果肉）", "calories": 90, "protein": 1.5, "fat": 0.4, "carbs": 21.9, "fiber": 3.4 }
+            {
+              "name": "爱媛 38 号果冻橙（去皮果肉）",
+              "portion": "1个中等偏大（约190g果肉）",
+              "calories": 90,
+              "protein": 1.5,
+              "fat": 0.4,
+              "carbs": 21.9,
+              "fiber": 3.4
+            }
           ]
         },
         {
@@ -2185,10 +4393,42 @@
           "rating": "优秀",
           "comment": "干净扎实的工作午餐！免酱免芝士直接省下约 150 kcal 隐形油脂，28.2g 蛋白 + 大片生菜，使全天累计脂肪仅 27.0g。咸牛肉略含钠，下午记得多喝纯温白水。",
           "items": [
-            { "name": "鸡枞菌恰巴塔面包胚", "portion": "1个（约110g，含微量菌菇及油）", "calories": 280, "protein": 8.8, "fat": 3.5, "carbs": 51.5, "fiber": 2.6 },
-            { "name": "黑椒咸牛肉片", "portion": "约55g熟重（腌制瘦牛肉片）", "calories": 95, "protein": 12.1, "fat": 4.4, "carbs": 1.2, "fiber": 0.0 },
-            { "name": "煎蛋（含煎油）", "portion": "1个整蛋（约52g+煎油约4g）", "calories": 108, "protein": 6.6, "fat": 8.9, "carbs": 0.4, "fiber": 0.0 },
-            { "name": "脆生菜叶", "portion": "约65g（厚铺）", "calories": 11, "protein": 0.7, "fat": 0.1, "carbs": 1.8, "fiber": 0.9 }
+            {
+              "name": "鸡枞菌恰巴塔面包胚",
+              "portion": "1个（约110g，含微量菌菇及油）",
+              "calories": 280,
+              "protein": 8.8,
+              "fat": 3.5,
+              "carbs": 51.5,
+              "fiber": 2.6
+            },
+            {
+              "name": "黑椒咸牛肉片",
+              "portion": "约55g熟重（腌制瘦牛肉片）",
+              "calories": 95,
+              "protein": 12.1,
+              "fat": 4.4,
+              "carbs": 1.2,
+              "fiber": 0.0
+            },
+            {
+              "name": "煎蛋（含煎油）",
+              "portion": "1个整蛋（约52g+煎油约4g）",
+              "calories": 108,
+              "protein": 6.6,
+              "fat": 8.9,
+              "carbs": 0.4,
+              "fiber": 0.0
+            },
+            {
+              "name": "脆生菜叶",
+              "portion": "约65g（厚铺）",
+              "calories": 11,
+              "protein": 0.7,
+              "fat": 0.1,
+              "carbs": 1.8,
+              "fiber": 0.9
+            }
           ]
         },
         {
@@ -2204,7 +4444,15 @@
           "rating": "优秀",
           "comment": "低卡饱腹解馋（仅 30 kcal）；使今日纤维达到 21.8g（踩在近期 18~22g 护肠上限），今晚无需再吃生冷蔬菜或水果，专心温热高蛋白餐即可。",
           "items": [
-            { "name": "生鲜胡萝卜", "portion": "80g（生吃）", "calories": 30, "protein": 0.7, "fat": 0.2, "carbs": 6.2, "fiber": 2.2 }
+            {
+              "name": "生鲜胡萝卜",
+              "portion": "80g（生吃）",
+              "calories": 30,
+              "protein": 0.7,
+              "fat": 0.2,
+              "carbs": 6.2,
+              "fiber": 2.2
+            }
           ]
         },
         {
@@ -2220,9 +4468,33 @@
           "rating": "优秀",
           "comment": "精准贴合护肠节奏的温热收官！无盐零调味平衡午餐咸牛肉的钠，2 片鸡胸补足 47.0g 蛋白，晚餐仅 2.8g 温和纤维（全天纤维均匀分散而不集中压在睡前），9g 橄榄油为优质单不饱和脂肪。",
           "items": [
-            { "name": "白羽鸡胸肉（生重）", "portion": "2片约200g（22cm锅标尺，无调料）", "calories": 216, "protein": 45.0, "fat": 4.0, "carbs": 0.0, "fiber": 0.0 },
-            { "name": "手工小红薯饼", "portion": "4块约110g（直径约5cm，红薯+淀粉+微量芝麻）", "calories": 165, "protein": 2.0, "fat": 1.5, "carbs": 35.8, "fiber": 2.8 },
-            { "name": "特级初榨橄榄油", "portion": "约9g（图1油圈估算8~11g）", "calories": 81, "protein": 0.0, "fat": 9.0, "carbs": 0.0, "fiber": 0.0 }
+            {
+              "name": "白羽鸡胸肉（生重）",
+              "portion": "2片约200g（22cm锅标尺，无调料）",
+              "calories": 216,
+              "protein": 45.0,
+              "fat": 4.0,
+              "carbs": 0.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "手工小红薯饼",
+              "portion": "4块约110g（直径约5cm，红薯+淀粉+微量芝麻）",
+              "calories": 165,
+              "protein": 2.0,
+              "fat": 1.5,
+              "carbs": 35.8,
+              "fiber": 2.8
+            },
+            {
+              "name": "特级初榨橄榄油",
+              "portion": "约9g（图1油圈估算8~11g）",
+              "calories": 81,
+              "protein": 0.0,
+              "fat": 9.0,
+              "carbs": 0.0,
+              "fiber": 0.0
+            }
           ]
         }
       ],
@@ -2263,11 +4535,51 @@
           "rating": "偏油注意",
           "comment": "蛋白（63.9g）与三文鱼 Omega-3 非常扎实，去 2 个蛋黄且全程无额外加油很克制；但 200g 三文鱼（26.8g脂肪）加咖啡烤包黄油酥皮（约12.5g脂肪）使单餐脂肪达 44.8g、热量 890 kcal，午晚餐务必走极低脂高纤维路线。",
           "items": [
-            { "name": "三文鱼（生重）", "portion": "200g（无油）", "calories": 404, "protein": 40.8, "fat": 26.8, "carbs": 0.0, "fiber": 0.0 },
-            { "name": "鸡蛋（去2个蛋黄）", "portion": "1整蛋+2蛋白（约120g，无油）", "calories": 105, "protein": 14.0, "fat": 5.0, "carbs": 0.9, "fiber": 0.0 },
-            { "name": "三色彩椒丝", "portion": "270g（无油北非蛋）", "calories": 76, "protein": 2.7, "fat": 0.5, "carbs": 15.1, "fiber": 4.9 },
-            { "name": "原味咖啡烤包", "portion": "1个（约80g，图示约9.5~10cm）", "calories": 305, "protein": 6.4, "fat": 12.5, "carbs": 41.8, "fiber": 1.2 },
-            { "name": "盐、黑胡椒", "portion": "少量", "calories": 0, "protein": 0.0, "fat": 0.0, "carbs": 0.0, "fiber": 0.0 }
+            {
+              "name": "三文鱼（生重）",
+              "portion": "200g（无油）",
+              "calories": 404,
+              "protein": 40.8,
+              "fat": 26.8,
+              "carbs": 0.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "鸡蛋（去2个蛋黄）",
+              "portion": "1整蛋+2蛋白（约120g，无油）",
+              "calories": 105,
+              "protein": 14.0,
+              "fat": 5.0,
+              "carbs": 0.9,
+              "fiber": 0.0
+            },
+            {
+              "name": "三色彩椒丝",
+              "portion": "270g（无油北非蛋）",
+              "calories": 76,
+              "protein": 2.7,
+              "fat": 0.5,
+              "carbs": 15.1,
+              "fiber": 4.9
+            },
+            {
+              "name": "原味咖啡烤包",
+              "portion": "1个（约80g，图示约9.5~10cm）",
+              "calories": 305,
+              "protein": 6.4,
+              "fat": 12.5,
+              "carbs": 41.8,
+              "fiber": 1.2
+            },
+            {
+              "name": "盐、黑胡椒",
+              "portion": "少量",
+              "calories": 0,
+              "protein": 0.0,
+              "fat": 0.0,
+              "carbs": 0.0,
+              "fiber": 0.0
+            }
           ]
         },
         {
@@ -2283,8 +4595,24 @@
           "rating": "优秀",
           "comment": "极低脂控油执行力满分！4 个去蛋黄卤蛋白 + 1 块白萝卜几乎零脂肪（仅 0.3g），不喝汤避开大量钠，成功将截至午餐的总脂肪锁在 45.1g。因午餐极轻，下午可安心补个水果，晚餐重点补足蛋白、膳食纤维与干净粗粮。",
           "items": [
-            { "name": "罗森关东煮卤蛋白（去蛋黄）", "portion": "4个（约136g，去全部蛋黄）", "calories": 69, "protein": 14.8, "fat": 0.2, "carbs": 2.0, "fiber": 0.0 },
-            { "name": "罗森关东煮白萝卜", "portion": "1块（约70g，不含汤）", "calories": 13, "protein": 0.5, "fat": 0.1, "carbs": 2.5, "fiber": 0.7 }
+            {
+              "name": "罗森关东煮卤蛋白（去蛋黄）",
+              "portion": "4个（约136g，去全部蛋黄）",
+              "calories": 69,
+              "protein": 14.8,
+              "fat": 0.2,
+              "carbs": 2.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "罗森关东煮白萝卜",
+              "portion": "1块（约70g，不含汤）",
+              "calories": 13,
+              "protein": 0.5,
+              "fat": 0.1,
+              "carbs": 2.5,
+              "fiber": 0.7
+            }
           ]
         },
         {
@@ -2300,9 +4628,33 @@
           "rating": "优秀",
           "comment": "黄金均衡晚餐！无油 85g 鸡胸 + 300g 西兰花 + 3 片盒马十重种籽酸种吐司，单餐仅 6.0g 脂肪却拿下 41.9g 蛋白与 15.3g 膳食纤维，直接把全天三大供能比完美修成 蛋白34% / 脂肪33% / 碳水33%！",
           "items": [
-            { "name": "白羽鸡胸肉（生重）", "portion": "1片约85g（850g/10片装，无油）", "calories": 92, "protein": 19.1, "fat": 1.7, "carbs": 0.0, "fiber": 0.0 },
-            { "name": "西兰花", "portion": "300g（实称，无油）", "calories": 108, "protein": 8.4, "fat": 1.2, "carbs": 19.8, "fiber": 7.8 },
-            { "name": "盒马十重种籽酸种吐司", "portion": "3片约115g（整袋230g/约6片，营养表折算）", "calories": 245, "protein": 14.4, "fat": 3.1, "carbs": 35.7, "fiber": 7.5 }
+            {
+              "name": "白羽鸡胸肉（生重）",
+              "portion": "1片约85g（850g/10片装，无油）",
+              "calories": 92,
+              "protein": 19.1,
+              "fat": 1.7,
+              "carbs": 0.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "西兰花",
+              "portion": "300g（实称，无油）",
+              "calories": 108,
+              "protein": 8.4,
+              "fat": 1.2,
+              "carbs": 19.8,
+              "fiber": 7.8
+            },
+            {
+              "name": "盒马十重种籽酸种吐司",
+              "portion": "3片约115g（整袋230g/约6片，营养表折算）",
+              "calories": 245,
+              "protein": 14.4,
+              "fat": 3.1,
+              "carbs": 35.7,
+              "fiber": 7.5
+            }
           ]
         },
         {
@@ -2318,7 +4670,15 @@
           "rating": "优秀",
           "comment": "完美收尾加餐！低 GI/低 GL（果肉纤维缓释糖分），富含维 C、柑橘果胶与钾离子排钠，直接把今日膳食纤维推至 25.5g 首次满格达标！",
           "items": [
-            { "name": "爱媛 38 号果冻橙（去皮果肉）", "portion": "1个中等偏大（约190g果肉）", "calories": 90, "protein": 1.5, "fat": 0.4, "carbs": 21.9, "fiber": 3.4 }
+            {
+              "name": "爱媛 38 号果冻橙（去皮果肉）",
+              "portion": "1个中等偏大（约190g果肉）",
+              "calories": 90,
+              "protein": 1.5,
+              "fat": 0.4,
+              "carbs": 21.9,
+              "fiber": 3.4
+            }
           ]
         }
       ],
@@ -2359,12 +4719,60 @@
           "rating": "优秀",
           "comment": "黄金比例满分早餐！蛋白 30.2% / 脂肪 25.4% / 碳水 44.4%，去除大部分蛋黄并精控橄榄油至约 6g，高蛋白（39g）+ 高膳食纤维（9.8g），对降 LDL 与保肌减脂极度友好。",
           "items": [
-            { "name": "盒马羽衣甘蓝膳食恰巴塔", "portion": "100g（1个，高纤维≥6g/100g）", "calories": 254, "protein": 9.0, "fat": 4.0, "carbs": 45.5, "fiber": 6.2 },
-            { "name": "白羽鸡胸肉（生重）", "portion": "1片约85g（850g/10片装）", "calories": 92, "protein": 19.1, "fat": 1.7, "carbs": 0.0, "fiber": 0.0 },
-            { "name": "三色彩椒丝", "portion": "200g", "calories": 56, "protein": 2.0, "fat": 0.4, "carbs": 11.2, "fiber": 3.6 },
-            { "name": "鸡蛋（去大部分蛋黄）", "portion": "2个（全蛋白+约25%残留蛋黄）", "calories": 61, "protein": 8.9, "fat": 2.5, "carbs": 0.6, "fiber": 0.0 },
-            { "name": "特级初榨橄榄油", "portion": "约6g（实际摄入5~8g）", "calories": 54, "protein": 0.0, "fat": 6.0, "carbs": 0.0, "fiber": 0.0 },
-            { "name": "盐、黑胡椒", "portion": "少量", "calories": 0, "protein": 0.0, "fat": 0.0, "carbs": 0.0, "fiber": 0.0 }
+            {
+              "name": "盒马羽衣甘蓝膳食恰巴塔",
+              "portion": "100g（1个，高纤维≥6g/100g）",
+              "calories": 254,
+              "protein": 9.0,
+              "fat": 4.0,
+              "carbs": 45.5,
+              "fiber": 6.2
+            },
+            {
+              "name": "白羽鸡胸肉（生重）",
+              "portion": "1片约85g（850g/10片装）",
+              "calories": 92,
+              "protein": 19.1,
+              "fat": 1.7,
+              "carbs": 0.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "三色彩椒丝",
+              "portion": "200g",
+              "calories": 56,
+              "protein": 2.0,
+              "fat": 0.4,
+              "carbs": 11.2,
+              "fiber": 3.6
+            },
+            {
+              "name": "鸡蛋（去大部分蛋黄）",
+              "portion": "2个（全蛋白+约25%残留蛋黄）",
+              "calories": 61,
+              "protein": 8.9,
+              "fat": 2.5,
+              "carbs": 0.6,
+              "fiber": 0.0
+            },
+            {
+              "name": "特级初榨橄榄油",
+              "portion": "约6g（实际摄入5~8g）",
+              "calories": 54,
+              "protein": 0.0,
+              "fat": 6.0,
+              "carbs": 0.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "盐、黑胡椒",
+              "portion": "少量",
+              "calories": 0,
+              "protein": 0.0,
+              "fat": 0.0,
+              "carbs": 0.0,
+              "fiber": 0.0
+            }
           ]
         },
         {
@@ -2380,7 +4788,15 @@
           "rating": "优秀",
           "comment": "几乎零热量！黑咖啡多酚与绿原酸对逆转脂肪肝非常友好；早餐后喝热美式比空腹冰美式更护胃，有效补水折算计入 500 ml，下午建议多喝白温水。",
           "items": [
-            { "name": "瑞幸标准美式（意式拼配）", "portion": "特大杯约553ml（热、无糖、无奶）", "calories": 9, "protein": 0.6, "fat": 0.1, "carbs": 1.5, "fiber": 0.0 }
+            {
+              "name": "瑞幸标准美式（意式拼配）",
+              "portion": "特大杯约553ml（热、无糖、无奶）",
+              "calories": 9,
+              "protein": 0.6,
+              "fat": 0.1,
+              "carbs": 1.5,
+              "fiber": 0.0
+            }
           ]
         },
         {
@@ -2396,9 +4812,33 @@
           "rating": "优秀",
           "comment": "快餐界减脂满分操作！相比 2 个标准板烧直接省下 ~367 kcal 与 22g 脂肪，保留 40g 优质蛋白且供能比极佳（蛋白39%/脂肪26%/碳水36%）。因腌渍鸡肉含钠偏高，下午记得补足白温水排钠。",
           "items": [
-            { "name": "去皮板烧鸡腿肉（2块）", "portion": "约145g熟重（无酱、去鸡皮）", "calories": 228, "protein": 33.5, "fat": 9.6, "carbs": 2.0, "fiber": 0.0 },
-            { "name": "长条玉米面汉堡胚（2片）", "portion": "4片只吃2片（约65g，相当于1套）", "calories": 172, "protein": 5.5, "fat": 2.2, "carbs": 32.5, "fiber": 1.5 },
-            { "name": "加倍球生菜丝", "portion": "2份双倍生菜（约90g）", "calories": 15, "protein": 1.0, "fat": 0.2, "carbs": 2.5, "fiber": 1.3 }
+            {
+              "name": "去皮板烧鸡腿肉（2块）",
+              "portion": "约145g熟重（无酱、去鸡皮）",
+              "calories": 228,
+              "protein": 33.5,
+              "fat": 9.6,
+              "carbs": 2.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "长条玉米面汉堡胚（2片）",
+              "portion": "4片只吃2片（约65g，相当于1套）",
+              "calories": 172,
+              "protein": 5.5,
+              "fat": 2.2,
+              "carbs": 32.5,
+              "fiber": 1.5
+            },
+            {
+              "name": "加倍球生菜丝",
+              "portion": "2份双倍生菜（约90g）",
+              "calories": 15,
+              "protein": 1.0,
+              "fat": 0.2,
+              "carbs": 2.5,
+              "fiber": 1.3
+            }
           ]
         },
         {
@@ -2414,7 +4854,15 @@
           "rating": "优秀",
           "comment": "清爽高质量水果加餐！富含维 C、柑橘果胶（助降 LDL）和钾离子（刚好帮助排出午餐腌渍鸡肉的钠），把今日膳食纤维推升至 16.0g。",
           "items": [
-            { "name": "爱媛 38 号果冻橙（去皮果肉）", "portion": "1个中等偏大（约190g果肉）", "calories": 90, "protein": 1.5, "fat": 0.4, "carbs": 21.9, "fiber": 3.4 }
+            {
+              "name": "爱媛 38 号果冻橙（去皮果肉）",
+              "portion": "1个中等偏大（约190g果肉）",
+              "calories": 90,
+              "protein": 1.5,
+              "fat": 0.4,
+              "carbs": 21.9,
+              "fiber": 3.4
+            }
           ]
         },
         {
@@ -2430,9 +4878,33 @@
           "rating": "优秀",
           "comment": "完美收官晚餐！单餐 59g 优质蛋白 + 7.8g 膳食纤维 + 橄榄油单不饱和脂肪，300g 西兰花富含萝卜硫素护肝抑菌，把全天营养直接拉至满分。",
           "items": [
-            { "name": "白羽鸡胸肉（生重）", "portion": "2片约225g（200~250g取中值）", "calories": 243, "protein": 50.6, "fat": 4.5, "carbs": 0.0, "fiber": 0.0 },
-            { "name": "西兰花", "portion": "300g（实称）", "calories": 108, "protein": 8.4, "fat": 1.2, "carbs": 19.8, "fiber": 7.8 },
-            { "name": "特级初榨橄榄油", "portion": "约6g（同今日早餐用量）", "calories": 54, "protein": 0.0, "fat": 6.0, "carbs": 0.0, "fiber": 0.0 }
+            {
+              "name": "白羽鸡胸肉（生重）",
+              "portion": "2片约225g（200~250g取中值）",
+              "calories": 243,
+              "protein": 50.6,
+              "fat": 4.5,
+              "carbs": 0.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "西兰花",
+              "portion": "300g（实称）",
+              "calories": 108,
+              "protein": 8.4,
+              "fat": 1.2,
+              "carbs": 19.8,
+              "fiber": 7.8
+            },
+            {
+              "name": "特级初榨橄榄油",
+              "portion": "约6g（同今日早餐用量）",
+              "calories": 54,
+              "protein": 0.0,
+              "fat": 6.0,
+              "carbs": 0.0,
+              "fiber": 0.0
+            }
           ]
         }
       ],
@@ -2473,13 +4945,69 @@
           "rating": "优秀",
           "comment": "营养密度极高！一顿吃到 13.4g 膳食纤维（超昨日全天）+ 100g 挪威三文鱼优质 Omega-3（护肝升 HDL），主菜全程无额外加油。因分量较足且脂肪 33.6g，午晚餐建议走清淡低脂高蛋白路线。",
           "items": [
-            { "name": "盒马羽衣甘蓝膳食恰巴塔", "portion": "100g（1个，高纤维≥6g/100g）", "calories": 254, "protein": 9.0, "fat": 4.0, "carbs": 45.5, "fiber": 6.2 },
-            { "name": "盒马挪威三文鱼切片", "portion": "100g生重（无油干煎）", "calories": 202, "protein": 20.4, "fat": 13.4, "carbs": 0.0, "fiber": 0.0 },
-            { "name": "鸡蛋（无油北非蛋）", "portion": "2个（约104g，无油）", "calories": 144, "protein": 13.1, "fat": 9.9, "carbs": 0.7, "fiber": 0.0 },
-            { "name": "三色彩椒丝（无油北非蛋）", "portion": "270g（净菜整盒）", "calories": 76, "protein": 2.7, "fat": 0.5, "carbs": 15.1, "fiber": 4.9 },
-            { "name": "无油干煎芹菜段", "portion": "约100g", "calories": 16, "protein": 0.8, "fat": 0.1, "carbs": 3.0, "fiber": 1.6 },
-            { "name": "油煎米豆腐与芹菜", "portion": "米豆腐约80g(6块)+芹菜25g+煎油5.5g", "calories": 109, "protein": 1.3, "fat": 5.7, "carbs": 13.1, "fiber": 0.7 },
-            { "name": "盐、黑胡椒", "portion": "少量", "calories": 0, "protein": 0.0, "fat": 0.0, "carbs": 0.0, "fiber": 0.0 }
+            {
+              "name": "盒马羽衣甘蓝膳食恰巴塔",
+              "portion": "100g（1个，高纤维≥6g/100g）",
+              "calories": 254,
+              "protein": 9.0,
+              "fat": 4.0,
+              "carbs": 45.5,
+              "fiber": 6.2
+            },
+            {
+              "name": "盒马挪威三文鱼切片",
+              "portion": "100g生重（无油干煎）",
+              "calories": 202,
+              "protein": 20.4,
+              "fat": 13.4,
+              "carbs": 0.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "鸡蛋（无油北非蛋）",
+              "portion": "2个（约104g，无油）",
+              "calories": 144,
+              "protein": 13.1,
+              "fat": 9.9,
+              "carbs": 0.7,
+              "fiber": 0.0
+            },
+            {
+              "name": "三色彩椒丝（无油北非蛋）",
+              "portion": "270g（净菜整盒）",
+              "calories": 76,
+              "protein": 2.7,
+              "fat": 0.5,
+              "carbs": 15.1,
+              "fiber": 4.9
+            },
+            {
+              "name": "无油干煎芹菜段",
+              "portion": "约100g",
+              "calories": 16,
+              "protein": 0.8,
+              "fat": 0.1,
+              "carbs": 3.0,
+              "fiber": 1.6
+            },
+            {
+              "name": "油煎米豆腐与芹菜",
+              "portion": "米豆腐约80g(6块)+芹菜25g+煎油5.5g",
+              "calories": 109,
+              "protein": 1.3,
+              "fat": 5.7,
+              "carbs": 13.1,
+              "fiber": 0.7
+            },
+            {
+              "name": "盐、黑胡椒",
+              "portion": "少量",
+              "calories": 0,
+              "protein": 0.0,
+              "fat": 0.0,
+              "carbs": 0.0,
+              "fiber": 0.0
+            }
           ]
         },
         {
@@ -2495,11 +5023,51 @@
           "rating": "良好",
           "comment": "总热量控制很棒（379 kcal），魔芋丝+海带+萝卜补足 5.1g 可溶性膳食纤维（降 LDL 友好）。但关东煮含钠偏高、牛肉丸与卤蛋贡献了 20.4g 脂肪，建议不喝汤底，下午多喝水排钠。",
           "items": [
-            { "name": "罗森牛肉丸（潮汕风味）", "portion": "2串共6颗（约115g）", "calories": 248, "protein": 17.8, "fat": 15.5, "carbs": 9.2, "fiber": 0.0 },
-            { "name": "白萝卜", "portion": "2串共2大块（约140g）", "calories": 25, "protein": 1.0, "fat": 0.1, "carbs": 5.0, "fiber": 1.4 },
-            { "name": "魔芋丝结", "portion": "2串共2结（约95g）", "calories": 11, "protein": 0.2, "fat": 0.0, "carbs": 2.7, "fiber": 2.1 },
-            { "name": "海带结", "portion": "2串共10个（约90g）", "calories": 20, "protein": 1.0, "fat": 0.2, "carbs": 3.6, "fiber": 1.6 },
-            { "name": "关东煮卤蛋", "portion": "1个（约52g）", "calories": 75, "protein": 6.6, "fat": 4.9, "carbs": 1.0, "fiber": 0.0 }
+            {
+              "name": "罗森牛肉丸（潮汕风味）",
+              "portion": "2串共6颗（约115g）",
+              "calories": 248,
+              "protein": 17.8,
+              "fat": 15.5,
+              "carbs": 9.2,
+              "fiber": 0.0
+            },
+            {
+              "name": "白萝卜",
+              "portion": "2串共2大块（约140g）",
+              "calories": 25,
+              "protein": 1.0,
+              "fat": 0.1,
+              "carbs": 5.0,
+              "fiber": 1.4
+            },
+            {
+              "name": "魔芋丝结",
+              "portion": "2串共2结（约95g）",
+              "calories": 11,
+              "protein": 0.2,
+              "fat": 0.0,
+              "carbs": 2.7,
+              "fiber": 2.1
+            },
+            {
+              "name": "海带结",
+              "portion": "2串共10个（约90g）",
+              "calories": 20,
+              "protein": 1.0,
+              "fat": 0.2,
+              "carbs": 3.6,
+              "fiber": 1.6
+            },
+            {
+              "name": "关东煮卤蛋",
+              "portion": "1个（约52g）",
+              "calories": 75,
+              "protein": 6.6,
+              "fat": 4.9,
+              "carbs": 1.0,
+              "fiber": 0.0
+            }
           ]
         },
         {
@@ -2515,8 +5083,24 @@
           "rating": "优秀",
           "comment": "教科书级低脂干净收尾！仅 2.6g 脂肪且零额外钠，225g 西兰花富含萝卜硫素（护肝降 LDL 且有益抑幽门螺旋杆菌），把全天膳食纤维直接推升至 24.4g。",
           "items": [
-            { "name": "白羽鸡胸肉（生重）", "portion": "1片约85g（850g/10片装，无油水煎）", "calories": 92, "protein": 19.1, "fat": 1.7, "carbs": 0.0, "fiber": 0.0 },
-            { "name": "西兰花", "portion": "约225g（13朵，无油水焖）", "calories": 81, "protein": 6.3, "fat": 0.9, "carbs": 14.9, "fiber": 5.9 }
+            {
+              "name": "白羽鸡胸肉（生重）",
+              "portion": "1片约85g（850g/10片装，无油水煎）",
+              "calories": 92,
+              "protein": 19.1,
+              "fat": 1.7,
+              "carbs": 0.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "西兰花",
+              "portion": "约225g（13朵，无油水焖）",
+              "calories": 81,
+              "protein": 6.3,
+              "fat": 0.9,
+              "carbs": 14.9,
+              "fiber": 5.9
+            }
           ]
         }
       ],
@@ -2557,12 +5141,60 @@
           "rating": "优秀",
           "comment": "高优质蛋白（52.3g）、无油无糖干净碳水、橄榄油优质脂肪，非常契合减脂保肌与改善血脂/脂肪肝方向。",
           "items": [
-            { "name": "盒马烘焙原味恰巴塔", "portion": "80g（无油无糖）", "calories": 196, "protein": 6.8, "fat": 1.0, "carbs": 40.0, "fiber": 2.0 },
-            { "name": "白羽鸡胸肉（生重）", "portion": "170g（850g/10片×2）", "calories": 184, "protein": 38.3, "fat": 3.4, "carbs": 0.0, "fiber": 0.0 },
-            { "name": "煎蛋（不含油）", "portion": "1个（约52g）", "calories": 72, "protein": 6.6, "fat": 4.9, "carbs": 0.4, "fiber": 0.0 },
-            { "name": "彩椒丝（青红黄）", "portion": "约60g", "calories": 17, "protein": 0.6, "fat": 0.1, "carbs": 3.4, "fiber": 1.1 },
-            { "name": "特级初榨橄榄油", "portion": "约10g（估算8~12g）", "calories": 90, "protein": 0.0, "fat": 10.0, "carbs": 0.0, "fiber": 0.0 },
-            { "name": "盐、黑胡椒", "portion": "少量", "calories": 0, "protein": 0.0, "fat": 0.0, "carbs": 0.0, "fiber": 0.0 }
+            {
+              "name": "盒马烘焙原味恰巴塔",
+              "portion": "80g（无油无糖）",
+              "calories": 196,
+              "protein": 6.8,
+              "fat": 1.0,
+              "carbs": 40.0,
+              "fiber": 2.0
+            },
+            {
+              "name": "白羽鸡胸肉（生重）",
+              "portion": "170g（850g/10片×2）",
+              "calories": 184,
+              "protein": 38.3,
+              "fat": 3.4,
+              "carbs": 0.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "煎蛋（不含油）",
+              "portion": "1个（约52g）",
+              "calories": 72,
+              "protein": 6.6,
+              "fat": 4.9,
+              "carbs": 0.4,
+              "fiber": 0.0
+            },
+            {
+              "name": "彩椒丝（青红黄）",
+              "portion": "约60g",
+              "calories": 17,
+              "protein": 0.6,
+              "fat": 0.1,
+              "carbs": 3.4,
+              "fiber": 1.1
+            },
+            {
+              "name": "特级初榨橄榄油",
+              "portion": "约10g（估算8~12g）",
+              "calories": 90,
+              "protein": 0.0,
+              "fat": 10.0,
+              "carbs": 0.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "盐、黑胡椒",
+              "portion": "少量",
+              "calories": 0,
+              "protein": 0.0,
+              "fat": 0.0,
+              "carbs": 0.0,
+              "fiber": 0.0
+            }
           ]
         },
         {
@@ -2578,15 +5210,87 @@
           "rating": "偏油注意",
           "comment": "蛋白质表现不错（牛肉+豆花 42.5g），但粉蒸肉红油和油炸花生/酥豆贡献了较高隐形油脂与钠，蔬菜和膳食纤维偏少。如勾芡汤未喝完可少算约 35 kcal。",
           "items": [
-            { "name": "薄发面咔饼皮", "portion": "约55g", "calories": 130, "protein": 4.4, "fat": 0.7, "carbs": 26.5, "fiber": 1.1 },
-            { "name": "咔饼内粉蒸牛肉（含米粉红油）", "portion": "约55g", "calories": 154, "protein": 10.5, "fat": 8.0, "carbs": 10.0, "fiber": 0.3 },
-            { "name": "咔饼香菜", "portion": "约10g", "calories": 2, "protein": 0.2, "fat": 0.0, "carbs": 0.4, "fiber": 0.3 },
-            { "name": "嫩豆腐脑（豆花）", "portion": "约160g", "calories": 71, "protein": 7.5, "fat": 3.0, "carbs": 3.5, "fiber": 0.5 },
-            { "name": "勾芡汤底（淀粉+少许红油）", "portion": "约160ml", "calories": 73, "protein": 0.1, "fat": 2.6, "carbs": 12.2, "fiber": 0.0 },
-            { "name": "粉蒸牛肉浇头（含米粉油脂）", "portion": "约75g", "calories": 190, "protein": 14.4, "fat": 8.7, "carbs": 13.5, "fiber": 0.4 },
-            { "name": "油炸花生米", "portion": "约15g（约24颗）", "calories": 92, "protein": 3.6, "fat": 7.4, "carbs": 2.7, "fiber": 1.1 },
-            { "name": "油炸酥黄豆/脆豆", "portion": "约5g（约14颗）", "calories": 23, "protein": 1.5, "fat": 1.2, "carbs": 1.6, "fiber": 0.5 },
-            { "name": "芹菜碎/葱花/香菜", "portion": "约20g", "calories": 4, "protein": 0.3, "fat": 0.0, "carbs": 0.8, "fiber": 0.4 }
+            {
+              "name": "薄发面咔饼皮",
+              "portion": "约55g",
+              "calories": 130,
+              "protein": 4.4,
+              "fat": 0.7,
+              "carbs": 26.5,
+              "fiber": 1.1
+            },
+            {
+              "name": "咔饼内粉蒸牛肉（含米粉红油）",
+              "portion": "约55g",
+              "calories": 154,
+              "protein": 10.5,
+              "fat": 8.0,
+              "carbs": 10.0,
+              "fiber": 0.3
+            },
+            {
+              "name": "咔饼香菜",
+              "portion": "约10g",
+              "calories": 2,
+              "protein": 0.2,
+              "fat": 0.0,
+              "carbs": 0.4,
+              "fiber": 0.3
+            },
+            {
+              "name": "嫩豆腐脑（豆花）",
+              "portion": "约160g",
+              "calories": 71,
+              "protein": 7.5,
+              "fat": 3.0,
+              "carbs": 3.5,
+              "fiber": 0.5
+            },
+            {
+              "name": "勾芡汤底（淀粉+少许红油）",
+              "portion": "约160ml",
+              "calories": 73,
+              "protein": 0.1,
+              "fat": 2.6,
+              "carbs": 12.2,
+              "fiber": 0.0
+            },
+            {
+              "name": "粉蒸牛肉浇头（含米粉油脂）",
+              "portion": "约75g",
+              "calories": 190,
+              "protein": 14.4,
+              "fat": 8.7,
+              "carbs": 13.5,
+              "fiber": 0.4
+            },
+            {
+              "name": "油炸花生米",
+              "portion": "约15g（约24颗）",
+              "calories": 92,
+              "protein": 3.6,
+              "fat": 7.4,
+              "carbs": 2.7,
+              "fiber": 1.1
+            },
+            {
+              "name": "油炸酥黄豆/脆豆",
+              "portion": "约5g（约14颗）",
+              "calories": 23,
+              "protein": 1.5,
+              "fat": 1.2,
+              "carbs": 1.6,
+              "fiber": 0.5
+            },
+            {
+              "name": "芹菜碎/葱花/香菜",
+              "portion": "约20g",
+              "calories": 4,
+              "protein": 0.3,
+              "fat": 0.0,
+              "carbs": 0.8,
+              "fiber": 0.4
+            }
           ]
         },
         {
@@ -2602,13 +5306,69 @@
           "rating": "优秀",
           "comment": "满分收尾餐！无沙拉酱直接省下 120～180 kcal 隐形油脂，高蛋白低脂，红腰豆与黑橄榄对降 LDL、护肝非常友好，完美平衡了午餐偏高的油脂。",
           "items": [
-            { "name": "咸味烤鸡肉条", "portion": "约90g熟重（无酱）", "calories": 158, "protein": 23.9, "fat": 5.9, "carbs": 2.3, "fiber": 0.0 },
-            { "name": "球生菜丝", "portion": "约90g", "calories": 15, "protein": 1.0, "fat": 0.2, "carbs": 2.5, "fiber": 1.3 },
-            { "name": "黄瓜片", "portion": "约50g", "calories": 9, "protein": 0.4, "fat": 0.1, "carbs": 1.6, "fiber": 0.4 },
-            { "name": "圣女果", "portion": "约35g（3颗）", "calories": 8, "protein": 0.3, "fat": 0.1, "carbs": 1.4, "fiber": 0.4 },
-            { "name": "熟红腰豆", "portion": "约25g（约18~20颗）", "calories": 33, "protein": 2.2, "fat": 0.1, "carbs": 5.7, "fiber": 1.6 },
-            { "name": "甜玉米粒", "portion": "约30g", "calories": 33, "protein": 1.0, "fat": 0.5, "carbs": 6.3, "fiber": 0.7 },
-            { "name": "黑橄榄", "portion": "约10g（3颗）", "calories": 13, "protein": 0.1, "fat": 1.1, "carbs": 0.6, "fiber": 0.3 }
+            {
+              "name": "咸味烤鸡肉条",
+              "portion": "约90g熟重（无酱）",
+              "calories": 158,
+              "protein": 23.9,
+              "fat": 5.9,
+              "carbs": 2.3,
+              "fiber": 0.0
+            },
+            {
+              "name": "球生菜丝",
+              "portion": "约90g",
+              "calories": 15,
+              "protein": 1.0,
+              "fat": 0.2,
+              "carbs": 2.5,
+              "fiber": 1.3
+            },
+            {
+              "name": "黄瓜片",
+              "portion": "约50g",
+              "calories": 9,
+              "protein": 0.4,
+              "fat": 0.1,
+              "carbs": 1.6,
+              "fiber": 0.4
+            },
+            {
+              "name": "圣女果",
+              "portion": "约35g（3颗）",
+              "calories": 8,
+              "protein": 0.3,
+              "fat": 0.1,
+              "carbs": 1.4,
+              "fiber": 0.4
+            },
+            {
+              "name": "熟红腰豆",
+              "portion": "约25g（约18~20颗）",
+              "calories": 33,
+              "protein": 2.2,
+              "fat": 0.1,
+              "carbs": 5.7,
+              "fiber": 1.6
+            },
+            {
+              "name": "甜玉米粒",
+              "portion": "约30g",
+              "calories": 33,
+              "protein": 1.0,
+              "fat": 0.5,
+              "carbs": 6.3,
+              "fiber": 0.7
+            },
+            {
+              "name": "黑橄榄",
+              "portion": "约10g（3颗）",
+              "calories": 13,
+              "protein": 0.1,
+              "fat": 1.1,
+              "carbs": 0.6,
+              "fiber": 0.3
+            }
           ]
         }
       ],
@@ -2731,25 +5491,103 @@
       }
     ],
     "normalHighlights": [
-      { "name": "血压", "value": "110 / 73 mmHg", "note": "理想水平（母患高血压，继续保持）" },
-      { "name": "空腹血糖", "value": "4.9 mmol/L", "note": "参考 3.90–6.10" },
-      { "name": "糖化血红蛋白", "value": "5.4 %", "note": "近 3 个月平均血糖优秀" },
-      { "name": "肝功能酶谱", "value": "ALT 15 · AST 16 · GGT 17", "note": "全部处于理想低值" },
-      { "name": "肝脏硬度 (E)", "value": "6.6 kPa", "note": "无肝纤维化，脂肪肝完全可逆" },
-      { "name": "肾功能 eGFR", "value": "105.4", "note": "肌酐 83.1 μmol/L 正常" },
-      { "name": "血尿酸", "value": "340 μmol/L", "note": "参考 202–417，正常" },
-      { "name": "甘油三酯", "value": "1.18 mmol/L", "note": "参考 0.29–1.70，正常" },
-      { "name": "血管弹性 & 脑血流", "value": "baPWV / ABI / TCD 正常", "note": "无创动脉硬化检查全部正常" },
-      { "name": "甲状腺功能七项", "value": "TSH 1.98 · 抗体阴性", "note": "分泌功能完全正常" },
-      { "name": "同型半胱氨酸", "value": "10.6 μmol/L", "note": "参考 <15.0，正常" },
-      { "name": "常规肿瘤标志物", "value": "AFP / CEA / CA19-9 等全阴", "note": "全部正常" }
+      {
+        "name": "血压",
+        "value": "110 / 73 mmHg",
+        "note": "理想水平（母患高血压，继续保持）"
+      },
+      {
+        "name": "空腹血糖",
+        "value": "4.9 mmol/L",
+        "note": "参考 3.90–6.10"
+      },
+      {
+        "name": "糖化血红蛋白",
+        "value": "5.4 %",
+        "note": "近 3 个月平均血糖优秀"
+      },
+      {
+        "name": "肝功能酶谱",
+        "value": "ALT 15 · AST 16 · GGT 17",
+        "note": "全部处于理想低值"
+      },
+      {
+        "name": "肝脏硬度 (E)",
+        "value": "6.6 kPa",
+        "note": "无肝纤维化，脂肪肝完全可逆"
+      },
+      {
+        "name": "肾功能 eGFR",
+        "value": "105.4",
+        "note": "肌酐 83.1 μmol/L 正常"
+      },
+      {
+        "name": "血尿酸",
+        "value": "340 μmol/L",
+        "note": "参考 202–417，正常"
+      },
+      {
+        "name": "甘油三酯",
+        "value": "1.18 mmol/L",
+        "note": "参考 0.29–1.70，正常"
+      },
+      {
+        "name": "血管弹性 & 脑血流",
+        "value": "baPWV / ABI / TCD 正常",
+        "note": "无创动脉硬化检查全部正常"
+      },
+      {
+        "name": "甲状腺功能七项",
+        "value": "TSH 1.98 · 抗体阴性",
+        "note": "分泌功能完全正常"
+      },
+      {
+        "name": "同型半胱氨酸",
+        "value": "10.6 μmol/L",
+        "note": "参考 <15.0，正常"
+      },
+      {
+        "name": "常规肿瘤标志物",
+        "value": "AFP / CEA / CA19-9 等全阴",
+        "note": "全部正常"
+      }
     ],
     "followUpChecklist": [
-      { "id": "hp-treat", "priority": "high", "due": "近期优先", "title": "消化内科就诊：根除幽门螺旋杆菌（14天规范方案）", "done": false },
-      { "id": "hp-recheck", "priority": "high", "due": "停药满 1 个月", "title": "复查 13C 尿素呼气试验，确认 HP 转阴", "done": false },
-      { "id": "lipid-liver", "priority": "medium", "due": "2027-01（体检半年）", "title": "复查血脂四项 + 肝功 + 肝脏脂肪变定量/彩超", "done": false },
-      { "id": "phos-vitd", "priority": "low", "due": "下次抽血顺带", "title": "复查血清无机磷（建议同时测 25-羟维生素 D）", "done": false },
-      { "id": "annual-us", "priority": "low", "due": "2027-06（年度体检）", "title": "年度复查甲状腺彩超、肝胆彩超、前列腺 PSA 与体成分", "done": false }
+      {
+        "id": "hp-treat",
+        "priority": "high",
+        "due": "近期优先",
+        "title": "消化内科就诊：根除幽门螺旋杆菌（14天规范方案）",
+        "done": false
+      },
+      {
+        "id": "hp-recheck",
+        "priority": "high",
+        "due": "停药满 1 个月",
+        "title": "复查 13C 尿素呼气试验，确认 HP 转阴",
+        "done": false
+      },
+      {
+        "id": "lipid-liver",
+        "priority": "medium",
+        "due": "2027-01（体检半年）",
+        "title": "复查血脂四项 + 肝功 + 肝脏脂肪变定量/彩超",
+        "done": false
+      },
+      {
+        "id": "phos-vitd",
+        "priority": "low",
+        "due": "下次抽血顺带",
+        "title": "复查血清无机磷（建议同时测 25-羟维生素 D）",
+        "done": false
+      },
+      {
+        "id": "annual-us",
+        "priority": "low",
+        "due": "2027-06（年度体检）",
+        "title": "年度复查甲状腺彩超、肝胆彩超、前列腺 PSA 与体成分",
+        "done": false
+      }
     ],
     "nonDietRecommendations": [
       {
@@ -2790,5 +5628,30 @@
     "connected": false,
     "lastSyncAt": null,
     "note": "完成 macOS 自动同步授权并配置 iPhone 导出后，步数、静息/活动消耗与睡眠数据将自动汇总显示于此。"
+  },
+  "wearable": {
+    "provider": "google_health",
+    "deviceName": "Fitbit Google Air",
+    "connected": true,
+    "lastSyncAt": "2026-12-23 23:07",
+    "note": "已通过 Google Health API v4 接入 Fitbit Google Air，自动汇总步数、活动消耗、心率、HRV 与睡眠分期。",
+    "dailyLogs": [
+      {
+        "date": "2026-12-23",
+        "steps": 149,
+        "distanceKm": 0.11,
+        "totalCalories": 950,
+        "activeCalories": 37,
+        "activeZoneMinutes": 1,
+        "activeZoneBreakdown": {
+          "fatBurn": 1,
+          "cardio": 0,
+          "peak": 0
+        },
+        "heartRateAvg": 84,
+        "heartRateMin": 63,
+        "heartRateMax": 164
+      }
+    ]
   }
 }

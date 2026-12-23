@@ -21,6 +21,8 @@
   let currentDate = null;
   let currentFilter = "all";
   let trendChartMode = "all";
+  let wearableTrendMetric = "steps";
+  let selectedWearableDate = null;
   let userGoals = null;
   let savedChecks = {};
   let waterPresets = DEFAULT_WATER_PRESETS.map((p) => ({ ...p }));
@@ -1860,16 +1862,419 @@
       )
       .join("");
 
+    const w = healthData.wearable;
     const ah = healthData.appleHealth;
-    $("#apple-health-card").innerHTML = `
-      <div>
-        <h2 style="margin-bottom:4px;">Apple Health 自动同步通道</h2>
-        <p class="section-desc" style="margin:0;">${ah.note}</p>
-      </div>
-      <span class="pill-tag ${ah.connected ? "ok" : "muted"}">
-        ${ah.connected ? `已连接 · ${ah.lastSyncAt}` : "待接入 iPhone 自动导出"}
-      </span>
+    if (w) {
+      const wDays = Array.isArray(w.dailyLogs) ? w.dailyLogs.length : 0;
+      $("#apple-health-card").innerHTML = `
+        <div>
+          <h2 style="margin-bottom:4px;">${w.deviceName || "Fitbit Google Air"} · Google Health API 同步通道</h2>
+          <p class="section-desc" style="margin:0;">${w.note || "通过 Google Health API v4 同步穿戴设备的步数、消耗、心率、HRV 与睡眠数据。"}</p>
+        </div>
+        <span class="pill-tag ${w.connected ? "ok" : "muted"}">
+          ${w.connected ? `已连接 · ${wDays} 天 · ${w.lastSyncAt || ""}` : "待完成首次 OAuth 授权同步"}
+        </span>
+      `;
+    } else if (ah) {
+      $("#apple-health-card").innerHTML = `
+        <div>
+          <h2 style="margin-bottom:4px;">Apple Health 自动同步通道</h2>
+          <p class="section-desc" style="margin:0;">${ah.note}</p>
+        </div>
+        <span class="pill-tag ${ah.connected ? "ok" : "muted"}">
+          ${ah.connected ? `已连接 · ${ah.lastSyncAt}` : "待接入 iPhone 自动导出"}
+        </span>
+      `;
+    }
+  }
+
+  // ==================== WEARABLE DASHBOARD (FITBIT GOOGLE AIR) ====================
+  function formatMinutesHm(min) {
+    if (min == null || Number.isNaN(Number(min))) return "--";
+    const total = Math.max(0, Math.round(Number(min)));
+    const h = Math.floor(total / 60);
+    const m = total % 60;
+    return h > 0 ? `${h}h ${String(m).padStart(2, "0")}m` : `${m}m`;
+  }
+
+  function getWearableLogs() {
+    const logs = healthData?.wearable?.dailyLogs;
+    if (!Array.isArray(logs)) return [];
+    return logs.filter((d) => d && d.date);
+  }
+
+  function getWearableDayByDate(dateStr) {
+    if (!dateStr) return null;
+    return getWearableLogs().find((d) => d.date === dateStr) || null;
+  }
+
+  function renderWearableDietBridge(dayLog, totals, targets) {
+    const el = $("#wearable-diet-bridge");
+    if (!el) return;
+    const wDay = getWearableDayByDate(dayLog?.date);
+    if (!wDay) {
+      el.classList.add("hidden");
+      el.innerHTML = "";
+      return;
+    }
+
+    const chips = [];
+    if (wDay.steps != null) {
+      chips.push(`<span class="wearable-bridge-chip">步数 <strong>${Number(wDay.steps).toLocaleString()}</strong></span>`);
+    }
+    if (wDay.totalCalories != null) {
+      const kcalBurned = Math.round(Number(wDay.totalCalories));
+      if (kcalBurned >= 1200) {
+        const realDeficit = Math.round(kcalBurned - totals.calories);
+        const defLabel = realDeficit >= 0 ? `缺口 ${realDeficit} kcal` : `盈余 ${Math.abs(realDeficit)} kcal`;
+        chips.push(
+          `<span class="wearable-bridge-chip">手环消耗 <strong>${kcalBurned} kcal</strong>（实测${defLabel}，目标缺口 ${targets.paceDeficit}）</span>`
+        );
+      } else {
+        chips.push(
+          `<span class="wearable-bridge-chip">手环累计消耗 <strong>${kcalBurned} kcal</strong>${wDay.activeCalories != null ? `（活动 ${wDay.activeCalories} kcal）` : ""}</span>`
+        );
+      }
+    }
+    if (wDay.sleep?.asleepMin != null) {
+      chips.push(`<span class="wearable-bridge-chip">睡眠 <strong>${formatMinutesHm(wDay.sleep.asleepMin)}</strong></span>`);
+    }
+    if (wDay.restingHeartRate != null) {
+      chips.push(`<span class="wearable-bridge-chip">静息心率 <strong>${wDay.restingHeartRate} bpm</strong></span>`);
+    }
+
+    if (!chips.length) {
+      el.classList.add("hidden");
+      el.innerHTML = "";
+      return;
+    }
+
+    el.classList.remove("hidden");
+    el.innerHTML = `
+      <span class="wearable-bridge-title">⌚ ${healthData?.wearable?.deviceName || "Fitbit Google Air"} 当日实测</span>
+      <div class="wearable-bridge-chips">${chips.join("")}</div>
     `;
+  }
+
+  function renderWearableTrendChart(logs) {
+    const box = $("#wearable-trend-chart");
+    const noteEl = $("#wearable-trend-note");
+    if (!box) return;
+
+    const recent = [...logs].slice(0, 14).reverse();
+    const metricDefs = {
+      steps: {
+        label: "步数",
+        unit: "步",
+        color: "#26734d",
+        refVal: 10000,
+        refLabel: "目标 10,000",
+        extract: (d) => (d.steps != null ? Number(d.steps) : null),
+        fmt: (v) => (v >= 1000 ? `${(v / 1000).toFixed(1)}k` : String(Math.round(v))),
+      },
+      sleep: {
+        label: "睡眠时长",
+        unit: "h",
+        color: "#2864a8",
+        refVal: 7.5,
+        refLabel: "建议 7.5h",
+        extract: (d) => (d.sleep?.asleepMin != null ? round1(d.sleep.asleepMin / 60) : null),
+        fmt: (v) => `${v.toFixed(1)}h`,
+      },
+      rhr: {
+        label: "静息心率",
+        unit: "bpm",
+        color: "#b85d3b",
+        refVal: null,
+        refLabel: "",
+        extract: (d) => (d.restingHeartRate != null ? Number(d.restingHeartRate) : null),
+        fmt: (v) => `${Math.round(v)}`,
+      },
+      hrv: {
+        label: "HRV",
+        unit: "ms",
+        color: "#7c58a6",
+        refVal: null,
+        refLabel: "",
+        extract: (d) => (d.hrvMs != null ? Number(d.hrvMs) : null),
+        fmt: (v) => `${round1(v)}`,
+      },
+      calories: {
+        label: "实测总消耗",
+        unit: "kcal",
+        color: "#d97706",
+        refVal: null,
+        refLabel: "",
+        extract: (d) => (d.totalCalories != null ? Number(d.totalCalories) : null),
+        fmt: (v) => `${Math.round(v)}`,
+      },
+    };
+
+    const def = metricDefs[wearableTrendMetric] || metricDefs.steps;
+    const pts = recent
+      .map((d, idx) => ({ idx, date: d.date, val: def.extract(d) }))
+      .filter((p) => p.val != null && !Number.isNaN(p.val));
+
+    if (!pts.length) {
+      box.innerHTML = `<div class="muted small-text" style="padding:26px 8px;text-align:center;">暂无「${def.label}」历史数据（手环连续佩戴并睡完第一晚后将自动生成趋势）</div>`;
+      if (noteEl) noteEl.textContent = `最近 ${recent.length} 天中暂无 ${def.label} 记录`;
+      return;
+    }
+
+    const vals = pts.map((p) => p.val);
+    const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+    if (noteEl) {
+      noteEl.textContent = `近 ${pts.length} 天${def.label}均值：${def.fmt(avg)} ${def.unit === "h" ? "" : def.unit}`;
+    }
+
+    const W = 680;
+    const H = 190;
+    const padL = 44;
+    const padR = 24;
+    const padT = 22;
+    const padB = 30;
+    const innerW = W - padL - padR;
+    const innerH = H - padT - padB;
+
+    let minV = Math.min(...vals);
+    let maxV = Math.max(...vals);
+    if (def.refVal != null) {
+      minV = Math.min(minV, def.refVal);
+      maxV = Math.max(maxV, def.refVal);
+    }
+    if (wearableTrendMetric === "steps" || wearableTrendMetric === "calories") minV = Math.min(minV, 0);
+    const span = maxV - minV || Math.max(1, maxV * 0.2);
+    const yMin = Math.max(0, minV - span * 0.12);
+    const yMax = maxV + span * 0.16;
+
+    const xOf = (i) =>
+      recent.length <= 1 ? padL + innerW / 2 : padL + (i / (recent.length - 1)) * innerW;
+    const yOf = (v) => padT + innerH - ((v - yMin) / (yMax - yMin)) * innerH;
+
+    const gridLevels = 3;
+    let gridSvg = "";
+    for (let g = 0; g <= gridLevels; g++) {
+      const gv = yMin + ((yMax - yMin) * g) / gridLevels;
+      const gy = yOf(gv).toFixed(1);
+      gridSvg += `
+        <line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" stroke="#ece6da" stroke-width="1" />
+        <text x="${padL - 6}" y="${(Number(gy) + 3.5).toFixed(1)}" text-anchor="end" fill="#8b857b" font-size="10">${def.fmt(gv)}</text>
+      `;
+    }
+
+    const refSvg =
+      def.refVal != null
+        ? (() => {
+            const ry = yOf(def.refVal).toFixed(1);
+            return `
+              <line x1="${padL}" y1="${ry}" x2="${W - padR}" y2="${ry}" stroke="#b85d3b" stroke-width="1.3" stroke-dasharray="4 4" />
+              <text x="${W - padR}" y="${(Number(ry) - 4).toFixed(1)}" text-anchor="end" fill="#b85d3b" font-size="10" font-weight="700">${def.refLabel}</text>
+            `;
+          })()
+        : "";
+
+    const xAxisSvg = recent
+      .map((d, i) => {
+        if (recent.length > 8 && i % 2 === 1 && i !== recent.length - 1) return "";
+        return `<text x="${xOf(i).toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="#8b857b" font-size="10">${d.date.slice(5)}</text>`;
+      })
+      .join("");
+
+    const linePts = pts.map((p) => `${xOf(p.idx).toFixed(1)},${yOf(p.val).toFixed(1)}`).join(" ");
+    const dotsSvg = pts
+      .map((p) => {
+        const cx = xOf(p.idx).toFixed(1);
+        const cy = yOf(p.val).toFixed(1);
+        return `
+          <circle cx="${cx}" cy="${cy}" r="4.5" fill="#ffffff" stroke="${def.color}" stroke-width="2.5">
+            <title>${p.date} · ${def.label}：${def.fmt(p.val)} ${def.unit === "h" ? "" : def.unit}</title>
+          </circle>
+          <text x="${cx}" y="${(Number(cy) - 8).toFixed(1)}" text-anchor="middle" fill="#1e2320" font-size="10" font-weight="700">${def.fmt(p.val)}</text>
+        `;
+      })
+      .join("");
+
+    box.innerHTML = `
+      <svg viewBox="0 0 ${W} ${H}" width="100%" height="auto" role="img" aria-label="手环${def.label}趋势图">
+        ${gridSvg}
+        ${refSvg}
+        ${xAxisSvg}
+        ${pts.length >= 2 ? `<polyline fill="none" stroke="${def.color}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="${linePts}" />` : ""}
+        ${dotsSvg}
+      </svg>
+    `;
+  }
+
+  function renderWearableSection() {
+    const section = $("#wearable-section");
+    if (!section) return;
+    const w = healthData?.wearable || {
+      deviceName: "Fitbit Google Air",
+      connected: false,
+      lastSyncAt: null,
+      dailyLogs: [],
+    };
+    const logs = getWearableLogs();
+
+    const nameEl = $("#wearable-device-name");
+    if (nameEl) nameEl.textContent = w.deviceName || "Fitbit Google Air";
+
+    const pillEl = $("#wearable-sync-pill");
+    if (pillEl) {
+      pillEl.className = `pill-tag ${w.connected ? "ok" : "muted"}`;
+      pillEl.textContent = w.connected
+        ? `已同步 · ${w.lastSyncAt || "最新"}`
+        : "待首次 OAuth 同步";
+    }
+
+    const emptyEl = $("#wearable-empty-state");
+    const contentEl = $("#wearable-content");
+    const dateWrap = $("#wearable-date-wrap");
+    const dateSel = $("#wearable-date-select");
+
+    if (!logs.length) {
+      if (dateWrap) dateWrap.classList.add("hidden");
+      if (contentEl) contentEl.classList.add("hidden");
+      if (emptyEl) {
+        emptyEl.classList.remove("hidden");
+        emptyEl.innerHTML = w.connected
+          ? `<strong>Google Health API 已连接</strong>，但当前尚未拉取到完整指标记录。刚佩戴手环时，步数会在活动后同步；<strong>静息心率、HRV 与睡眠分期</strong>需要完整佩戴睡完第一晚后才会生成。随时可在本机运行 <code>python3 scripts/sync_google_health.py --publish</code> 刷新。`
+          : `<strong>Fitbit Google Air 接入脚本已就绪</strong>。完成 Google Cloud OAuth 凭据保存后，在本机终端运行 <code>python3 scripts/sync_google_health.py --auth --publish</code> 即可把步数、实测热量消耗、睡眠分期、静息心率与 HRV 同步到这里。`;
+      }
+      return;
+    }
+
+    if (emptyEl) emptyEl.classList.add("hidden");
+    if (contentEl) contentEl.classList.remove("hidden");
+    if (dateWrap && dateSel) {
+      dateWrap.classList.remove("hidden");
+      dateSel.innerHTML = logs
+        .map((d) => `<option value="${d.date}">${d.date}（${getWeekdayZh(d.date)}）</option>`)
+        .join("");
+      if (!selectedWearableDate || !logs.some((d) => d.date === selectedWearableDate)) {
+        selectedWearableDate = logs[0].date;
+      }
+      dateSel.value = selectedWearableDate;
+      dateSel.onchange = (e) => {
+        selectedWearableDate = e.target.value;
+        renderWearableSection();
+      };
+    }
+
+    const day = logs.find((d) => d.date === selectedWearableDate) || logs[0];
+    const stepPct = day.steps != null ? clamp(Math.round((day.steps / 10000) * 100), 0, 100) : 0;
+
+    // Sleep stage segments
+    const sl = day.sleep || null;
+    const totalStages = sl
+      ? (sl.deepMin || 0) + (sl.remMin || 0) + (sl.lightMin || 0) + (sl.awakeMin || 0)
+      : 0;
+    const sleepBarHtml =
+      sl && totalStages > 0
+        ? `<div class="sleep-stage-bar" title="深睡 ${sl.deepMin || 0}m · REM ${sl.remMin || 0}m · 浅睡 ${sl.lightMin || 0}m · 清醒 ${sl.awakeMin || 0}m">
+            <span class="sleep-seg-deep" style="width:${((sl.deepMin || 0) / totalStages) * 100}%"></span>
+            <span class="sleep-seg-rem" style="width:${((sl.remMin || 0) / totalStages) * 100}%"></span>
+            <span class="sleep-seg-light" style="width:${((sl.lightMin || 0) / totalStages) * 100}%"></span>
+            <span class="sleep-seg-awake" style="width:${((sl.awakeMin || 0) / totalStages) * 100}%"></span>
+          </div>`
+        : "";
+
+    const azm = day.activeZoneBreakdown;
+    const azmSub =
+      day.activeZoneMinutes != null
+        ? `活动区间 ${day.activeZoneMinutes} min${azm ? `（燃脂 ${azm.fatBurn} · 有氧 ${azm.cardio} · 峰值 ${azm.peak}）` : ""}`
+        : day.activeCalories != null
+          ? `其中活动消耗 ${day.activeCalories} kcal`
+          : "含基础代谢与日常活动";
+
+    const hrRangeSub =
+      day.heartRateAvg != null
+        ? `全天均值 ${day.heartRateAvg} bpm${day.heartRateMin != null && day.heartRateMax != null ? ` · 区间 ${day.heartRateMin}–${day.heartRateMax}` : ""}`
+        : "连续佩戴后自动汇总全天心率区间";
+
+    const cards = [
+      {
+        title: "今日步数",
+        badge: `${stepPct}%`,
+        val: day.steps != null ? Number(day.steps).toLocaleString() : "--",
+        unit: day.steps != null ? "步" : "",
+        sub: day.distanceKm != null ? `行走距离 ${day.distanceKm} km · 目标 10,000 步` : "每日建议目标 10,000 步",
+        extra: `<div class="wearable-bar-track"><div class="wearable-bar-fill" style="width:${stepPct}%"></div></div>`,
+      },
+      {
+        title: "实测总消耗",
+        badge: day.activeCalories != null ? `活动 ${day.activeCalories}` : "TDEE 实测",
+        val: day.totalCalories != null ? Math.round(day.totalCalories).toLocaleString() : "--",
+        unit: day.totalCalories != null ? "kcal" : "",
+        sub: azmSub,
+        extra: "",
+      },
+      {
+        title: "睡眠时长",
+        badge: sl?.efficiencyPct != null ? `效率 ${sl.efficiencyPct}%` : "睡眠分期",
+        val: sl ? formatMinutesHm(sl.asleepMin) : "--",
+        unit: "",
+        sub: sl
+          ? `${sl.startTime || "--"} → ${sl.endTime || "--"} · 深睡 ${sl.deepMin ?? "--"}m · REM ${sl.remMin ?? "--"}m`
+          : "睡完当晚并同步后显示",
+        extra: sleepBarHtml,
+      },
+      {
+        title: "静息心率",
+        badge: "RHR",
+        val: day.restingHeartRate != null ? String(day.restingHeartRate) : "--",
+        unit: day.restingHeartRate != null ? "bpm" : "",
+        sub: hrRangeSub,
+        extra: "",
+      },
+      {
+        title: "心率变异性",
+        badge: "HRV",
+        val: day.hrvMs != null ? String(round1(day.hrvMs)) : "--",
+        unit: day.hrvMs != null ? "ms" : "",
+        sub: day.hrvDeepMs != null ? `深睡 RMSSD ${round1(day.hrvDeepMs)} ms · 评估恢复状态` : "夜间 RMSSD 恢复指标",
+        extra: "",
+      },
+      {
+        title: "夜间血氧 / 呼吸",
+        badge: "SpO2",
+        val: day.spo2Pct != null ? `${day.spo2Pct}%` : "--",
+        unit: "",
+        sub:
+          day.respiratoryRate != null
+            ? `夜间平均呼吸率 ${day.respiratoryRate} 次/分`
+            : "佩戴过夜后自动测算夜间血氧与呼吸率",
+        extra: "",
+      },
+    ];
+
+    $("#wearable-kpi-grid").innerHTML = cards
+      .map(
+        (c) => `
+        <div class="wearable-tile">
+          <div class="wearable-tile-head">
+            <span>${c.title}</span>
+            <span class="pill-tag muted" style="font-size:0.7rem;padding:1px 7px;">${c.badge}</span>
+          </div>
+          <div class="wearable-tile-val">${c.val}<span class="wearable-tile-unit">${c.unit}</span></div>
+          ${c.extra}
+          <div class="wearable-tile-sub">${c.sub}</div>
+        </div>
+      `
+      )
+      .join("");
+
+    renderWearableTrendChart(logs);
+  }
+
+  function bindWearableControls() {
+    $$("#wearable-trend-pills .filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        wearableTrendMetric = btn.getAttribute("data-wearable-metric") || "steps";
+        $$("#wearable-trend-pills .filter-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        renderWearableTrendChart(getWearableLogs());
+      });
+    });
   }
 
   function renderAbnormalList() {
@@ -2125,10 +2530,12 @@
 
     renderGoalSummary(targets);
     renderAchievement(dayLog, totals, targets);
+    renderWearableDietBridge(dayLog, totals, targets);
     renderDietAdvice(dayLog, totals, targets);
     renderMeals(dayLog);
     renderCalorieCalendar(targets);
     renderWeightTrendChart();
+    renderWearableSection();
   }
 
   // ==================== PHOTO COMPRESSION & GEMINI VISION ====================
@@ -3202,6 +3609,7 @@
     bindNavigation();
     bindFilters();
     bindTrendModeControls();
+    bindWearableControls();
     bindGoalControls();
     bindCalendarControls();
     bindCloudSettings();

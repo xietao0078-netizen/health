@@ -141,8 +141,55 @@ def validate() -> list[str]:
                         f"{mtag} ({meal.get('title')}) {macro} 小计不符：记录={m_val} vs items求和={round(item_sum, 2)}"
                     )
 
+    # 3. wearable 可选模块校验（Fitbit Google Air / Google Health API）
+    wearable = data.get("wearable")
+    if wearable is not None:
+        if not isinstance(wearable, dict):
+            errors.append("wearable 必须是对象")
+        else:
+            w_logs = wearable.get("dailyLogs", [])
+            if not isinstance(w_logs, list):
+                errors.append("wearable.dailyLogs 必须是列表")
+            else:
+                w_seen = set()
+                w_num_fields = (
+                    "steps",
+                    "distanceKm",
+                    "totalCalories",
+                    "activeCalories",
+                    "activeZoneMinutes",
+                    "restingHeartRate",
+                    "heartRateAvg",
+                    "heartRateMin",
+                    "heartRateMax",
+                    "hrvMs",
+                    "hrvDeepMs",
+                    "spo2Pct",
+                    "respiratoryRate",
+                )
+                for w_idx, wday in enumerate(w_logs):
+                    if not isinstance(wday, dict):
+                        errors.append(f"wearable.dailyLogs[{w_idx}] 不是对象")
+                        continue
+                    wdate = wday.get("date", "")
+                    wtag = f"[wearable:{wdate or f'#{w_idx}'}]"
+                    if not isinstance(wdate, str) or not DATE_RE.match(wdate):
+                        errors.append(f"{wtag} date 格式错误：{wdate!r}")
+                    elif wdate in w_seen:
+                        errors.append(f"{wtag} 存在重复日期记录")
+                    else:
+                        w_seen.add(wdate)
+                    for nf in w_num_fields:
+                        nv = wday.get(nf)
+                        if nv is not None and (not isinstance(nv, (int, float)) or isinstance(nv, bool) or nv < 0):
+                            errors.append(f"{wtag} {nf} 必须为非负数字：{nv!r}")
+                    sl = wday.get("sleep")
+                    if sl is not None and not isinstance(sl, dict):
+                        errors.append(f"{wtag} sleep 必须是对象")
+
     if not errors:
-        print(f"✅ 数据强校验通过：共校验 {len(diet_logs)} 天、{total_meals} 餐，字段与宏量加和全部一致！")
+        w_cnt = len(wearable.get("dailyLogs", [])) if isinstance(wearable, dict) and isinstance(wearable.get("dailyLogs"), list) else 0
+        print(f"✅ 数据强校验通过：共校验 {len(diet_logs)} 天饮食、{total_meals} 餐、{w_cnt} 天穿戴记录，字段与宏量加和全部一致！")
 
     return errors
 
