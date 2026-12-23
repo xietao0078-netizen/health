@@ -1178,7 +1178,8 @@
       }
     }
 
-    const allCards = [dynamicCard, ...(dayLog.curatedAdvice || []), ...autoExtra];
+    const wearableAdvice = buildWearableDietAdviceCard(dayLog, totals, targets);
+    const allCards = [dynamicCard, ...(wearableAdvice ? [wearableAdvice] : []), ...(dayLog.curatedAdvice || []), ...autoExtra];
     $("#diet-advice-grid").innerHTML = allCards
       .map(
         (a) => `
@@ -1908,6 +1909,247 @@
     return getWearableLogs().find((d) => d.date === dateStr) || null;
   }
 
+  function analyzeWearableDashboard(targets) {
+    const logs = getWearableLogs();
+    const recent14 = logs.slice(0, 14);
+    const recent7 = logs.slice(0, 7);
+
+    // 完整日判定：总消耗 >= 1450 kcal（自动排除首晚刚佩戴或上午尚未结束的残缺日）
+    const completeDays = recent14.filter((d) => d.totalCalories != null && Number(d.totalCalories) >= 1450);
+    const avgRealTdee =
+      completeDays.length > 0
+        ? Math.round(completeDays.reduce((s, d) => s + Number(d.totalCalories), 0) / completeDays.length)
+        : null;
+    const impliedFactor =
+      avgRealTdee != null && targets.estimatedBmr > 0
+        ? Math.round((avgRealTdee / targets.estimatedBmr) * 100) / 100
+        : null;
+
+    // 推荐对应的系统设置档位
+    const suggestActivityPreset = (f) => {
+      if (f == null) return null;
+      if (f < 1.31) return { val: 1.25, label: "1.25（久坐办公）" };
+      if (f < 1.44) return { val: 1.375, label: "1.375（轻度运动）" };
+      if (f < 1.58) return { val: 1.5, label: "1.50（中度运动）" };
+      return { val: 1.65, label: "1.65（高强度训练）" };
+    };
+    const suggestedPreset = suggestActivityPreset(impliedFactor);
+
+    // 1) 活动系数与消耗校准结论
+    let tdeeInsight;
+    if (completeDays.length < 5) {
+      tdeeInsight = {
+        tag: "消耗校准中",
+        badge: `${completeDays.length}/5 完整日`,
+        tone: "info",
+        text:
+          completeDays.length === 0
+            ? `手环刚接入，暂未满 1 个完整自然日（已自动过滤非完整日）。连续佩戴满 5 个完整日后，将自动比对你的设定消耗（${targets.tdee} kcal）并给出活动系数微调建议。`
+            : `已采集 ${completeDays.length} 个完整日（日均 ${avgRealTdee} kcal），满 5 天后将自动评估当前活动系数 ${userGoals.activityLevel} 是否需要微调。`,
+      };
+    } else {
+      const diff = avgRealTdee - targets.tdee;
+      if (Math.abs(diff) <= 150) {
+        tdeeInsight = {
+          tag: "活动系数很准",
+          badge: `均 ${avgRealTdee} kcal`,
+          tone: "ok",
+          text: `近 ${completeDays.length} 个完整日均总消耗 ${avgRealTdee} kcal，与仪表盘设定（${targets.tdee} kcal）偏差仅 ${diff >= 0 ? "+" : ""}${diff} kcal，当前活动系数 ${userGoals.activityLevel} 无需改动。`,
+        };
+      } else if (diff > 150) {
+        const extraBudget = Math.round(diff * 0.6);
+        tdeeInsight = {
+          tag: "真实消耗偏高",
+          badge: `+${diff} kcal/天`,
+          tone: "info",
+          text: `近 ${completeDays.length} 个完整日均消耗 ${avgRealTdee} kcal（高于设定 +${diff} kcal，等效系数 ${impliedFactor}）。若常感饥饿或掉秤偏快，可在「系统设置」调至 ${suggestedPreset.label}（或运动日酌情多补约 ${extraBudget} kcal 蛋白/慢碳）。`,
+        };
+      } else {
+        tdeeInsight = {
+          tag: "日常消耗偏低",
+          badge: `${diff} kcal/天`,
+          tone: "warn",
+          text: `近 ${completeDays.length} 个完整日均消耗 ${avgRealTdee} kcal（低于设定 ${Math.abs(diff)} kcal）。建议尽量保证每日 7,000+ 步或饭后散步，避免减脂缺口被压缩。`,
+        };
+      }
+    }
+
+    // 2) 恢复状态 & 体重波动归因（睡眠 + HRV + 静息心率 vs 最近体重变化）
+    const latestWithSleep = logs.find((d) => d.sleep?.asleepMin != null) || null;
+    const latestWithRhr = logs.find((d) => d.restingHeartRate != null) || null;
+    const latestWithHrv = logs.find((d) => d.hrvMs != null) || null;
+
+    const rhrBaseList = recent7.filter((d) => d.restingHeartRate != null).map((d) => Number(d.restingHeartRate));
+    const hrvBaseList = recent7.filter((d) => d.hrvMs != null).map((d) => Number(d.hrvMs));
+    const rhrAvg7 = rhrBaseList.length >= 3 ? rhrBaseList.reduce((a, b) => a + b, 0) / rhrBaseList.length : null;
+    const hrvAvg7 = hrvBaseList.length >= 3 ? hrvBaseList.reduce((a, b) => a + b, 0) / hrvBaseList.length : null;
+
+    const wHist = healthData?.bodyMetrics?.weightHistory || [];
+    const lastWeightDiff =
+      wHist.length >= 2 ? round1(Number(wHist[wHist.length - 1].weightKg) - Number(wHist[wHist.length - 2].weightKg)) : null;
+
+    let recoveryInsight;
+    if (!latestWithSleep && !latestWithRhr && !latestWithHrv) {
+      recoveryInsight = {
+        tag: "首晚恢复基线待建立",
+        badge: "今晚过夜出数",
+        tone: "muted",
+        text: "昨晚尚未佩戴过夜，今晚睡完第一晚即可生成睡眠分期、静息心率与 HRV；后续将自动结合体重变化帮你分辨「假性水肿 vs 真实减脂」。",
+      };
+    } else {
+      const sleepMin = latestWithSleep?.sleep?.asleepMin ?? null;
+      const sleepHrs = sleepMin != null ? round1(sleepMin / 60) : null;
+      const rhr = latestWithRhr?.restingHeartRate ?? null;
+      const hrv = latestWithHrv?.hrvMs ?? null;
+      const shortSleep = sleepMin != null && sleepMin < 390;
+      const highRhr = rhr != null && rhrAvg7 != null && rhr >= rhrAvg7 + 4;
+      const lowHrv = hrv != null && hrvAvg7 != null && hrv <= hrvAvg7 * 0.85;
+      const strained = shortSleep || highRhr || lowHrv;
+
+      const summaryParts = [];
+      if (sleepHrs != null) summaryParts.push(`睡眠 ${sleepHrs}h`);
+      if (rhr != null) summaryParts.push(`静息心率 ${rhr} bpm`);
+      if (hrv != null) summaryParts.push(`HRV ${round1(hrv)} ms`);
+
+      if (strained) {
+        const reasons = [];
+        if (shortSleep) reasons.push(`睡眠偏短（${sleepHrs}h）`);
+        if (highRhr) reasons.push(`静息心率较均值偏高`);
+        if (lowHrv) reasons.push(`HRV 偏低`);
+        const weightNote =
+          lastWeightDiff != null && lastWeightDiff > 0
+            ? `最近体重上浮 +${lastWeightDiff} kg 很可能受熬夜/水分潴留影响，不必焦虑。`
+            : "皮质醇偏高易致次日体重假性上浮，今天优先早睡、温水排钠、避免高强度硬撑。";
+        recoveryInsight = {
+          tag: "恢复偏累 · 留意假性波动",
+          badge: summaryParts[0] || "需补觉",
+          tone: "warn",
+          text: `近期${reasons.join("、")}。${weightNote}`,
+        };
+      } else {
+        recoveryInsight = {
+          tag: "恢复与代谢状态良好",
+          badge: summaryParts[0] || "状态佳",
+          tone: "ok",
+          text: `${summaryParts.join(" · ")}，自主神经恢复稳定，减脂保肌与控糖护肝窗口理想，可按计划推进饮食与有氧。`,
+        };
+      }
+    }
+
+    // 3) 护肝降脂周有氧进度（WHO / 脂肪肝逆转推荐：每周 >= 150 分钟中等强度有氧）
+    const azmWeek = recent7.reduce((s, d) => s + (Number(d.activeZoneMinutes) || 0), 0);
+    const stepDays = recent7.filter((d) => d.steps != null);
+    const avgSteps = stepDays.length ? Math.round(stepDays.reduce((s, d) => s + Number(d.steps), 0) / stepDays.length) : 0;
+    const azmPct = Math.min(100, Math.round((azmWeek / 150) * 100));
+    const azmRem = Math.max(0, 150 - azmWeek);
+
+    let cardioInsight;
+    if (azmWeek >= 150) {
+      cardioInsight = {
+        tag: "护肝降脂周有氧达标",
+        badge: `${azmWeek} / 150 min`,
+        tone: "ok",
+        text: `近 ${recent7.length} 天累计活动区间 ${azmWeek} 分钟（达成 ${azmPct}%），日均 ${avgSteps.toLocaleString()} 步，对逆转脂肪肝与提升 HDL 非常有利！`,
+      };
+    } else {
+      cardioInsight = {
+        tag: "护肝降脂有氧进度",
+        badge: `${azmWeek} / 150 min`,
+        tone: azmWeek >= 75 ? "info" : "muted",
+        text: `近 ${recent7.length} 天累计活动区间 ${azmWeek} 分钟（目标 150 分钟/周）、日均 ${avgSteps.toLocaleString()} 步；还差 ${azmRem} 分钟，安排 ${Math.max(1, Math.ceil(azmRem / 35))} 次 30–40 分钟快走即可达标。`,
+      };
+    }
+
+    return {
+      completeDaysCount: completeDays.length,
+      avgRealTdee,
+      impliedFactor,
+      suggestedPreset,
+      cards: [tdeeInsight, recoveryInsight, cardioInsight],
+    };
+  }
+
+  function buildWearableDietAdviceCard(dayLog, totals, targets) {
+    const wDay = getWearableDayByDate(dayLog?.date);
+    if (!wDay) return null;
+
+    const kcalBurned = wDay.totalCalories != null ? Math.round(Number(wDay.totalCalories)) : null;
+    const activeKcal = wDay.activeCalories != null ? Math.round(Number(wDay.activeCalories)) : null;
+    const sleepMin = wDay.sleep?.asleepMin ?? null;
+
+    if (kcalBurned != null && kcalBurned >= 1400 && totals.calories > 0) {
+      const realDeficit = Math.round(kcalBurned - totals.calories);
+      if (realDeficit >= targets.paceDeficit + 250) {
+        const buffer = Math.min(250, Math.round((realDeficit - targets.paceDeficit) * 0.5));
+        return {
+          tag: "手环联动建议 · 运动日补给",
+          tone: "ok",
+          text: `当日手环实测总消耗 ${kcalBurned} kcal，实测缺口达 ${realDeficit} kcal（超出目标缺口 ${targets.paceDeficit} kcal）。为防掉肌或过度饥饿，可安心额外补约 ${buffer} kcal 优质蛋白或慢碳（如鸡蛋、无糖酸奶、少量杂粮）。`,
+        };
+      }
+      if (realDeficit >= targets.paceDeficit - 120) {
+        return {
+          tag: "手环联动建议 · 缺口精准",
+          tone: "ok",
+          text: `手环实测总消耗 ${kcalBurned} kcal vs 当日摄入 ${Math.round(totals.calories)} kcal，实测缺口 ${realDeficit} kcal，正落在理想减脂保肌区间${sleepMin != null && sleepMin < 390 ? "；昨晚睡眠偏短，今晚早点休息防夜宵饥饿" : ""}。`,
+        };
+      }
+      if (realDeficit > 0) {
+        return {
+          tag: "手环联动建议 · 缺口偏温和",
+          tone: "info",
+          text: `手环实测消耗 ${kcalBurned} kcal，当前实测缺口 ${realDeficit} kcal（低于目标 ${targets.paceDeficit} kcal）。饭后散步 20–30 分钟即可把今日缺口补到位，也有助餐后控糖护肠。`,
+        };
+      }
+      return {
+        tag: "手环联动建议 · 收口控量",
+        tone: "warn",
+        text: `今日摄入暂高于手环实测消耗 ${Math.abs(realDeficit)} kcal，后续以温白水收口，明天配合轻快走和清淡低脂饮食即可轻松拉平周均值。`,
+      };
+    }
+
+    if (sleepMin != null && sleepMin < 390) {
+      return {
+        tag: "手环联动建议 · 缺觉防暴食",
+        tone: "warn",
+        text: `昨晚手环记录睡眠仅 ${formatMinutesHm(sleepMin)}，睡眠不足会让饥饿素上升、更想吃重油甜食。今天优先吃足蛋白质与温热清淡蔬菜，稳住饱腹感。`,
+      };
+    }
+
+    if (kcalBurned != null) {
+      return {
+        tag: "手环联动提示",
+        tone: "info",
+        text: `手环今日已累计消耗 ${kcalBurned} kcal${activeKcal != null ? `（其中活动消耗 ${activeKcal} kcal）` : ""}，因尚未满全天（或刚佩戴），暂按仪表盘固定目标 ${targets.targetCalories} kcal 控餐，待全天结束后自动核算实测缺口。`,
+      };
+    }
+    return null;
+  }
+
+  function renderWearableGoalHint(targets) {
+    const el = $("#wearable-goal-hint");
+    if (!el) return;
+    const w = healthData?.wearable;
+    if (!w || !w.connected) {
+      el.classList.add("hidden");
+      el.innerHTML = "";
+      return;
+    }
+    const analysis = analyzeWearableDashboard(targets);
+    el.classList.remove("hidden");
+    if (analysis.completeDaysCount < 5) {
+      el.innerHTML = `⌚ <strong>Fitbit Google Air 实测校准：</strong>当前已采集 ${analysis.completeDaysCount}/5 个完整日消耗；满 5 个完整日后，此处将自动给出实测等效活动系数参考（当前设定 ${userGoals.activityLevel}，对应 TDEE ${targets.tdee} kcal）。`;
+    } else {
+      const diff = analysis.avgRealTdee - targets.tdee;
+      const diffText = diff >= 0 ? `比当前设定高 +${diff} kcal` : `比当前设定低 ${Math.abs(diff)} kcal`;
+      const action =
+        Math.abs(diff) <= 150
+          ? "当前活动系数设定非常贴合，保持即可。"
+          : `建议参考切换至 <strong>${analysis.suggestedPreset.label}</strong>。`;
+      el.innerHTML = `⌚ <strong>Fitbit Google Air 实测校准（近 ${analysis.completeDaysCount} 个完整日）：</strong>日均总消耗 <strong>${analysis.avgRealTdee} kcal</strong>（${diffText}，等效系数约 <strong>${analysis.impliedFactor}</strong>）。${action}`;
+    }
+  }
+
   function renderWearableDietBridge(dayLog, totals, targets) {
     const el = $("#wearable-diet-bridge");
     if (!el) return;
@@ -1919,21 +2161,50 @@
     }
 
     const chips = [];
+    let verdict = null;
     if (wDay.steps != null) {
       chips.push(`<span class="wearable-bridge-chip">步数 <strong>${Number(wDay.steps).toLocaleString()}</strong></span>`);
     }
     if (wDay.totalCalories != null) {
       const kcalBurned = Math.round(Number(wDay.totalCalories));
-      if (kcalBurned >= 1200) {
+      if (kcalBurned >= 1400) {
         const realDeficit = Math.round(kcalBurned - totals.calories);
         const defLabel = realDeficit >= 0 ? `缺口 ${realDeficit} kcal` : `盈余 ${Math.abs(realDeficit)} kcal`;
         chips.push(
-          `<span class="wearable-bridge-chip">手环消耗 <strong>${kcalBurned} kcal</strong>（实测${defLabel}，目标缺口 ${targets.paceDeficit}）</span>`
+          `<span class="wearable-bridge-chip">手环消耗 <strong>${kcalBurned} kcal</strong>（实测${defLabel}）</span>`
         );
+        if (totals.calories > 0) {
+          if (realDeficit >= targets.paceDeficit + 250) {
+            const buf = Math.min(250, Math.round((realDeficit - targets.paceDeficit) * 0.5));
+            verdict = {
+              tone: "ok",
+              text: `🔥 自动结论：今日活动消耗给力，实测缺口（${realDeficit} kcal）大于目标，可安心多补约 ${buf} kcal 优质蛋白/慢碳防掉肌。`,
+            };
+          } else if (realDeficit >= targets.paceDeficit - 120) {
+            verdict = {
+              tone: "ok",
+              text: `✅ 自动结论：实测热量缺口 ${realDeficit} kcal 与目标（${targets.paceDeficit} kcal）非常吻合，稳步减脂保肌中。`,
+            };
+          } else if (realDeficit > 0) {
+            verdict = {
+              tone: "info",
+              text: `💡 自动结论：当前实测缺口 ${realDeficit} kcal 略偏温和，饭后散步 20–30 分钟即可拉齐目标缺口。`,
+            };
+          } else {
+            verdict = {
+              tone: "warn",
+              text: `⚠️ 自动结论：今日摄入暂高于实测消耗 ${Math.abs(realDeficit)} kcal，后续清淡收口、配合轻快走平衡即可。`,
+            };
+          }
+        }
       } else {
         chips.push(
           `<span class="wearable-bridge-chip">手环累计消耗 <strong>${kcalBurned} kcal</strong>${wDay.activeCalories != null ? `（活动 ${wDay.activeCalories} kcal）` : ""}</span>`
         );
+        verdict = {
+          tone: "info",
+          text: `⏳ 自动结论：今日手环尚未满全天，先按上方固定目标（${targets.targetCalories} kcal）控餐，全天结束后自动核算实测缺口。`,
+        };
       }
     }
     if (wDay.sleep?.asleepMin != null) {
@@ -1953,6 +2224,7 @@
     el.innerHTML = `
       <span class="wearable-bridge-title">⌚ ${healthData?.wearable?.deviceName || "Fitbit Google Air"} 当日实测</span>
       <div class="wearable-bridge-chips">${chips.join("")}</div>
+      ${verdict ? `<div class="wearable-bridge-verdict tone-${verdict.tone}">${verdict.text}</div>` : ""}
     `;
   }
 
@@ -2264,6 +2536,33 @@
       )
       .join("");
 
+    const insightsBox = $("#wearable-insights-box");
+    if (insightsBox) {
+      const targets = calculateNutritionTargets();
+      const analysis = analyzeWearableDashboard(targets);
+      insightsBox.innerHTML = `
+        <div class="wearable-insights-head">
+          <h3 class="wearable-subhead">智能联读结论（手环 × 仪表盘自动分析）</h3>
+          <span class="small-text muted">随同步数据与体重自动更新</span>
+        </div>
+        <div class="wearable-insights-grid">
+          ${analysis.cards
+            .map(
+              (card) => `
+              <article class="wearable-insight-card tone-${card.tone || "muted"}">
+                <div class="wearable-insight-tag">
+                  <span>${card.tag}</span>
+                  <span class="pill-tag ${card.tone === "ok" ? "ok" : card.tone === "warn" ? "warn" : "muted"}" style="font-size:0.68rem;padding:1px 7px;">${card.badge}</span>
+                </div>
+                <p class="wearable-insight-text">${card.text}</p>
+              </article>
+            `
+            )
+            .join("")}
+        </div>
+      `;
+    }
+
     renderWearableTrendChart(logs);
   }
 
@@ -2529,6 +2828,7 @@
     const totals = summarizeDayMeals(dayLog);
 
     renderGoalSummary(targets);
+    renderWearableGoalHint(targets);
     renderAchievement(dayLog, totals, targets);
     renderWearableDietBridge(dayLog, totals, targets);
     renderDietAdvice(dayLog, totals, targets);

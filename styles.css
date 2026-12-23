@@ -2689,9 +2689,124 @@ input[type="range"] {
   font-weight: 800;
 }
 
+.wearable-bridge-verdict {
+  width: 100%;
+  font-size: 0.81rem;
+  font-weight: 600;
+  line-height: 1.5;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--ink-soft);
+}
+
+.wearable-bridge-verdict.tone-ok {
+  background: var(--primary-soft);
+  border-color: rgba(38, 115, 77, 0.22);
+  color: var(--primary);
+}
+
+.wearable-bridge-verdict.tone-warn {
+  background: var(--warn-soft);
+  border-color: rgba(201, 115, 8, 0.24);
+  color: #9a5304;
+}
+
+.wearable-bridge-verdict.tone-info {
+  background: var(--info-soft);
+  border-color: rgba(40, 100, 168, 0.22);
+  color: var(--info);
+}
+
+.wearable-insights-wrap {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.wearable-insights-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.wearable-insights-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.wearable-insight-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.wearable-insight-card.tone-ok {
+  border-left-color: var(--primary);
+  background: #f5fbf7;
+}
+
+.wearable-insight-card.tone-warn {
+  border-left-color: var(--warn);
+  background: #fffaf0;
+}
+
+.wearable-insight-card.tone-info {
+  border-left-color: var(--info);
+  background: #f5f9fe;
+}
+
+.wearable-insight-card.tone-muted {
+  border-left-color: var(--muted);
+}
+
+.wearable-insight-tag {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.wearable-insight-text {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.wearable-goal-hint {
+  margin: 10px 0 12px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  background: var(--info-soft);
+  border: 1px solid rgba(40, 100, 168, 0.22);
+  color: var(--ink-soft);
+}
+
+.wearable-goal-hint strong {
+  color: var(--ink);
+}
+
 @media (max-width: 780px) {
   .wearable-kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wearable-insights-grid {
+    grid-template-columns: 1fr;
   }
 }
 

@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-title" content="健康仪表盘" />
   <meta name="theme-color" content="#f7f4ee" />
   <title>个人健康与营养仪表盘 · Health Hub</title>
-  <link rel="stylesheet" href="./styles.css?v=2.9" />
+  <link rel="stylesheet" href="./styles.css?v=2.10" />
 </head>
 <body>
   <div class="app-shell">
@@ -114,6 +114,7 @@
         <div id="wearable-empty-state" class="wearable-empty hidden"></div>
         <div id="wearable-content" class="hidden">
           <div class="wearable-kpi-grid" id="wearable-kpi-grid"></div>
+          <div class="wearable-insights-wrap" id="wearable-insights-box"></div>
           <div class="wearable-trend-wrap">
             <div class="wearable-trend-head">
               <div>
@@ -332,6 +333,8 @@
               <button class="btn-ghost" id="reset-goals-btn" type="button">恢复推荐值</button>
             </div>
           </div>
+
+          <div id="wearable-goal-hint" class="wearable-goal-hint hidden"></div>
 
           <div class="goal-layout">
             <div class="goal-controls">
@@ -798,6 +801,6 @@
     </button>
   </nav>
 
-  <script src="./app.js?v=2.9"></script>
+  <script src="./app.js?v=2.10"></script>
 </body>
 </html>
