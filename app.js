@@ -1234,7 +1234,7 @@
                 </div>
               </div>
               <div class="meal-header-name-row">
-                <div class="meal-title">${meal.title}</div>
+                <div class="meal-title">${meal.title || (meal.items || []).map((i) => i.name).filter(Boolean).join(" + ") || meal.type || "未命名餐食"}</div>
                 <div class="meal-ratio-bar" title="本餐供能比：蛋白 ${Math.round(mPPct)}% · 脂肪 ${Math.round(mFPct)}% · 碳水 ${Math.round(mCPct)}%" aria-label="本餐供能比：蛋白 ${Math.round(mPPct)}%、脂肪 ${Math.round(mFPct)}%、碳水 ${Math.round(mCPct)}%">
                   ${renderMacroRatioSegments(mPKcal, mFKcal, mCKcal, mSum)}
                 </div>
