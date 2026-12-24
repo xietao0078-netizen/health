@@ -2,7 +2,7 @@
   "meta": {
     "title": "XT 个人健康与营养仪表盘",
     "subtitle": "身体目标测算 · 每日饮食追踪 · 体检指标随访",
-    "lastUpdated": "2026-12-23 23:07",
+    "lastUpdated": "2026-12-24 09:15",
     "version": "v2.4",
     "githubRepo": "xietao0078-netizen/health",
     "githubBranch": "main",
@@ -143,6 +143,49 @@
     ]
   },
   "dietLogs": [
+    {
+      "date": "2026-12-24",
+      "weekday": "周四",
+      "updatedAt": "2026-12-24 09:15",
+      "waterMl": 0,
+      "meals": [
+        {
+          "id": "breakfast",
+          "type": "早餐",
+          "time": "08:30",
+          "title": "盒马杂粮煎饼皮（45g）+ 无油煎三文鱼（80g 熟重）+ 无油煎整蛋 × 1",
+          "calories": 398,
+          "protein": 27.8,
+          "fat": 16.1,
+          "carbs": 33.5,
+          "fiber": 1.9,
+          "rating": "优秀",
+          "comment": "全程零烹调油、完全无辣的优质好脂早餐！80g 无油煎三文鱼提供丰富的 Omega-3（EPA/DHA），非常有助逆转脂肪肝、降 LDL 与升 HDL，搭配 45g 杂粮皮与整蛋稳稳开局（398 kcal / 蛋白 27.8g）。",
+          "items": [
+            { "name": "盒马非遗五谷杂粮煎饼皮", "portion": "45g（实测口径）", "calories": 158, "protein": 3.6, "fat": 1.0, "carbs": 32.9, "fiber": 1.9 },
+            { "name": "无油煎三文鱼（熟重）", "portion": "熟重80g（无额外烹调油）", "calories": 165, "protein": 17.7, "fat": 9.9, "carbs": 0.0, "fiber": 0.0 },
+            { "name": "无油煎鸡蛋（整蛋）", "portion": "1个标准中大号整蛋（约52g，无油干煎）", "calories": 75, "protein": 6.5, "fat": 5.2, "carbs": 0.6, "fiber": 0.0 }
+          ]
+        }
+      ],
+      "curatedAdvice": [
+        {
+          "tag": "优质好脂开局 398 kcal · 距 1595 剩 1197 kcal",
+          "tone": "ok",
+          "text": "无油煎三文鱼富含 Omega-3 非常护肝调脂！剩余脂肪余量 ~30g，午晚餐优先选鸡胸/虾仁/清蒸白肉/瘦牛腱等极低脂蛋白，每餐稳补 ~48–50g 蛋白即可轻松过 126g 线。"
+        },
+        {
+          "tag": "今日重点补回纤维（当前 1.9g · 目标 18–20g）",
+          "tone": "info",
+          "text": "连续两天纤维都在 15g 左右偏轻，今天上午/下午务必安排 1 个红苹果/爱媛橙/皇帝柑或 3–4 颗金桔补果胶，午晚各配 200–250g 温热无辣熟菜。"
+        },
+        {
+          "tag": "今日饮水尚未录入 · 上午先启工作水杯温白水",
+          "tone": "info",
+          "text": "目标 2100 ml，优先纯温白水均匀补足（有已喝杯数随时告诉我补记）。"
+        }
+      ]
+    },
     {
       "date": "2026-12-23",
       "weekday": "周三",
@@ -5633,14 +5676,40 @@
     "provider": "google_health",
     "deviceName": "Fitbit Google Air",
     "connected": true,
-    "lastSyncAt": "2026-12-23 23:07",
+    "lastSyncAt": "2026-12-24 09:15",
     "note": "已通过 Google Health API v4 接入 Fitbit Google Air，自动汇总步数、活动消耗、心率、HRV 与睡眠分期。",
     "dailyLogs": [
+      {
+        "date": "2026-12-24",
+        "steps": 493,
+        "distanceKm": 0.36,
+        "totalCalories": 765,
+        "activeCalories": 48,
+        "heartRateAvg": 58,
+        "heartRateMin": 43,
+        "heartRateMax": 110,
+        "restingHeartRate": 55,
+        "hrvMs": 61.7,
+        "hrvDeepMs": 71.7,
+        "spo2Pct": 95.5,
+        "respiratoryRate": 15.6,
+        "sleep": {
+          "startTime": "23:54",
+          "endTime": "07:49",
+          "asleepMin": 416,
+          "inBedMin": 475,
+          "awakeMin": 59,
+          "efficiencyPct": 88,
+          "deepMin": 39,
+          "lightMin": 282,
+          "remMin": 95
+        }
+      },
       {
         "date": "2026-12-23",
         "steps": 149,
         "distanceKm": 0.11,
-        "totalCalories": 950,
+        "totalCalories": 1016,
         "activeCalories": 37,
         "activeZoneMinutes": 1,
         "activeZoneBreakdown": {
@@ -5648,8 +5717,8 @@
           "cardio": 0,
           "peak": 0
         },
-        "heartRateAvg": 84,
-        "heartRateMin": 63,
+        "heartRateAvg": 75,
+        "heartRateMin": 60,
         "heartRateMax": 164
       }
     ]
