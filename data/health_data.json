@@ -2,7 +2,7 @@
   "meta": {
     "title": "XT 个人健康与营养仪表盘",
     "subtitle": "身体目标测算 · 每日饮食追踪 · 体检指标随访",
-    "lastUpdated": "2026-12-24 21:40",
+    "lastUpdated": "2026-12-24 22:42",
     "version": "v2.4",
     "githubRepo": "xietao0078-netizen/health",
     "githubBranch": "main",
@@ -146,8 +146,8 @@
     {
       "date": "2026-12-24",
       "weekday": "周四",
-      "updatedAt": "2026-12-24 21:40",
-      "waterMl": 1290,
+      "updatedAt": "2026-12-24 22:42",
+      "waterMl": 1660,
       "meals": [
         {
           "id": "breakfast",
@@ -314,9 +314,9 @@
       ],
       "curatedAdvice": [
         {
-          "tag": "全天 2226 kcal · 对照 Fitbit 消耗 2620 kcal 仍有净缺口",
+          "tag": "全天 2226 kcal · 对照 Fitbit 消耗 2800 kcal 仍有 ~574 净缺口",
           "tone": "ok",
-          "text": "多亏早午仅 716 kcal（脂肪仅 21.5g）打下的完美底子，平安夜大餐敞开吃全天也只到 2226 kcal，低于今日穿戴实测总消耗 2620 kcal（4200 步 / 活动 622 kcal），节日稳守不反弹！"
+          "text": "多亏早午仅 716 kcal（脂肪仅 21.5g）打下的完美底子，平安夜大餐敞开吃全天也只到 2226 kcal，低于今日穿戴实测总消耗 2800 kcal（4662 步 / 活动 686 kcal），节日稳守不反弹！"
         },
         {
           "tag": "纤维 17.8g 刚好贴合护肠区 · 蛋白 116.6g 稳守肌肉",
@@ -324,9 +324,9 @@
           "text": "整顿零辣且以烤蜜薯、熟口蘑胡萝卜为主，17.8g 温和膳食纤维对昨日软便与 II 度内痔都很友好，蛋白质 116.6g 也基本守住保肌线。"
         },
         {
-          "tag": "热红酒后补温白水 · 明日回归无酒低脂高蛋白",
-          "tone": "warn",
-          "text": "全天脂肪 71.5g（鸡腿+黄油培根）且热红酒含残余酒精与糖（不计入有效补水），对脂肪肝和 HP 阳性胃黏膜有一定负担；今晚分次补 1–1.5 杯温白水，明早起床先喝 350–500 ml 温白水，全天切回无油鸡胸/鱼虾即可轻松拉平！"
+          "tag": "已饮水 1660 ml（79%）· 酒后补水到位，明早温水+明日低脂归位",
+          "tone": "ok",
+          "text": "睡前已补满 1 杯家用水杯温白水（+370 ml → 1660 ml），今晚不用再多喝防起夜！明早起床先喝 350–500 ml 温白水助代谢，明天切回无酒低脂高蛋白即可轻松拉平！"
         }
       ]
     },
@@ -5820,16 +5820,16 @@
     "provider": "google_health",
     "deviceName": "Fitbit Google Air",
     "connected": true,
-    "lastSyncAt": "2026-12-24 21:39",
+    "lastSyncAt": "2026-12-24 22:42",
     "note": "已通过 Google Health API v4 接入 Fitbit Google Air，自动汇总步数、活动消耗、心率、HRV 与睡眠分期。",
     "dailyLogs": [
       {
         "date": "2026-12-24",
-        "steps": 4200,
-        "distanceKm": 3.05,
-        "totalCalories": 2620,
-        "activeCalories": 622,
-        "heartRateAvg": 71,
+        "steps": 4662,
+        "distanceKm": 3.39,
+        "totalCalories": 2800,
+        "activeCalories": 686,
+        "heartRateAvg": 72,
         "heartRateMin": 43,
         "heartRateMax": 142,
         "restingHeartRate": 56,
