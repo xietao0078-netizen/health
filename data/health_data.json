@@ -2,7 +2,7 @@
   "meta": {
     "title": "XT 个人健康与营养仪表盘",
     "subtitle": "身体目标测算 · 每日饮食追踪 · 体检指标随访",
-    "lastUpdated": "2026-12-24 22:42",
+    "lastUpdated": "2026-12-24 22:53",
     "version": "v2.4",
     "githubRepo": "xietao0078-netizen/health",
     "githubBranch": "main",
@@ -5820,15 +5820,15 @@
     "provider": "google_health",
     "deviceName": "Fitbit Google Air",
     "connected": true,
-    "lastSyncAt": "2026-12-24 22:42",
+    "lastSyncAt": "2026-12-24 22:53",
     "note": "已通过 Google Health API v4 接入 Fitbit Google Air，自动汇总步数、活动消耗、心率、HRV 与睡眠分期。",
     "dailyLogs": [
       {
         "date": "2026-12-24",
-        "steps": 4662,
-        "distanceKm": 3.39,
-        "totalCalories": 2800,
-        "activeCalories": 686,
+        "steps": 4734,
+        "distanceKm": 3.44,
+        "totalCalories": 2854,
+        "activeCalories": 717,
         "heartRateAvg": 72,
         "heartRateMin": 43,
         "heartRateMax": 142,
@@ -5848,9 +5848,9 @@
           "lightMin": 282,
           "remMin": 95
         },
-        "activeZoneMinutes": 26,
+        "activeZoneMinutes": 30,
         "activeZoneBreakdown": {
-          "fatBurn": 24,
+          "fatBurn": 28,
           "cardio": 2,
           "peak": 0
         }
