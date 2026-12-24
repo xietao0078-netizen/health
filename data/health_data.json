@@ -2,7 +2,7 @@
   "meta": {
     "title": "XT 个人健康与营养仪表盘",
     "subtitle": "身体目标测算 · 每日饮食追踪 · 体检指标随访",
-    "lastUpdated": "2026-12-24 16:03",
+    "lastUpdated": "2026-12-24 21:40",
     "version": "v2.4",
     "githubRepo": "xietao0078-netizen/health",
     "githubBranch": "main",
@@ -146,7 +146,7 @@
     {
       "date": "2026-12-24",
       "weekday": "周四",
-      "updatedAt": "2026-12-24 16:03",
+      "updatedAt": "2026-12-24 21:40",
       "waterMl": 1290,
       "meals": [
         {
@@ -241,23 +241,92 @@
               "fiber": 1.6
             }
           ]
+        },
+        {
+          "id": "dinner",
+          "type": "晚餐",
+          "time": "20:00",
+          "title": "圣诞平安夜自制法式大餐（勃艮第红酒炖鸡 3/4 + 松果塔×2 + 驯鹿法棍×2 + 白法棍×2 + 热红酒×1杯）",
+          "calories": 1510,
+          "protein": 62.4,
+          "fat": 50.0,
+          "carbs": 163.9,
+          "fiber": 12.5,
+          "rating": "偏高",
+          "comment": "颜值与仪式感满分的圣诞大餐！全程自制无辣，且你早午极度自律（仅 716 kcal / 脂 21.5g）提前留足了空间——加上这顿全天 2226 kcal，对照 Fitbit 今日实测总消耗 2620 kcal 反而仍保有约 394 kcal 净缺口！蛋白 116.6g 稳守肌肉、纤维 17.8g 刚好贴合护肠黄金区；唯一注意今晚脂肪与热红酒酒精偏高，睡前多喝温白水、明天回归清淡低脂高蛋白即可轻松拉平。（注：暂按未计外圈沙拉花环核算，如吃了花环可随时补记。）",
+          "items": [
+            {
+              "name": "勃艮第红酒炖鸡（去骨鸡腿肉 3/4 份）",
+              "portion": "约215g去骨生重（原380g带骨的3/4）",
+              "calories": 353,
+              "protein": 39.5,
+              "fat": 20.3,
+              "carbs": 0.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "炖鸡培根口蘑胡萝卜与黄油红酒浓汁（3/4 份）",
+              "portion": "培根约21g+黄油约13g+口蘑胡萝卜洋葱+面粉红酒汁",
+              "calories": 287,
+              "protein": 7.5,
+              "fat": 17.5,
+              "carbs": 19.8,
+              "fiber": 3.4
+            },
+            {
+              "name": "初雪可可薯泥松果塔",
+              "portion": "2个（全盘4个的1/2：烤地瓜约150g+黄油5g+玉米片约32g+可可糖粉）",
+              "calories": 350,
+              "protein": 4.7,
+              "fat": 6.1,
+              "carbs": 69.9,
+              "fiber": 5.8
+            },
+            {
+              "name": "圣诞驯鹿法棍小点",
+              "portion": "2个（法棍约36g+干噎酸奶约25g+黑巧麦丽素约8.5g+草莓等）",
+              "calories": 190,
+              "protein": 6.6,
+              "fat": 5.3,
+              "carbs": 28.6,
+              "fiber": 1.6
+            },
+            {
+              "name": "额外白法棍切片",
+              "portion": "2片（约42g）",
+              "calories": 115,
+              "protein": 3.8,
+              "fat": 0.7,
+              "carbs": 23.1,
+              "fiber": 0.9
+            },
+            {
+              "name": "圣诞香料鲜果热红酒",
+              "portion": "1杯（约220ml，含小火残余酒精+鲜橙柠檬汁+冰糖与少许煮苹果）",
+              "calories": 215,
+              "protein": 0.3,
+              "fat": 0.1,
+              "carbs": 22.5,
+              "fiber": 0.8
+            }
+          ]
         }
       ],
       "curatedAdvice": [
         {
-          "tag": "累计 716 kcal · 距 1595 剩 879 kcal · 脂肪余量 24.5g",
+          "tag": "全天 2226 kcal · 对照 Fitbit 消耗 2620 kcal 仍有净缺口",
           "tone": "ok",
-          "text": "超宽裕的下午与晚餐预算！晚餐放心补足 ~72–80g 优质瘦蛋白（鸡胸/鱼虾/瘦牛腱/吊龙等）+ 温和熟软菜，轻松收在 1500～1595 kcal 与 128g+ 蛋白！"
+          "text": "多亏早午仅 716 kcal（脂肪仅 21.5g）打下的完美底子，平安夜大餐敞开吃全天也只到 2226 kcal，低于今日穿戴实测总消耗 2620 kcal（4200 步 / 活动 622 kcal），节日稳守不反弹！"
         },
         {
-          "tag": "早午纤维 5.3g 偏轻 · 下午务必先吃 1 份果胶水果均分纤维",
+          "tag": "纤维 17.8g 刚好贴合护肠区 · 蛋白 116.6g 稳守肌肉",
+          "tone": "ok",
+          "text": "整顿零辣且以烤蜜薯、熟口蘑胡萝卜为主，17.8g 温和膳食纤维对昨日软便与 II 度内痔都很友好，蛋白质 116.6g 也基本守住保肌线。"
+        },
+        {
+          "tag": "热红酒后补温白水 · 明日回归无酒低脂高蛋白",
           "tone": "warn",
-          "text": "切忌把纤维全堆到晚上！15:00–16:00 先吃 1 个红苹果/爱媛橙或 4 颗脆蜜金桔（+3.4～7.2g 果胶），晚餐再配 200–250g 温热无辣熟菜，稳落 17–20g 黄金区。"
-        },
-        {
-          "tag": "已饮水 1290 ml（61%）· 还差 810 ml，下班前 1 杯+晚间 1.5 杯满标",
-          "tone": "ok",
-          "text": "节奏很棒！工作水杯已打卡第 3 杯（330×3=990 ml，叠加可乐共 1290 ml）！下班前再喝 1 杯工作水杯（+330 ml）+ 晚间家用水杯 1.5 杯（+555 ml）即可稳达 2175 ml 满标！"
+          "text": "全天脂肪 71.5g（鸡腿+黄油培根）且热红酒含残余酒精与糖（不计入有效补水），对脂肪肝和 HP 阳性胃黏膜有一定负担；今晚分次补 1–1.5 杯温白水，明早起床先喝 350–500 ml 温白水，全天切回无油鸡胸/鱼虾即可轻松拉平！"
         }
       ]
     },
@@ -5751,19 +5820,19 @@
     "provider": "google_health",
     "deviceName": "Fitbit Google Air",
     "connected": true,
-    "lastSyncAt": "2026-12-24 16:03",
+    "lastSyncAt": "2026-12-24 21:39",
     "note": "已通过 Google Health API v4 接入 Fitbit Google Air，自动汇总步数、活动消耗、心率、HRV 与睡眠分期。",
     "dailyLogs": [
       {
         "date": "2026-12-24",
-        "steps": 1474,
-        "distanceKm": 1.07,
-        "totalCalories": 1482,
-        "activeCalories": 142,
-        "heartRateAvg": 65,
+        "steps": 4200,
+        "distanceKm": 3.05,
+        "totalCalories": 2620,
+        "activeCalories": 622,
+        "heartRateAvg": 71,
         "heartRateMin": 43,
         "heartRateMax": 142,
-        "restingHeartRate": 55,
+        "restingHeartRate": 56,
         "hrvMs": 61.7,
         "hrvDeepMs": 71.7,
         "spo2Pct": 95.5,
@@ -5779,9 +5848,9 @@
           "lightMin": 282,
           "remMin": 95
         },
-        "activeZoneMinutes": 4,
+        "activeZoneMinutes": 26,
         "activeZoneBreakdown": {
-          "fatBurn": 2,
+          "fatBurn": 24,
           "cardio": 2,
           "peak": 0
         }
