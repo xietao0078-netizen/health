@@ -2,7 +2,7 @@
   "meta": {
     "title": "XT 个人健康与营养仪表盘",
     "subtitle": "身体目标测算 · 每日饮食追踪 · 体检指标随访",
-    "lastUpdated": "2026-12-25 11:04",
+    "lastUpdated": "2026-12-25 13:22",
     "version": "v2.4",
     "githubRepo": "xietao0078-netizen/health",
     "githubBranch": "main",
@@ -146,8 +146,8 @@
     {
       "date": "2026-12-25",
       "weekday": "周五",
-      "updatedAt": "2026-12-25 11:04",
-      "waterMl": 515,
+      "updatedAt": "2026-12-25 13:22",
+      "waterMl": 715,
       "meals": [
         {
           "id": "breakfast",
@@ -232,23 +232,92 @@
               "fiber": 3.0
             }
           ]
+        },
+        {
+          "id": "lunch",
+          "type": "午餐",
+          "time": "13:21",
+          "title": "德克士滑蛋鸡排饭（无酱去脆皮 · 留 2/3 饭）+ 去皮炸琵琶腿 × 2 + 紫菜蛋花汤",
+          "calories": 654,
+          "protein": 62.0,
+          "fat": 27.6,
+          "carbs": 39.4,
+          "fiber": 2.9,
+          "rating": "良好",
+          "comment": "快餐教科书级去皮留饭控卡！主动剥掉两只炸鸡腿与鸡排的厚脆皮且未拆酱包、留剩约 2/3 米饭，硬生生省下 500+ kcal 与近 30g 油炸脂，单顿轰出 62.0g 蛋白！因累计脂肪已达 42.6g 且快餐偏咸，下午多喝纯温白水排钠、晚餐走零油高纤轻收尾。",
+          "items": [
+            {
+              "name": "白米饭（熟）",
+              "portion": "留剩约2/3盒，实吃约1/3（约80g）",
+              "calories": 93,
+              "protein": 2.1,
+              "fat": 0.2,
+              "carbs": 20.7,
+              "fiber": 0.3
+            },
+            {
+              "name": "三色配菜（毛豆+玉米粒+胡萝卜丝）",
+              "portion": "全部吃完（约55g）",
+              "calories": 60,
+              "protein": 3.3,
+              "fat": 2.0,
+              "carbs": 7.4,
+              "fiber": 2.0
+            },
+            {
+              "name": "滑嫩炒蛋",
+              "portion": "全部吃完（约1个大整蛋55g+少量炒蛋油）",
+              "calories": 102,
+              "protein": 6.5,
+              "fat": 8.0,
+              "carbs": 1.0,
+              "fiber": 0.0
+            },
+            {
+              "name": "德克士脆皮鸡排（无酱·大部去脆皮）",
+              "portion": "纯鸡肉约70g+边缘残留薄脆皮约12g",
+              "calories": 166,
+              "protein": 20.4,
+              "fat": 7.0,
+              "carbs": 5.3,
+              "fiber": 0.1
+            },
+            {
+              "name": "德克士炸琵琶腿×2（去骨去脆皮）",
+              "portion": "去骨去皮纯鸡腿肉约105g（含表面微吸油）",
+              "calories": 195,
+              "protein": 27.3,
+              "fat": 9.0,
+              "carbs": 1.2,
+              "fiber": 0.0
+            },
+            {
+              "name": "紫菜蛋花汤",
+              "portion": "1纸杯约230ml喝光（有效补水+200ml）",
+              "calories": 38,
+              "protein": 2.4,
+              "fat": 1.4,
+              "carbs": 3.8,
+              "fiber": 0.5
+            }
+          ]
         }
       ],
       "curatedAdvice": [
         {
-          "tag": "累计 685 kcal · 蛋白 60.0g · 脂仅 15.0g / 剩 910 kcal",
+          "tag": "蛋白已轰 122.0g 几乎满标！距 1595 剩 256 kcal · 脂肪余量 3.4g",
           "tone": "ok",
-          "text": "上午整只恰巴塔补足稳碳后，总脂仍仅 15.0g（脂肪余量高达 31g）！午晚餐少/免精制主食，两餐合计补足 ~66–75g 瘦蛋白即可精准收官 1500–1595 kcal。"
+          "text": "去皮留饭控卡太强了！全天蛋白已基本达标，晚餐只需走几乎零油路线（脂肪 ≤3g）：如水煮/清烫 250g 无辣绿叶菜 + 2 个去黄蛋白（或罗森无汤关东煮素菜+去黄卤蛋白），精准稳收 1560–1595 kcal！"
         },
         {
-          "tag": "纤维已达 9.6g（半程过半）· 午晚吃温热无辣熟菜稳落 18–20g",
+          "tag": "纤维已达 12.5g · 下午加 1 个小水果 + 晚间水煮熟菜即落 18–20g",
           "tone": "ok",
-          "text": "纤维进度非常舒服！午晚餐各配约 200g 温热无辣熟软蔬菜（避开大份生冷沙拉），即可精准落在 18–20g 护肠黄金区。"
+          "text": "再补 5.5–7.5g 温和纤维就完美：下午吃 1 个红苹果/皇帝柑（0 脂补果胶）+ 晚上清烫娃娃菜/白萝卜，护肠零负担。"
         },
         {
-          "tag": "已饮水 515 ml（25%）· 下午工作杯 3 杯 + 晚间家用杯 1.5–2 杯满标",
-          "tone": "info",
-          "text": "已记今早家用水杯半杯（185 ml）+ 工作水杯 1 杯（330 ml），共 515 ml！下午用工作水杯再喝 3 杯纯温白水（+990 ml）+ 晚间家用水杯 1.5–2 杯即稳破 2100 ml。"
+          "tag": "已饮水 715 ml（34%）· 快餐与紫菜汤偏咸，下午狂补纯温白水排钠",
+          "tone": "warn",
+          "text": "本餐腌制炸鸡+紫菜蛋花汤钠偏高！下午工作水杯（330 ml）争取喝足 3 杯纯温白水（+990 ml）+ 晚间家用水杯 1.5 杯，稳破 2100 ml 满标排钠。"
         }
       ]
     },
@@ -5929,22 +5998,22 @@
     "provider": "google_health",
     "deviceName": "Fitbit Google Air",
     "connected": true,
-    "lastSyncAt": "2026-12-25 11:04",
+    "lastSyncAt": "2026-12-25 13:22",
     "note": "已通过 Google Health API v4 接入 Fitbit Google Air，自动汇总步数、活动消耗、心率、HRV 与睡眠分期。",
     "dailyLogs": [
       {
         "date": "2026-12-25",
-        "steps": 904,
-        "distanceKm": 0.66,
-        "totalCalories": 1031,
-        "activeCalories": 114,
+        "steps": 2630,
+        "distanceKm": 1.9,
+        "totalCalories": 1349,
+        "activeCalories": 215,
         "activeZoneMinutes": 5,
         "activeZoneBreakdown": {
           "fatBurn": 5,
           "cardio": 0,
           "peak": 0
         },
-        "heartRateAvg": 64,
+        "heartRateAvg": 66,
         "heartRateMin": 41,
         "heartRateMax": 135,
         "restingHeartRate": 57,
