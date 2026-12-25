@@ -2,7 +2,7 @@
   "meta": {
     "title": "XT 个人健康与营养仪表盘",
     "subtitle": "身体目标测算 · 每日饮食追踪 · 体检指标随访",
-    "lastUpdated": "2026-12-25 08:13",
+    "lastUpdated": "2026-12-25 10:02",
     "version": "v2.4",
     "githubRepo": "xietao0078-netizen/health",
     "githubBranch": "main",
@@ -146,7 +146,7 @@
     {
       "date": "2026-12-25",
       "weekday": "周五",
-      "updatedAt": "2026-12-25 08:13",
+      "updatedAt": "2026-12-25 10:02",
       "waterMl": 0,
       "meals": [
         {
@@ -208,23 +208,47 @@
               "fiber": 0.0
             }
           ]
+        },
+        {
+          "id": "morning_snack",
+          "type": "上午加餐",
+          "time": "10:01",
+          "title": "鸡枞菌恰巴塔面包胚（半个 · 约 62.5g）",
+          "calories": 160,
+          "protein": 5.0,
+          "fat": 2.0,
+          "carbs": 29.4,
+          "fiber": 1.5,
+          "rating": "优秀",
+          "comment": "精准折半核算（整只 125g / 319 kcal）：极低脂补上适度稳碳，承接早上 50g 高蛋白低碳早餐，稳住上午精力且不涨油，累计脂肪仅 13.0g！",
+          "items": [
+            {
+              "name": "鸡枞菌恰巴塔面包胚",
+              "portion": "0.5个（约62.5g，沿用同款实称校准值）",
+              "calories": 160,
+              "protein": 5.0,
+              "fat": 2.0,
+              "carbs": 29.4,
+              "fiber": 1.5
+            }
+          ]
         }
       ],
       "curatedAdvice": [
         {
-          "tag": "超高蛋白回正开局 366 kcal · 蛋白 50.0g / 剩 1229 kcal",
+          "tag": "累计 526 kcal · 蛋白 55.0g · 脂仅 13.0g / 剩 1069 kcal",
           "tone": "ok",
-          "text": "大餐次日极速归位典范！一早就拿下 50.0g 蛋白且碳水仅 15.9g，午晚餐各吃 40g+ 瘦蛋白并配适量温和慢碳，全天轻松稳收 1500–1595 kcal 与 130g+ 蛋白。"
+          "text": "节奏极稳！半个恰巴塔补齐上午稳碳后总脂仍只有 13.0g，午晚餐空间高达 1069 kcal，各吃 38–45g 瘦蛋白即可轻松突破 130g+ 保肌线。"
         },
         {
-          "tag": "纤维已达 6.6g · 午晚改吃温热熟菜，稳落 18–20g 黄金区",
+          "tag": "纤维已达 8.1g · 午晚改吃温热熟菜稳落 18–20g 黄金区",
           "tone": "ok",
-          "text": "早上已摄入 335g 生蔬果，接下来午晚餐避免再吃生冷沙拉，优先温热无辣熟软蔬菜（还需 ~11–13g 纤维），护胃护肠最稳。"
+          "text": "上午已均分 8.1g 纤维，接下来午晚餐避免再吃生冷大份沙拉，优先温热无辣熟软蔬菜（还需 ~10–12g 纤维），护胃护肠最稳。"
         },
         {
-          "tag": "上午尽快喝足纯温白水排钠暖胃（目标 2100 ml）",
+          "tag": "上午记得补纯温白水排钠暖胃（目标 2100 ml）",
           "tone": "info",
-          "text": "昨晚喝了热红酒且今早生蔬较多，上午优先喝纯温白水暖胃助代谢；昨晚睡眠效率 91%（深睡 49 min / REM 101 min），早点收尾晚间屏幕今晚能睡得更足！"
+          "text": "今日饮水尚未录入，上午优先用工作水杯（330 ml/杯）喝纯温白水暖胃助代谢；昨晚睡眠效率 91%（深睡 49 min / REM 101 min），状态很稳！"
         }
       ]
     },
@@ -5905,24 +5929,24 @@
     "provider": "google_health",
     "deviceName": "Fitbit Google Air",
     "connected": true,
-    "lastSyncAt": "2026-12-25 08:13",
+    "lastSyncAt": "2026-12-25 10:02",
     "note": "已通过 Google Health API v4 接入 Fitbit Google Air，自动汇总步数、活动消耗、心率、HRV 与睡眠分期。",
     "dailyLogs": [
       {
         "date": "2026-12-25",
-        "steps": 152,
-        "distanceKm": 0.11,
-        "totalCalories": 671,
-        "activeCalories": 43,
-        "activeZoneMinutes": 2,
+        "steps": 778,
+        "distanceKm": 0.56,
+        "totalCalories": 934,
+        "activeCalories": 106,
+        "activeZoneMinutes": 5,
         "activeZoneBreakdown": {
-          "fatBurn": 2,
+          "fatBurn": 5,
           "cardio": 0,
           "peak": 0
         },
-        "heartRateAvg": 58,
+        "heartRateAvg": 63,
         "heartRateMin": 41,
-        "heartRateMax": 121,
+        "heartRateMax": 135,
         "restingHeartRate": 57,
         "hrvMs": 61.3,
         "hrvDeepMs": 63.5,
@@ -5937,7 +5961,8 @@
           "deepMin": 49,
           "lightMin": 222,
           "remMin": 101
-        }
+        },
+        "spo2Pct": 96.0
       },
       {
         "date": "2026-12-24",
