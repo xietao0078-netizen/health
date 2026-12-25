@@ -2,7 +2,7 @@
   "meta": {
     "title": "XT 个人健康与营养仪表盘",
     "subtitle": "身体目标测算 · 每日饮食追踪 · 体检指标随访",
-    "lastUpdated": "2026-12-25 10:02",
+    "lastUpdated": "2026-12-25 11:04",
     "version": "v2.4",
     "githubRepo": "xietao0078-netizen/health",
     "githubBranch": "main",
@@ -146,8 +146,8 @@
     {
       "date": "2026-12-25",
       "weekday": "周五",
-      "updatedAt": "2026-12-25 10:02",
-      "waterMl": 0,
+      "updatedAt": "2026-12-25 11:04",
+      "waterMl": 515,
       "meals": [
         {
           "id": "breakfast",
@@ -213,42 +213,42 @@
           "id": "morning_snack",
           "type": "上午加餐",
           "time": "10:01",
-          "title": "鸡枞菌恰巴塔面包胚（半个 · 约 62.5g）",
-          "calories": 160,
-          "protein": 5.0,
-          "fat": 2.0,
-          "carbs": 29.4,
-          "fiber": 1.5,
+          "title": "鸡枞菌恰巴塔面包胚（整只 · 10:01 与 11:03 分两次吃完）",
+          "calories": 319,
+          "protein": 10.0,
+          "fat": 4.0,
+          "carbs": 58.8,
+          "fiber": 3.0,
           "rating": "优秀",
-          "comment": "精准折半核算（整只 125g / 319 kcal）：极低脂补上适度稳碳，承接早上 50g 高蛋白低碳早餐，稳住上午精力且不涨油，累计脂肪仅 13.0g！",
+          "comment": "10:01 与 11:03 分两次吃完一整只恰巴塔（约 125g / 319 kcal / 脂仅 4.0g）：搭配早上 50g 高蛋白高蔬早餐，上午合计 685 kcal / 蛋白 60.0g / 脂仅 15.0g！因碳水已达 74.7g，午晚餐轻主食、主攻瘦肉鱼虾与温热熟菜即可。",
           "items": [
             {
               "name": "鸡枞菌恰巴塔面包胚",
-              "portion": "0.5个（约62.5g，沿用同款实称校准值）",
-              "calories": 160,
-              "protein": 5.0,
-              "fat": 2.0,
-              "carbs": 29.4,
-              "fiber": 1.5
+              "portion": "1个整只（约125g，10:01与11:03各半个）",
+              "calories": 319,
+              "protein": 10.0,
+              "fat": 4.0,
+              "carbs": 58.8,
+              "fiber": 3.0
             }
           ]
         }
       ],
       "curatedAdvice": [
         {
-          "tag": "累计 526 kcal · 蛋白 55.0g · 脂仅 13.0g / 剩 1069 kcal",
+          "tag": "累计 685 kcal · 蛋白 60.0g · 脂仅 15.0g / 剩 910 kcal",
           "tone": "ok",
-          "text": "节奏极稳！半个恰巴塔补齐上午稳碳后总脂仍只有 13.0g，午晚餐空间高达 1069 kcal，各吃 38–45g 瘦蛋白即可轻松突破 130g+ 保肌线。"
+          "text": "上午整只恰巴塔补足稳碳后，总脂仍仅 15.0g（脂肪余量高达 31g）！午晚餐少/免精制主食，两餐合计补足 ~66–75g 瘦蛋白即可精准收官 1500–1595 kcal。"
         },
         {
-          "tag": "纤维已达 8.1g · 午晚改吃温热熟菜稳落 18–20g 黄金区",
+          "tag": "纤维已达 9.6g（半程过半）· 午晚吃温热无辣熟菜稳落 18–20g",
           "tone": "ok",
-          "text": "上午已均分 8.1g 纤维，接下来午晚餐避免再吃生冷大份沙拉，优先温热无辣熟软蔬菜（还需 ~10–12g 纤维），护胃护肠最稳。"
+          "text": "纤维进度非常舒服！午晚餐各配约 200g 温热无辣熟软蔬菜（避开大份生冷沙拉），即可精准落在 18–20g 护肠黄金区。"
         },
         {
-          "tag": "上午记得补纯温白水排钠暖胃（目标 2100 ml）",
+          "tag": "已饮水 515 ml（25%）· 下午工作杯 3 杯 + 晚间家用杯 1.5–2 杯满标",
           "tone": "info",
-          "text": "今日饮水尚未录入，上午优先用工作水杯（330 ml/杯）喝纯温白水暖胃助代谢；昨晚睡眠效率 91%（深睡 49 min / REM 101 min），状态很稳！"
+          "text": "已记今早家用水杯半杯（185 ml）+ 工作水杯 1 杯（330 ml），共 515 ml！下午用工作水杯再喝 3 杯纯温白水（+990 ml）+ 晚间家用水杯 1.5–2 杯即稳破 2100 ml。"
         }
       ]
     },
@@ -5929,22 +5929,22 @@
     "provider": "google_health",
     "deviceName": "Fitbit Google Air",
     "connected": true,
-    "lastSyncAt": "2026-12-25 10:02",
+    "lastSyncAt": "2026-12-25 11:04",
     "note": "已通过 Google Health API v4 接入 Fitbit Google Air，自动汇总步数、活动消耗、心率、HRV 与睡眠分期。",
     "dailyLogs": [
       {
         "date": "2026-12-25",
-        "steps": 778,
-        "distanceKm": 0.56,
-        "totalCalories": 934,
-        "activeCalories": 106,
+        "steps": 904,
+        "distanceKm": 0.66,
+        "totalCalories": 1031,
+        "activeCalories": 114,
         "activeZoneMinutes": 5,
         "activeZoneBreakdown": {
           "fatBurn": 5,
           "cardio": 0,
           "peak": 0
         },
-        "heartRateAvg": 63,
+        "heartRateAvg": 64,
         "heartRateMin": 41,
         "heartRateMax": 135,
         "restingHeartRate": 57,
