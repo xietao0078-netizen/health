@@ -2,7 +2,7 @@
   "meta": {
     "title": "XT 个人健康与营养仪表盘",
     "subtitle": "身体目标测算 · 每日饮食追踪 · 体检指标随访",
-    "lastUpdated": "2026-12-25 13:22",
+    "lastUpdated": "2026-12-25 15:04",
     "version": "v2.4",
     "githubRepo": "xietao0078-netizen/health",
     "githubBranch": "main",
@@ -146,8 +146,8 @@
     {
       "date": "2026-12-25",
       "weekday": "周五",
-      "updatedAt": "2026-12-25 13:22",
-      "waterMl": 715,
+      "updatedAt": "2026-12-25 15:04",
+      "waterMl": 1045,
       "meals": [
         {
           "id": "breakfast",
@@ -315,9 +315,9 @@
           "text": "再补 5.5–7.5g 温和纤维就完美：下午吃 1 个红苹果/皇帝柑（0 脂补果胶）+ 晚上清烫娃娃菜/白萝卜，护肠零负担。"
         },
         {
-          "tag": "已饮水 715 ml（34%）· 快餐与紫菜汤偏咸，下午狂补纯温白水排钠",
-          "tone": "warn",
-          "text": "本餐腌制炸鸡+紫菜蛋花汤钠偏高！下午工作水杯（330 ml）争取喝足 3 杯纯温白水（+990 ml）+ 晚间家用水杯 1.5 杯，稳破 2100 ml 满标排钠。"
+          "tag": "已饮水 1045 ml（50%）· 刚好过半！下班前再喝 1–2 杯工作杯+晚间 1.5 杯满标",
+          "tone": "info",
+          "text": "工作水杯已打卡第 2 杯（达 1045 ml / 50%）！还差 1055 ml：下班前再用工作水杯喝 1–2 杯纯温白水（+330～660 ml）+ 晚间家用水杯 1.5 杯，稳破 2100 ml 满标排掉午餐炸鸡和紫菜汤钠盐。"
         }
       ]
     },
@@ -5998,22 +5998,22 @@
     "provider": "google_health",
     "deviceName": "Fitbit Google Air",
     "connected": true,
-    "lastSyncAt": "2026-12-25 13:22",
+    "lastSyncAt": "2026-12-25 15:04",
     "note": "已通过 Google Health API v4 接入 Fitbit Google Air，自动汇总步数、活动消耗、心率、HRV 与睡眠分期。",
     "dailyLogs": [
       {
         "date": "2026-12-25",
-        "steps": 2630,
-        "distanceKm": 1.9,
-        "totalCalories": 1349,
-        "activeCalories": 215,
+        "steps": 2761,
+        "distanceKm": 2.0,
+        "totalCalories": 1512,
+        "activeCalories": 227,
         "activeZoneMinutes": 5,
         "activeZoneBreakdown": {
           "fatBurn": 5,
           "cardio": 0,
           "peak": 0
         },
-        "heartRateAvg": 66,
+        "heartRateAvg": 67,
         "heartRateMin": 41,
         "heartRateMax": 135,
         "restingHeartRate": 57,
