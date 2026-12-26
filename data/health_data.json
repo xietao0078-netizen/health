@@ -2,7 +2,7 @@
   "meta": {
     "title": "XT 个人健康与营养仪表盘",
     "subtitle": "身体目标测算 · 每日饮食追踪 · 体检指标随访",
-    "lastUpdated": "2026-12-26 10:08",
+    "lastUpdated": "2026-12-26 12:12",
     "version": "v2.4",
     "githubRepo": "xietao0078-netizen/health",
     "githubBranch": "main",
@@ -146,7 +146,7 @@
     {
       "date": "2026-12-26",
       "weekday": "周六",
-      "updatedAt": "2026-12-26 10:08",
+      "updatedAt": "2026-12-26 12:12",
       "waterMl": 185,
       "meals": [
         {
@@ -172,23 +172,74 @@
               "fiber": 1.9
             }
           ]
+        },
+        {
+          "id": "lunch",
+          "type": "午餐",
+          "time": "12:11",
+          "title": "九层塔牛肉饭（含荷包蛋 · 留底少许饭）+ 简拌西兰苔（红油酱汁全留剩）",
+          "calories": 730,
+          "protein": 41.0,
+          "fat": 32.0,
+          "carbs": 71.1,
+          "fiber": 5.5,
+          "rating": "良好",
+          "comment": "果断避开了高油芥末虾与凉拌荷包蛋，且将简拌西兰苔碗底整层红油酱汁与干辣椒全留剩（省下 100+ kcal 红油与钠）！因早午碳水已达 104g、脂肪 33.0g、蛋白仅 44.6g，晚餐走零主食、极低脂超高纯瘦蛋白（~80g 蛋白）路线即可完美闭环。",
+          "items": [
+            {
+              "name": "九层塔炒牛肉末（含少量洋葱与黄瓜片）",
+              "portion": "约140g熟重（沿用12-06同款校准值）",
+              "calories": 275,
+              "protein": 24.5,
+              "fat": 17.5,
+              "carbs": 4.5,
+              "fiber": 0.8
+            },
+            {
+              "name": "油煎荷包蛋",
+              "portion": "1个整蛋（带微焦煎边）",
+              "calories": 112,
+              "protein": 6.6,
+              "fat": 9.3,
+              "carbs": 0.4,
+              "fiber": 0.0
+            },
+            {
+              "name": "白米饭（实际食用部分）",
+              "portion": "约220g（碗底留剩约30g浸汁米饭）",
+              "calories": 255,
+              "protein": 5.7,
+              "fat": 0.7,
+              "carbs": 57.0,
+              "fiber": 0.7
+            },
+            {
+              "name": "简拌西兰苔",
+              "portion": "约150g（碗底全部红油酱汁未喝）",
+              "calories": 88,
+              "protein": 4.2,
+              "fat": 4.5,
+              "carbs": 9.2,
+              "fiber": 4.0
+            }
+          ]
         }
       ],
       "curatedAdvice": [
         {
-          "tag": "极轻开局 158 kcal · 剩 1437 kcal / 午晚重点拉满 122g+ 蛋白",
+          "tag": "累计 888 kcal · 距 1595 剩 707 kcal · 晚餐核心：补 81g+ 纯瘦蛋白（脂 ≤13g）",
           "tone": "ok",
-          "text": "周六预算超级宽裕（脂肪余量高达 45g）！早上仅吃杂粮煎饼皮蛋白偏低，午晚餐重点安排鸡胸/瘦牛肉/鱼虾/蛋清，各稳拿 55–65g 蛋白即可轻松达标。"
+          "text": "早午脂肪 33.0g、碳水 104g 均已到位！晚餐不加米面，主攻 230–260g 熟鸡胸/乌鱼片/虾仁/清蒸鱼/卤牛腱（清煮或 ≤3g 油），一口气补足 ~80g+ 蛋白即可稳收 1520–1595 kcal！"
         },
         {
-          "tag": "守住昨夜满分香蕉便 · 今日补足果胶水果 + 无辣熟菜至 18–20g",
-          "tone": "ok",
-          "text": "昨夜 23:39 已重回标准 Bristol 4 型！今天上午/下午加 1 份果胶水果（苹果/橙/皇帝柑/金桔）+ 午晚温热无辣熟菜，把纤维稳推回 18–20g 黄金区。"
-        },
-        {
-          "tag": "昨晚深睡 82 min（效率 97%）！今日饮水 185 ml，白天均匀冲 2100 ml",
+          "tag": "纤维已达 7.4g · 下午加 1 份果胶水果 + 晚餐严格无辣温热熟菜",
           "tone": "info",
-          "text": "昨晚实睡 7h 15m、深睡翻倍至 82 min 状态极佳！昨日 Fitbit 最终消耗已自动回补至 2472 kcal（净缺口 803 kcal）；今天记得延续昨日 101% 满标补水节奏。"
+          "text": "午餐牛肉饭与西兰苔略带微辣底味，下午吃 1 个红苹果/爱媛橙或 3–4 颗金桔补果胶护肠，晚餐再配 250g 严格无辣水煮/清烫熟菜（娃娃菜/萝卜/冬瓜）稳落 17–19g。"
+        },
+        {
+          "tag": "目前仅饮水 185 ml（9%）· 下午抓紧喝纯温白水排钠冲 2100 ml",
+          "tone": "warn",
+          "text": "还差 1915 ml！午餐外食略咸且微辣，从现在到 21:30 前用家用水杯（370 ml）分次喝足 5 杯纯温白水即可轻松破 2035 ml 排钠护肠！"
         }
       ]
     },
@@ -6098,16 +6149,16 @@
     "provider": "google_health",
     "deviceName": "Fitbit Google Air",
     "connected": true,
-    "lastSyncAt": "2026-12-26 10:08",
+    "lastSyncAt": "2026-12-26 12:12",
     "note": "已通过 Google Health API v4 接入 Fitbit Google Air，自动汇总步数、活动消耗、心率、HRV 与睡眠分期。",
     "dailyLogs": [
       {
         "date": "2026-12-26",
-        "steps": 364,
-        "distanceKm": 0.26,
-        "totalCalories": 903,
-        "activeCalories": 81,
-        "heartRateAvg": 62,
+        "steps": 665,
+        "distanceKm": 0.48,
+        "totalCalories": 1132,
+        "activeCalories": 122,
+        "heartRateAvg": 63,
         "heartRateMin": 46,
         "heartRateMax": 108,
         "restingHeartRate": 58,
@@ -6125,7 +6176,17 @@
           "deepMin": 82,
           "lightMin": 267,
           "remMin": 86
-        }
+        },
+        "exercises": [
+          {
+            "name": "Playing music",
+            "startTime": "09:21",
+            "durationMin": 36,
+            "calories": 129,
+            "distanceKm": null,
+            "avgHr": 97
+          }
+        ]
       },
       {
         "date": "2026-12-25",
