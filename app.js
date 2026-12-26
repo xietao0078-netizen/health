@@ -741,6 +741,7 @@
       modeLabel,
       targetCalories,
       actualDeficit,
+      paceDeficit: userGoals.paceDeficit,
       proteinG,
       fatG,
       carbsG,
@@ -2079,15 +2080,16 @@
 
     if (kcalBurned != null && kcalBurned >= 1400 && totals.calories > 0) {
       const realDeficit = Math.round(kcalBurned - totals.calories);
-      if (realDeficit >= targets.paceDeficit + 250) {
-        const buffer = Math.min(250, Math.round((realDeficit - targets.paceDeficit) * 0.5));
+      const goalDeficit = Number(targets?.paceDeficit ?? targets?.actualDeficit ?? userGoals?.paceDeficit) || 550;
+      if (realDeficit >= goalDeficit + 250) {
+        const buffer = Math.min(250, Math.round((realDeficit - goalDeficit) * 0.5));
         return {
           tag: "手环联动建议 · 运动日补给",
           tone: "ok",
-          text: `当日手环实测总消耗 ${kcalBurned} kcal，实测缺口达 ${realDeficit} kcal（超出目标缺口 ${targets.paceDeficit} kcal）。为防掉肌或过度饥饿，可安心额外补约 ${buffer} kcal 优质蛋白或慢碳（如鸡蛋、无糖酸奶、少量杂粮）。`,
+          text: `当日手环实测总消耗 ${kcalBurned} kcal，实测缺口达 ${realDeficit} kcal（超出目标缺口 ${goalDeficit} kcal）。为防掉肌或过度饥饿，可安心额外补约 ${buffer} kcal 优质蛋白或慢碳（如鸡蛋、无糖酸奶、少量杂粮）。`,
         };
       }
-      if (realDeficit >= targets.paceDeficit - 120) {
+      if (realDeficit >= goalDeficit - 120) {
         return {
           tag: "手环联动建议 · 缺口精准",
           tone: "ok",
@@ -2098,7 +2100,7 @@
         return {
           tag: "手环联动建议 · 缺口偏温和",
           tone: "info",
-          text: `手环实测消耗 ${kcalBurned} kcal，当前实测缺口 ${realDeficit} kcal（低于目标 ${targets.paceDeficit} kcal）。饭后散步 20–30 分钟即可把今日缺口补到位，也有助餐后控糖护肠。`,
+          text: `手环实测消耗 ${kcalBurned} kcal，当前实测缺口 ${realDeficit} kcal（低于目标 ${goalDeficit} kcal）。饭后散步 20–30 分钟即可把今日缺口补到位，也有助餐后控糖护肠。`,
         };
       }
       return {
@@ -2174,21 +2176,22 @@
           `<span class="wearable-bridge-chip">手环消耗 <strong>${kcalBurned} kcal</strong>（实测${defLabel}）</span>`
         );
         if (totals.calories > 0) {
-          if (realDeficit >= targets.paceDeficit + 250) {
-            const buf = Math.min(250, Math.round((realDeficit - targets.paceDeficit) * 0.5));
+          const goalDeficit = Number(targets?.paceDeficit ?? targets?.actualDeficit ?? userGoals?.paceDeficit) || 550;
+          if (realDeficit >= goalDeficit + 250) {
+            const buf = Math.min(250, Math.round((realDeficit - goalDeficit) * 0.5));
             verdict = {
               tone: "ok",
-              text: `🔥 自动结论：今日活动消耗给力，实测缺口（${realDeficit} kcal）大于目标，可安心多补约 ${buf} kcal 优质蛋白/慢碳防掉肌。`,
+              text: `🔥 自动结论：今日活动消耗给力，实测缺口（${realDeficit} kcal）大于目标（${goalDeficit} kcal），可安心多补约 ${buf} kcal 优质蛋白/慢碳防掉肌。`,
             };
-          } else if (realDeficit >= targets.paceDeficit - 120) {
+          } else if (realDeficit >= goalDeficit - 120) {
             verdict = {
               tone: "ok",
-              text: `✅ 自动结论：实测热量缺口 ${realDeficit} kcal 与目标（${targets.paceDeficit} kcal）非常吻合，稳步减脂保肌中。`,
+              text: `✅ 自动结论：实测热量缺口 ${realDeficit} kcal 与目标（${goalDeficit} kcal）非常吻合，稳步减脂保肌中。`,
             };
           } else if (realDeficit > 0) {
             verdict = {
               tone: "info",
-              text: `💡 自动结论：当前实测缺口 ${realDeficit} kcal 略偏温和，饭后散步 20–30 分钟即可拉齐目标缺口。`,
+              text: `💡 自动结论：当前实测缺口 ${realDeficit} kcal 略偏温和（目标 ${goalDeficit} kcal），饭后散步 20–30 分钟即可拉齐目标缺口。`,
             };
           } else {
             verdict = {
