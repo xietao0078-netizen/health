@@ -205,7 +205,7 @@
         <div class="card-head">
           <div>
             <h2>热量日历与周期总差异</h2>
-            <p class="section-desc">对比每日实际摄入与当前目标热量（点击有记录的日期可直接查看当天明细）</p>
+            <p class="section-desc">对比每日实际摄入与总消耗（优先采用手环实测总消耗，无手环日按估算 TDEE；点击日期可查看明细）</p>
           </div>
           <div class="cal-nav-bar">
             <button class="btn-ghost btn-xs" id="cal-prev-btn" type="button" aria-label="上个月">‹ 上月</button>
@@ -217,9 +217,9 @@
 
         <!-- Legend -->
         <div class="cal-legend">
-          <span><i class="cal-dot ok"></i>低于/达标（≤目标）</span>
-          <span><i class="cal-dot warn"></i>略微超出（+1%～10%）</span>
-          <span><i class="cal-dot over"></i>明显超出（&gt;10%）</span>
+          <span><i class="cal-dot ok"></i><span id="cal-legend-ok">达标缺口（≤消耗-550）</span></span>
+          <span><i class="cal-dot warn"></i>温和缺口（未满目标缺口）</span>
+          <span><i class="cal-dot over"></i>热量盈余（&gt;总消耗）</span>
           <span><i class="cal-dot empty"></i>无记录（不计入差异）</span>
         </div>
 
@@ -229,7 +229,7 @@
         </div>
         <div class="cal-grid" id="calorie-calendar-grid"></div>
 
-        <!-- 7d / 15d / 30d Cumulative Difference Cards -->
+        <!-- 7d / 30d / 6m Cumulative Net Calorie Difference Cards -->
         <div class="period-diff-grid period-diff-below" id="period-diff-grid"></div>
       </section>
 
@@ -801,6 +801,6 @@
     </button>
   </nav>
 
-  <script src="./app.js?v=2.11"></script>
+  <script src="./app.js?v=2.12"></script>
 </body>
 </html>

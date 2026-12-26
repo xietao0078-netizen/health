@@ -2663,75 +2663,101 @@
   }
 
   function renderCalorieCalendar(targets) {
-    const targetKcal = targets.targetCalories;
+    const goalDeficit = Math.max(0, Number(targets?.paceDeficit ?? targets?.actualDeficit ?? userGoals?.paceDeficit) || 550);
+    const fallbackTdee = Math.round(Number(targets?.tdee) || 2145);
     const logs = healthData.dietLogs || [];
     const dayTotalsMap = {};
+
+    // Update legend text dynamically with current daily deficit goal
+    const legendOkEl = $("#cal-legend-ok");
+    if (legendOkEl) {
+      legendOkEl.textContent = goalDeficit > 0 ? `达标缺口（≤消耗-${goalDeficit}）` : "热量达标（≤总消耗）";
+    }
 
     logs.forEach((day) => {
       if (!day.meals || day.meals.length === 0) return;
       const sumKcal = Math.round(summarizeDayMeals(day).calories);
       if (sumKcal > 0) {
+        const wDay = getWearableDayByDate(day.date);
+        const hasValidWearableBurn = wDay && wDay.totalCalories != null && Number(wDay.totalCalories) >= 1400;
+        const burnKcal = hasValidWearableBurn ? Math.round(Number(wDay.totalCalories)) : fallbackTdee;
+        const burnSource = hasValidWearableBurn ? "wearable" : "tdee";
         dayTotalsMap[day.date] = {
           calories: sumKcal,
-          diff: sumKcal - targetKcal,
+          burnKcal,
+          burnSource,
+          diff: sumKcal - burnKcal,
           mealsCount: day.meals.length,
         };
       }
     });
 
-    // 1. Render 7 / 15 / 30 days cumulative diff cards (counting logged days only)
+    // 1. Render 7d / 30d / 6m cumulative net calorie diff cards (counting logged days only)
     const today = new Date();
     const todayMidnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
     const todayStr = formatDateYMD(todayMidnight);
 
-    const windows = [7, 15, 30];
+    const windows = [
+      { key: "7d", days: 7, label: "近 7 天总差异" },
+      { key: "30d", days: 30, label: "近 30 天总差异" },
+      { key: "6m", months: 6, label: "近 6 个月总差异" },
+    ];
     $("#period-diff-grid").innerHTML = windows
-      .map((days) => {
+      .map((win) => {
         const startDate = new Date(todayMidnight);
-        startDate.setDate(startDate.getDate() - (days - 1));
+        if (win.months) {
+          startDate.setMonth(startDate.getMonth() - win.months);
+          startDate.setDate(startDate.getDate() + 1);
+        } else {
+          startDate.setDate(startDate.getDate() - (win.days - 1));
+        }
         const startStr = formatDateYMD(startDate);
 
         let loggedCount = 0;
         let totalDiff = 0;
         let totalIntake = 0;
+        let totalBurn = 0;
         Object.entries(dayTotalsMap).forEach(([dateStr, info]) => {
           if (dateStr >= startStr && dateStr <= todayStr) {
             loggedCount += 1;
             totalDiff += info.diff;
             totalIntake += info.calories;
+            totalBurn += info.burnKcal;
           }
         });
 
         if (loggedCount === 0) {
           return `
             <div class="period-diff-tile">
-              <div class="period-top"><span>近 ${days} 天总差异</span><span class="pill-tag muted">0 天</span></div>
+              <div class="period-top"><span>${win.label}</span><span class="pill-tag muted">0 天</span></div>
               <div class="period-val">暂无记录</div>
-              <div class="period-sub">记录饮食后自动累计与目标热量之差</div>
+              <div class="period-sub">记录饮食后自动累计摄入与总消耗之差</div>
             </div>
           `;
         }
 
         const avgDiff = Math.round(totalDiff / loggedCount);
         const avgIntake = Math.round(totalIntake / loggedCount);
-        const isUnder = totalDiff < 0;
-        const isOver = totalDiff > 0;
-        const tone = isUnder ? "tone-ok" : isOver ? (totalDiff / (targetKcal * loggedCount) > 0.1 ? "tone-over" : "tone-warn") : "tone-ok";
-        const badgeCls = isUnder ? "ok" : isOver ? (tone === "tone-over" ? "err" : "warn") : "ok";
-        const badgeText = isUnder ? "低于目标" : isOver ? "超出目标" : "刚好持平";
+        const avgBurn = Math.round(totalBurn / loggedCount);
+        const targetTotalDiff = -goalDeficit * loggedCount;
+        const isGoalMet = totalDiff <= targetTotalDiff;
+        const isOverBurn = totalDiff > 0;
+        const tone = isGoalMet ? "tone-ok" : isOverBurn ? "tone-over" : "tone-warn";
+        const badgeCls = isGoalMet ? "ok" : isOverBurn ? "err" : "warn";
+        const badgeText = isGoalMet ? "缺口达标" : isOverBurn ? "热量盈余" : "温和缺口";
         const sign = totalDiff > 0 ? "+" : "";
         const avgSign = avgDiff > 0 ? "+" : "";
         const fatEq = (Math.abs(totalDiff) / 7700).toFixed(2);
-        const fatNote = Math.abs(totalDiff) >= 80 ? ` · 约合 ${fatEq}kg 脂肪` : "";
+        const fatNote = Math.abs(totalDiff) >= 80 ? (totalDiff < 0 ? ` · 约减脂 ${fatEq}kg` : ` · 约增脂 ${fatEq}kg`) : "";
 
         return `
           <div class="period-diff-tile ${tone}">
             <div class="period-top">
-              <span>近 ${days} 天总差异</span>
+              <span>${win.label}</span>
               <span class="pill-tag ${badgeCls}">${badgeText}</span>
             </div>
             <div class="period-val">${sign}${totalDiff} kcal</div>
-            <div class="period-sub">已记 ${loggedCount} 天 · 日均 ${avgIntake} kcal（${avgSign}${avgDiff}）${fatNote}</div>
+            <div class="period-sub">已记 ${loggedCount} 天 · 日均摄入 ${avgIntake} / 消耗 ${avgBurn}（${avgSign}${avgDiff}）${fatNote}</div>
           </div>
         `;
       })
@@ -2759,8 +2785,7 @@
       let statusCls = "";
       let bodyHtml = `<span class="cal-empty-dash">—</span>`;
       if (info) {
-        const ratio = info.calories / targetKcal;
-        statusCls = ratio <= 1.0 ? "status-ok" : ratio <= 1.1 ? "status-warn" : "status-over";
+        statusCls = info.diff <= -goalDeficit ? "status-ok" : info.diff <= 0 ? "status-warn" : "status-over";
         const diffSign = info.diff > 0 ? "+" : "";
         bodyHtml = `
           <span class="cal-kcal">${info.calories}</span>
@@ -2769,8 +2794,9 @@
       }
 
       const classes = ["cal-cell", statusCls, isToday ? "is-today" : "", isSelected ? "is-selected" : ""].filter(Boolean).join(" ");
+      const burnLabel = info ? (info.burnSource === "wearable" ? "手环实测" : "估算TDEE") : "";
       const titleText = info
-        ? `${dateStr}：摄入 ${info.calories} kcal，目标 ${targetKcal} kcal（${info.diff > 0 ? "超出 " + info.diff : "低于 " + Math.abs(info.diff)} kcal）`
+        ? `${dateStr}：摄入 ${info.calories} kcal，总消耗 ${info.burnKcal} kcal（${burnLabel}），净差异 ${info.diff > 0 ? "+" + info.diff : info.diff} kcal`
         : `${dateStr}：暂无饮食记录`;
 
       cellsHtml += `
