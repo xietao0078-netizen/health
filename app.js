@@ -2674,14 +2674,33 @@
       legendOkEl.textContent = goalDeficit > 0 ? `达标缺口（≤消耗-${goalDeficit}）` : "热量达标（≤总消耗）";
     }
 
+    const today = new Date();
+    const todayMidnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    const todayStr = formatDateYMD(todayMidnight);
+
     logs.forEach((day) => {
       if (!day.meals || day.meals.length === 0) return;
       const sumKcal = Math.round(summarizeDayMeals(day).calories);
       if (sumKcal > 0) {
+        const isTodayDate = day.date === todayStr;
         const wDay = getWearableDayByDate(day.date);
-        const hasValidWearableBurn = wDay && wDay.totalCalories != null && Number(wDay.totalCalories) >= 1400;
-        const burnKcal = hasValidWearableBurn ? Math.round(Number(wDay.totalCalories)) : fallbackTdee;
-        const burnSource = hasValidWearableBurn ? "wearable" : "tdee";
+        const rawWearableBurn = wDay && wDay.totalCalories != null ? Math.round(Number(wDay.totalCalories)) : null;
+        let burnKcal;
+        let burnSource;
+        if (isTodayDate) {
+          // Today is still in progress: use max(live wearable burn, fallback TDEE) to avoid false afternoon deficit dip
+          if (rawWearableBurn != null && rawWearableBurn > fallbackTdee) {
+            burnKcal = rawWearableBurn;
+            burnSource = "wearable_today";
+          } else {
+            burnKcal = fallbackTdee;
+            burnSource = "tdee_today";
+          }
+        } else {
+          const hasValidWearableBurn = rawWearableBurn != null && rawWearableBurn >= 1400;
+          burnKcal = hasValidWearableBurn ? rawWearableBurn : fallbackTdee;
+          burnSource = hasValidWearableBurn ? "wearable" : "tdee";
+        }
         dayTotalsMap[day.date] = {
           calories: sumKcal,
           burnKcal,
@@ -2693,9 +2712,6 @@
     });
 
     // 1. Render 7d / 30d / 6m cumulative net calorie diff cards (counting logged days only)
-    const today = new Date();
-    const todayMidnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-    const todayStr = formatDateYMD(todayMidnight);
 
     const windows = [
       { key: "7d", days: 7, label: "近 7 天总差异" },
@@ -2794,7 +2810,15 @@
       }
 
       const classes = ["cal-cell", statusCls, isToday ? "is-today" : "", isSelected ? "is-selected" : ""].filter(Boolean).join(" ");
-      const burnLabel = info ? (info.burnSource === "wearable" ? "手环实测" : "估算TDEE") : "";
+      const burnLabel = info
+        ? info.burnSource === "wearable"
+          ? "手环实测"
+          : info.burnSource === "wearable_today"
+            ? "手环实时·统计中"
+            : info.burnSource === "tdee_today"
+              ? "估算TDEE·今日统计中"
+              : "估算TDEE"
+        : "";
       const titleText = info
         ? `${dateStr}：摄入 ${info.calories} kcal，总消耗 ${info.burnKcal} kcal（${burnLabel}），净差异 ${info.diff > 0 ? "+" + info.diff : info.diff} kcal`
         : `${dateStr}：暂无饮食记录`;
