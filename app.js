@@ -2819,13 +2819,19 @@
               ? "估算TDEE·今日统计中"
               : "估算TDEE"
         : "";
+      const isWearableBurn = Boolean(
+        info && (info.burnSource === "wearable" || info.burnSource === "wearable_today")
+      );
+      const wearableBadgeHtml = isWearableBurn
+        ? `<svg class="cal-wearable-icon" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><rect x="4" y="0.4" width="4" height="2" rx="0.7" fill="currentColor" opacity="0.72"/><rect x="2.6" y="2.2" width="6.8" height="7.6" rx="1.9" fill="none" stroke="currentColor" stroke-width="1.35"/><rect x="4" y="9.6" width="4" height="2" rx="0.7" fill="currentColor" opacity="0.72"/></svg>`
+        : "";
       const titleText = info
         ? `${dateStr}：摄入 ${info.calories} kcal，总消耗 ${info.burnKcal} kcal（${burnLabel}），净差异 ${info.diff > 0 ? "+" + info.diff : info.diff} kcal`
         : `${dateStr}：暂无饮食记录`;
 
       cellsHtml += `
         <button class="${classes}" type="button" data-cal-date="${dateStr}" title="${titleText}">
-          <span class="cal-day-num">${dayNum}</span>
+          <span class="cal-day-num">${dayNum}${wearableBadgeHtml}</span>
           ${bodyHtml}
         </button>
       `;

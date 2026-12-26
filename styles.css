@@ -1821,6 +1821,12 @@ input[type="range"] {
   margin-bottom: 10px;
 }
 
+.cal-legend-wearable {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
 .cal-dot {
   display: inline-block;
   width: 9px;
@@ -1905,10 +1911,27 @@ input[type="range"] {
 }
 
 .cal-day-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
   font-size: 0.78rem;
   font-weight: 800;
   color: var(--ink-soft);
   line-height: 1;
+}
+
+.cal-wearable-icon {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  color: var(--primary);
+  opacity: 0.92;
+}
+
+.cal-legend-wearable .cal-wearable-icon {
+  width: 11px;
+  height: 11px;
 }
 
 .cal-cell.is-today .cal-day-num {
