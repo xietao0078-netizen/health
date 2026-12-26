@@ -2,7 +2,7 @@
   "meta": {
     "title": "XT 个人健康与营养仪表盘",
     "subtitle": "身体目标测算 · 每日饮食追踪 · 体检指标随访",
-    "lastUpdated": "2026-12-26 21:33",
+    "lastUpdated": "2026-12-26 22:41",
     "version": "v2.4",
     "githubRepo": "xietao0078-netizen/health",
     "githubBranch": "main",
@@ -146,8 +146,8 @@
     {
       "date": "2026-12-26",
       "weekday": "周六",
-      "updatedAt": "2026-12-26 21:33",
-      "waterMl": 1325,
+      "updatedAt": "2026-12-26 22:41",
+      "waterMl": 1860,
       "meals": [
         {
           "id": "breakfast",
@@ -344,19 +344,19 @@
       ],
       "curatedAdvice": [
         {
-          "tag": "全天 1765 kcal vs Fitbit 2860 kcal（12,270 步）· 狂赚 ~1100–1250 净缺口！",
+          "tag": "全天 1765 kcal vs Fitbit 3045 kcal（12,770 步）· 狂赚 1280+ 净缺口！",
           "tone": "ok",
-          "text": "周六万步燃脂大丰收日！午夜总消耗预计破 3000 kcal，全天蛋白质 124.0g 稳守保肌线；明天回归低脂（<46g）即可把今日 59.8g 脂肪轻松拉平。"
+          "text": "周六万步破 3000 消耗大丰收日！截至 22:41 总消耗已达 3045 kcal（活跃 865 kcal），全天蛋白质 124.0g 稳守保肌线；明天回归低脂（<46g）即可把今日 59.8g 脂肪轻松拉平。"
         },
         {
-          "tag": "今日纤维 25.0g（晚间 17.6g 偏集中）· 喝杯温白水暖胃，明日回归 18–20g",
+          "tag": "今日纤维 25.0g（晚间 17.6g 偏集中）· 明日回归 18–20g 温和熟菜",
           "tone": "info",
-          "text": "晚间 1 小时内叠了 5 颗金桔 + 杂蔬沙拉 + 杂粮皮，睡前喝温白水暖胃助消化；明天若大便略偏软属正常，三餐均分温和熟菜至 18–20g 即可。"
+          "text": "晚间集中吃了 5 颗金桔 + 杂蔬沙拉 + 杂粮皮，明天若大便略偏软属正常反应，三餐均分温和熟菜回 18–20g 即可。"
         },
         {
-          "tag": "已饮水 1325 ml（63%）· 万步耗水多，睡前补 1 杯温白水、明早补足",
-          "tone": "warn",
-          "text": "今天暴走 12,270 步出汗耗水多，22:00 前先分次喝 1 杯家用水杯温白水（+370 ml → 1695 ml）暖胃排钠，明早起床第一时间喝足 350–500 ml 温白水！"
+          "tag": "已饮水 1860 ml（89%）· 补水到位！睡前不用再喝防起夜",
+          "tone": "ok",
+          "text": "补记 535 ml 矿泉水后今日饮水稳达 1860 ml（89%）！已近 23 点无需再喝水，明早起床第一杯喝足 350–500 ml 温白水，期待明早称重新惊喜！"
         }
       ]
     },
@@ -6266,15 +6266,15 @@
     "provider": "google_health",
     "deviceName": "Fitbit Google Air",
     "connected": true,
-    "lastSyncAt": "2026-12-26 21:30",
+    "lastSyncAt": "2026-12-26 22:41",
     "note": "已通过 Google Health API v4 接入 Fitbit Google Air，自动汇总步数、活动消耗、心率、HRV 与睡眠分期。",
     "dailyLogs": [
       {
         "date": "2026-12-26",
-        "steps": 12270,
-        "distanceKm": 8.85,
-        "totalCalories": 2860,
-        "activeCalories": 813,
+        "steps": 12770,
+        "distanceKm": 9.21,
+        "totalCalories": 3045,
+        "activeCalories": 865,
         "heartRateAvg": 72,
         "heartRateMin": 46,
         "heartRateMax": 123,
