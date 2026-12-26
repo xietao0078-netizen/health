@@ -187,9 +187,34 @@ def validate() -> list[str]:
                     if sl is not None and not isinstance(sl, dict):
                         errors.append(f"{wtag} sleep 必须是对象")
 
+    # 4. bodyMetrics.bedtimeWeights 可选校验（睡前体重反推手环偏差用）
+    bm = data.get("bodyMetrics")
+    if isinstance(bm, dict) and bm.get("bedtimeWeights") is not None:
+        bw = bm.get("bedtimeWeights")
+        if not isinstance(bw, list):
+            errors.append("bodyMetrics.bedtimeWeights 必须是列表")
+        else:
+            bw_seen = set()
+            for b_idx, rec in enumerate(bw):
+                if not isinstance(rec, dict):
+                    errors.append(f"bedtimeWeights[{b_idx}] 不是对象")
+                    continue
+                bdate = rec.get("date", "")
+                btag = f"[bedtimeWeight:{bdate or f'#{b_idx}'}]"
+                if not isinstance(bdate, str) or not DATE_RE.match(bdate):
+                    errors.append(f"{btag} date 格式错误：{bdate!r}")
+                elif bdate in bw_seen:
+                    errors.append(f"{btag} 存在重复日期睡前体重")
+                else:
+                    bw_seen.add(bdate)
+                wval = rec.get("weightKg")
+                if not isinstance(wval, (int, float)) or isinstance(wval, bool) or not (30 <= wval <= 200):
+                    errors.append(f"{btag} weightKg 必须为合理体重数字（30-200）：{wval!r}")
+
     if not errors:
         w_cnt = len(wearable.get("dailyLogs", [])) if isinstance(wearable, dict) and isinstance(wearable.get("dailyLogs"), list) else 0
-        print(f"✅ 数据强校验通过：共校验 {len(diet_logs)} 天饮食、{total_meals} 餐、{w_cnt} 天穿戴记录，字段与宏量加和全部一致！")
+        bw_cnt = len(bm.get("bedtimeWeights", [])) if isinstance(bm, dict) and isinstance(bm.get("bedtimeWeights"), list) else 0
+        print(f"✅ 数据强校验通过：共校验 {len(diet_logs)} 天饮食、{total_meals} 餐、{w_cnt} 天穿戴记录、{bw_cnt} 晚睡前体重，字段与宏量加和全部一致！")
 
     return errors
 
