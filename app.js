@@ -1910,11 +1910,15 @@
     return getWearableLogs().find((d) => d.date === dateStr) || null;
   }
 
-  function getBedtimeWeights() {
-    const list = healthData?.bodyMetrics?.bedtimeWeights;
+  function getMorningWeightsSinceWearable(firstWearableDate) {
+    const list = healthData?.bodyMetrics?.weightHistory;
     if (!Array.isArray(list)) return [];
     return list
-      .filter((r) => r && r.date && r.weightKg != null && !Number.isNaN(Number(r.weightKg)))
+      .filter((r) => {
+        if (!r || !r.date || r.weightKg == null || Number.isNaN(Number(r.weightKg))) return false;
+        if (firstWearableDate && String(r.date).localeCompare(firstWearableDate) < 0) return false;
+        return true;
+      })
       .map((r) => ({ ...r, weightKg: Number(r.weightKg) }))
       .sort((a, b) => String(a.date).localeCompare(String(b.date)));
   }
@@ -1933,19 +1937,23 @@
   }
 
   function analyzeWearableAccuracy(targets) {
-    const allBedtime = getBedtimeWeights();
     const wearableLogs = getWearableLogs();
-    const recentCompleteWearable = wearableLogs
-      .slice(0, 14)
-      .filter((d) => d.totalCalories != null && Number(d.totalCalories) >= 1400);
+    const validWearableLogs = wearableLogs.filter((d) => d.totalCalories != null && Number(d.totalCalories) >= 1400);
+    const recentCompleteWearable = validWearableLogs.slice(0, 14);
     const recentAvgWearable =
       recentCompleteWearable.length > 0
         ? Math.round(
             recentCompleteWearable.reduce((s, d) => s + Number(d.totalCalories), 0) / recentCompleteWearable.length
           )
         : null;
+    const firstValidWearableDate =
+      validWearableLogs.length > 0
+        ? validWearableLogs.map((d) => String(d.date)).sort((a, b) => a.localeCompare(b))[0]
+        : null;
 
-    if (allBedtime.length === 0) {
+    const allMorningWeights = getMorningWeightsSinceWearable(firstValidWearableDate);
+
+    if (allMorningWeights.length === 0) {
       return {
         status: "waiting",
         count: 0,
@@ -1956,14 +1964,14 @@
       };
     }
 
-    const latestDate = allBedtime[allBedtime.length - 1].date;
-    const windowWeights = allBedtime.filter((r) => daysBetweenYmd(r.date, latestDate) <= 30);
+    const latestDate = allMorningWeights[allMorningWeights.length - 1].date;
+    const windowWeights = allMorningWeights.filter((r) => daysBetweenYmd(r.date, latestDate) <= 30);
     const startDate = windowWeights[0].date;
     const endDate = windowWeights[windowWeights.length - 1].date;
     const spanDays = Math.max(0, daysBetweenYmd(startDate, endDate));
     const latestWeight = windowWeights[windowWeights.length - 1].weightKg;
 
-    // 线性回归斜率（kg/天），滤除单晚晚餐/饮水/盐分波动
+    // 线性回归斜率（kg/天），滤除单日水分/盐分小幅波动
     let slopeKgPerDay = 0;
     if (windowWeights.length >= 2 && spanDays >= 1) {
       const xs = windowWeights.map((r) => daysBetweenYmd(startDate, r.date));
@@ -1982,7 +1990,8 @@
     }
     const trendDeltaKg = Math.round(slopeKgPerDay * spanDays * 100) / 100;
 
-    // 能量平衡窗口 (startDate, endDate]：次日饮食与消耗共同决定下一晚睡前体重变化
+    // 晨起空腹能量平衡窗口 [startDate, endDate)：
+    // startDate 晨起称重后开始当日饮食与消耗，决定次日晨起体重，直至 endDate 晨起前一天
     const dietMap = {};
     (healthData?.dietLogs || []).forEach((day) => {
       if (!day || !day.date || !Array.isArray(day.meals) || day.meals.length === 0) return;
@@ -1990,17 +1999,15 @@
       if (kcal > 0) dietMap[day.date] = kcal;
     });
     const wearableMap = {};
-    wearableLogs.forEach((w) => {
-      if (w && w.date && w.totalCalories != null && Number(w.totalCalories) >= 1400) {
-        wearableMap[w.date] = Math.round(Number(w.totalCalories));
-      }
+    validWearableLogs.forEach((w) => {
+      wearableMap[w.date] = Math.round(Number(w.totalCalories));
     });
 
     let matchedDays = 0;
     let sumIntake = 0;
     let sumWearableBurn = 0;
     Object.keys(dietMap).forEach((d) => {
-      if (daysBetweenYmd(startDate, d) > 0 && daysBetweenYmd(d, endDate) >= 0 && wearableMap[d] != null) {
+      if (daysBetweenYmd(startDate, d) >= 0 && daysBetweenYmd(d, endDate) > 0 && wearableMap[d] != null) {
         matchedDays += 1;
         sumIntake += dietMap[d];
         sumWearableBurn += wearableMap[d];
@@ -2078,7 +2085,7 @@
         : null;
     const accuracy = analyzeWearableAccuracy(targets);
 
-    // 1) 体重变化反推手环精准度校验（睡前体重线性回归 + 饮食摄入 vs 手环消耗）
+    // 1) 晨起空腹体重反推手环精准度校验（线性回归去噪 + 饮食摄入 vs 手环消耗）
     let tdeeInsight;
     if (accuracy.status === "waiting") {
       const refWearable =
@@ -2089,7 +2096,7 @@
         tag: "手环精准度校验 · 待启动",
         badge: "0/30 天",
         tone: "info",
-        text: `已切换为「睡前体重反推手环偏差」模式。今晚开始每晚睡前记录体重，满 14 天输出初步偏差，满 30 天生成最终精准度结论；${refWearable}`,
+        text: `已切换为「晨起空腹体重反推手环偏差」模式。明早起每天记录晨起空腹体重，满 14 天输出初步偏差，满 30 天生成最终精准度结论；${refWearable}`,
       };
     } else if (accuracy.status === "collecting") {
       const progressDay = Math.min(30, Math.max(1, accuracy.spanDays + 1));
@@ -2103,7 +2110,7 @@
         tag: "手环精准度校验中",
         badge: `${progressDay}/30 天`,
         tone: "info",
-        text: `已采 ${accuracy.count} 晚睡前体重（最新 ${accuracy.latestWeight} kg${trendStr}${burnStr}）。持续记录满 14 天将首次反推真实 TDEE 与手环误差，满 30 天出具完整校准报告。`,
+        text: `已采 ${accuracy.count} 天晨起空腹体重（最新 ${accuracy.latestWeight} kg${trendStr}${burnStr}）。持续记录满 14 天将首次反推真实 TDEE 与手环误差，满 30 天出具完整校准报告。`,
       };
     } else {
       const isFinal = accuracy.status === "complete";
@@ -2130,7 +2137,7 @@
         tag: isFinal ? "手环精准度结论（30 天实测）" : `手环偏差初判（第 ${accuracy.spanDays}/30 天）`,
         badge: biasBadge,
         tone,
-        text: `近 ${accuracy.spanDays} 天睡前体重趋势 ${trendSign}${accuracy.trendDeltaKg} kg（${accuracy.count} 晚回归去噪），结合日均摄入 ${accuracy.avgIntake} kcal 反推真实消耗约 ${accuracy.trueTdee} kcal；同期手环均值 ${accuracy.avgWearableBurn} kcal（${biasDesc}）。${isFinal ? "" : "继续记录满 30 天结论更稳。"}`,
+        text: `近 ${accuracy.spanDays} 天晨起空腹体重趋势 ${trendSign}${accuracy.trendDeltaKg} kg（${accuracy.count} 次回归去噪），结合日均摄入 ${accuracy.avgIntake} kcal 反推真实消耗约 ${accuracy.trueTdee} kcal；同期手环均值 ${accuracy.avgWearableBurn} kcal（${biasDesc}）。${isFinal ? "" : "继续记录满 30 天结论更稳。"}`,
       };
     }
 
@@ -2299,16 +2306,16 @@
     const acc = analysis.accuracy;
     el.classList.remove("hidden");
     if (!acc || acc.status === "waiting") {
-      el.innerHTML = `⌚ <strong>睡前体重反推手环校验：</strong>尚未录入睡前体重；连续每晚记录满 14 天后将输出手环偏差初判，满 30 天生成精准度结论（当前理论 TDEE <strong>${targets.tdee} kcal</strong> 保持保守安全垫）。`;
+      el.innerHTML = `⌚ <strong>晨起体重反推手环校验：</strong>尚未录入接入穿戴后的晨起空腹体重；连续每日记录满 14 天后将输出手环偏差初判，满 30 天生成精准度结论（当前理论 TDEE <strong>${targets.tdee} kcal</strong> 保持保守安全垫）。`;
     } else if (acc.status === "collecting") {
       const progressDay = Math.min(30, Math.max(1, acc.spanDays + 1));
-      el.innerHTML = `⌚ <strong>睡前体重反推手环校验（第 ${progressDay}/30 天）：</strong>已录 ${acc.count} 晚睡前体重（最新 ${acc.latestWeight} kg），满 14 天输出手环偏差与真实 TDEE 参考，目前保持活动系数 <strong>${userGoals.activityLevel}</strong> 即可。`;
+      el.innerHTML = `⌚ <strong>晨起体重反推手环校验（第 ${progressDay}/30 天）：</strong>已录 ${acc.count} 天晨起空腹体重（最新 ${acc.latestWeight} kg），满 14 天输出手环偏差与真实 TDEE 参考，目前保持活动系数 <strong>${userGoals.activityLevel}</strong> 即可。`;
     } else {
       const biasStr =
         acc.biasKcal != null && acc.biasPct != null
           ? `手环均值 <strong>${acc.avgWearableBurn} kcal</strong>（${acc.biasKcal >= 0 ? `偏高 +${acc.biasKcal} kcal / +${acc.biasPct}%` : `偏低 ${acc.biasKcal} kcal / ${acc.biasPct}%`}，换算系数约 <strong>×${acc.correctionFactor}</strong>）`
           : `手环均值 <strong>${acc.avgWearableBurn} kcal</strong>`;
-      el.innerHTML = `⌚ <strong>睡前体重反推手环校验（近 ${acc.spanDays} 天）：</strong>真实 TDEE 约 <strong>${acc.trueTdee} kcal</strong>（等效系数约 <strong>${acc.impliedRealFactor ?? "--"}</strong>）vs ${biasStr}。`;
+      el.innerHTML = `⌚ <strong>晨起体重反推手环校验（近 ${acc.spanDays} 天）：</strong>真实 TDEE 约 <strong>${acc.trueTdee} kcal</strong>（等效系数约 <strong>${acc.impliedRealFactor ?? "--"}</strong>）vs ${biasStr}。`;
     }
   }
 
