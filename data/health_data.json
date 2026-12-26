@@ -2,7 +2,7 @@
   "meta": {
     "title": "XT 个人健康与营养仪表盘",
     "subtitle": "身体目标测算 · 每日饮食追踪 · 体检指标随访",
-    "lastUpdated": "2026-12-26 18:03",
+    "lastUpdated": "2026-12-26 20:22",
     "version": "v2.4",
     "githubRepo": "xietao0078-netizen/health",
     "githubBranch": "main",
@@ -146,7 +146,7 @@
     {
       "date": "2026-12-26",
       "weekday": "周六",
-      "updatedAt": "2026-12-26 18:03",
+      "updatedAt": "2026-12-26 20:22",
       "waterMl": 1325,
       "meals": [
         {
@@ -247,23 +247,47 @@
               "fiber": 0.0
             }
           ]
+        },
+        {
+          "id": "evening_snack",
+          "type": "下午加餐",
+          "time": "20:22",
+          "title": "脆蜜金桔 × 5 颗（晚餐前）",
+          "calories": 98,
+          "protein": 2.6,
+          "fat": 1.3,
+          "carbs": 21.9,
+          "fiber": 9.0,
+          "rating": "优秀",
+          "comment": "5 颗带皮脆蜜金桔仅 98 kcal 却一口气补入 9.0g 柑橘果胶纤维，直接把全天纤维推上 16.4g！待会儿晚饭只需少量温和熟菜即可稳落 18–20g 黄金区，放心大口吃高瘦蛋白。",
+          "items": [
+            {
+              "name": "脆蜜金桔（带皮吃）",
+              "portion": "5颗（共约138g，沿用12-21同款口径）",
+              "calories": 98,
+              "protein": 2.6,
+              "fat": 1.3,
+              "carbs": 21.9,
+              "fiber": 9.0
+            }
+          ]
         }
       ],
       "curatedAdvice": [
         {
-          "tag": "累计 896 kcal · 距 1595 剩 699 kcal · 晚餐核心：补 81g+ 纯瘦蛋白（脂 ≤13g）",
+          "tag": "累计 994 kcal · 已狂走 11,767 步（消耗 2668 kcal）· 晚餐放心吃高蛋白！",
           "tone": "ok",
-          "text": "早午脂肪 33.0g、碳水 105.5g 均已到位！晚餐不加米面，主攻 230–260g 熟鸡胸/乌鱼片/虾仁/清蒸鱼/卤牛腱（清煮或 ≤3g 油），一口气补足 ~80g+ 蛋白即可稳收 1520–1595 kcal！"
+          "text": "今天实测消耗直冲 3000 kcal！待会儿晚餐放心吃到 600–850 kcal，重点把剩余 ~78g 纯瘦蛋白吃过瘾（潮汕牛肉/海鲜/牛排/烧鸟），依然稳守 1100+ kcal 净缺口！"
         },
         {
-          "tag": "纤维已达 7.4g · 下午加 1 份果胶水果 + 晚餐严格无辣温热熟菜",
+          "tag": "纤维已达 16.4g（金桔果胶拉满）· 晚餐配少量温和熟菜即可防胀气",
+          "tone": "ok",
+          "text": "5 颗金桔已经把纤维垫到 16.4g！待会儿晚餐只需吃一点温和无辣熟菜（+2～4g 纤维）即可稳落 18–20g 黄金区，不必再叠大量西兰花/洋葱。"
+        },
+        {
+          "tag": "已饮水 1325 ml（63%）· 暴走 1.17 万步，晚间补 2 杯家用水杯满标",
           "tone": "info",
-          "text": "午餐牛肉饭与西兰苔略带微辣底味，下午吃 1 个红苹果/爱媛橙或 3–4 颗金桔补果胶护肠，晚餐再配 250g 严格无辣水煮/清烫熟菜（娃娃菜/萝卜/冬瓜）稳落 17–19g。"
-        },
-        {
-          "tag": "已饮水 1325 ml（63%）· 暴走 8039 步！晚间补 2 杯家用水杯即满标",
-          "tone": "ok",
-          "text": "已补记 250 ml 矿泉水（达 1325 ml / 63%）！截至 18:03 手环实测已狂走 8039 步、消耗 2253 kcal（全天预计 ~2750+ kcal），今天有氧燃脂太顶了，晚间记得喝足 2 杯家用水杯温白水补水排钠！"
+          "text": "今天出汗耗水多，晚饭前后分次喝足 2 杯家用水杯纯温白水（+740 ml → 2065 ml+），配合今晚果胶纤维让明天排便与晨重双双漂亮！"
         }
       ]
     },
@@ -6173,16 +6197,16 @@
     "provider": "google_health",
     "deviceName": "Fitbit Google Air",
     "connected": true,
-    "lastSyncAt": "2026-12-26 18:03",
+    "lastSyncAt": "2026-12-26 19:58",
     "note": "已通过 Google Health API v4 接入 Fitbit Google Air，自动汇总步数、活动消耗、心率、HRV 与睡眠分期。",
     "dailyLogs": [
       {
         "date": "2026-12-26",
-        "steps": 8039,
-        "distanceKm": 5.79,
-        "totalCalories": 2253,
-        "activeCalories": 575,
-        "heartRateAvg": 70,
+        "steps": 11767,
+        "distanceKm": 8.48,
+        "totalCalories": 2668,
+        "activeCalories": 774,
+        "heartRateAvg": 71,
         "heartRateMin": 46,
         "heartRateMax": 123,
         "restingHeartRate": 58,
@@ -6202,6 +6226,14 @@
           "remMin": 86
         },
         "exercises": [
+          {
+            "name": "Walk",
+            "startTime": "18:05",
+            "durationMin": 32,
+            "calories": 203,
+            "distanceKm": 1.81,
+            "avgHr": 93
+          },
           {
             "name": "Walk",
             "startTime": "16:23",
