@@ -2,7 +2,7 @@
   "meta": {
     "title": "XT 个人健康与营养仪表盘",
     "subtitle": "身体目标测算 · 每日饮食追踪 · 体检指标随访",
-    "lastUpdated": "2026-12-25 21:16",
+    "lastUpdated": "2026-12-26 10:08",
     "version": "v2.4",
     "githubRepo": "xietao0078-netizen/health",
     "githubBranch": "main",
@@ -143,6 +143,55 @@
     ]
   },
   "dietLogs": [
+    {
+      "date": "2026-12-26",
+      "weekday": "周六",
+      "updatedAt": "2026-12-26 10:08",
+      "waterMl": 185,
+      "meals": [
+        {
+          "id": "breakfast",
+          "type": "早餐",
+          "time": "08:30",
+          "title": "盒马非遗五谷杂粮煎饼皮（45g · 单吃）",
+          "calories": 158,
+          "protein": 3.6,
+          "fat": 1.0,
+          "carbs": 32.9,
+          "fiber": 1.9,
+          "rating": "良好",
+          "comment": "极轻低脂的 158 kcal 慢碳开局（脂肪仅 1.0g），为周六午晚餐留出高达 1437 kcal 的超大空间；因本餐几乎无蛋白，午晚餐记得每餐吃足 55–65g 纯瘦蛋白保肌。",
+          "items": [
+            {
+              "name": "盒马非遗五谷杂粮煎饼皮",
+              "portion": "1份45g（既定实测口径）",
+              "calories": 158,
+              "protein": 3.6,
+              "fat": 1.0,
+              "carbs": 32.9,
+              "fiber": 1.9
+            }
+          ]
+        }
+      ],
+      "curatedAdvice": [
+        {
+          "tag": "极轻开局 158 kcal · 剩 1437 kcal / 午晚重点拉满 122g+ 蛋白",
+          "tone": "ok",
+          "text": "周六预算超级宽裕（脂肪余量高达 45g）！早上仅吃杂粮煎饼皮蛋白偏低，午晚餐重点安排鸡胸/瘦牛肉/鱼虾/蛋清，各稳拿 55–65g 蛋白即可轻松达标。"
+        },
+        {
+          "tag": "守住昨夜满分香蕉便 · 今日补足果胶水果 + 无辣熟菜至 18–20g",
+          "tone": "ok",
+          "text": "昨夜 23:39 已重回标准 Bristol 4 型！今天上午/下午加 1 份果胶水果（苹果/橙/皇帝柑/金桔）+ 午晚温热无辣熟菜，把纤维稳推回 18–20g 黄金区。"
+        },
+        {
+          "tag": "昨晚深睡 82 min（效率 97%）！今日饮水 185 ml，白天均匀冲 2100 ml",
+          "tone": "info",
+          "text": "昨晚实睡 7h 15m、深睡翻倍至 82 min 状态极佳！昨日 Fitbit 最终消耗已自动回补至 2472 kcal（净缺口 803 kcal）；今天记得延续昨日 101% 满标补水节奏。"
+        }
+      ]
+    },
     {
       "date": "2026-12-25",
       "weekday": "周五",
@@ -6049,15 +6098,41 @@
     "provider": "google_health",
     "deviceName": "Fitbit Google Air",
     "connected": true,
-    "lastSyncAt": "2026-12-25 21:16",
+    "lastSyncAt": "2026-12-26 10:08",
     "note": "已通过 Google Health API v4 接入 Fitbit Google Air，自动汇总步数、活动消耗、心率、HRV 与睡眠分期。",
     "dailyLogs": [
       {
+        "date": "2026-12-26",
+        "steps": 364,
+        "distanceKm": 0.26,
+        "totalCalories": 903,
+        "activeCalories": 81,
+        "heartRateAvg": 62,
+        "heartRateMin": 46,
+        "heartRateMax": 108,
+        "restingHeartRate": 58,
+        "hrvMs": 52.5,
+        "hrvDeepMs": 50.0,
+        "spo2Pct": 96.8,
+        "respiratoryRate": 15.4,
+        "sleep": {
+          "startTime": "00:34",
+          "endTime": "08:01",
+          "asleepMin": 435,
+          "inBedMin": 447,
+          "awakeMin": 12,
+          "efficiencyPct": 97,
+          "deepMin": 82,
+          "lightMin": 267,
+          "remMin": 86
+        }
+      },
+      {
         "date": "2026-12-25",
-        "steps": 4256,
-        "distanceKm": 3.1,
-        "totalCalories": 2183,
-        "activeCalories": 329,
+        "steps": 4787,
+        "distanceKm": 3.48,
+        "totalCalories": 2472,
+        "activeCalories": 372,
         "activeZoneMinutes": 5,
         "activeZoneBreakdown": {
           "fatBurn": 5,
