@@ -2,7 +2,7 @@
   "meta": {
     "title": "XT 个人健康与营养仪表盘",
     "subtitle": "身体目标测算 · 每日饮食追踪 · 体检指标随访",
-    "lastUpdated": "2026-12-26 15:29",
+    "lastUpdated": "2026-12-26 18:03",
     "version": "v2.4",
     "githubRepo": "xietao0078-netizen/health",
     "githubBranch": "main",
@@ -146,8 +146,8 @@
     {
       "date": "2026-12-26",
       "weekday": "周六",
-      "updatedAt": "2026-12-26 15:29",
-      "waterMl": 1075,
+      "updatedAt": "2026-12-26 18:03",
+      "waterMl": 1325,
       "meals": [
         {
           "id": "breakfast",
@@ -261,9 +261,9 @@
           "text": "午餐牛肉饭与西兰苔略带微辣底味，下午吃 1 个红苹果/爱媛橙或 3–4 颗金桔补果胶护肠，晚餐再配 250g 严格无辣水煮/清烫熟菜（娃娃菜/萝卜/冬瓜）稳落 17–19g。"
         },
         {
-          "tag": "已饮水 1075 ml（51%）· 顺利过半！晚间再喝 2.5–3 杯家用水杯满标",
-          "tone": "info",
-          "text": "已补记 570 ml 矿泉水（达 1075 ml / 51%）！还差 1025 ml：21:30 前用家用水杯分次喝足 2.5–3 杯纯温白水即可稳破 2100 ml 满标排钠！"
+          "tag": "已饮水 1325 ml（63%）· 暴走 8039 步！晚间补 2 杯家用水杯即满标",
+          "tone": "ok",
+          "text": "已补记 250 ml 矿泉水（达 1325 ml / 63%）！截至 18:03 手环实测已狂走 8039 步、消耗 2253 kcal（全天预计 ~2750+ kcal），今天有氧燃脂太顶了，晚间记得喝足 2 杯家用水杯温白水补水排钠！"
         }
       ]
     },
@@ -6173,18 +6173,18 @@
     "provider": "google_health",
     "deviceName": "Fitbit Google Air",
     "connected": true,
-    "lastSyncAt": "2026-12-26 15:29",
+    "lastSyncAt": "2026-12-26 18:03",
     "note": "已通过 Google Health API v4 接入 Fitbit Google Air，自动汇总步数、活动消耗、心率、HRV 与睡眠分期。",
     "dailyLogs": [
       {
         "date": "2026-12-26",
-        "steps": 1478,
-        "distanceKm": 1.07,
-        "totalCalories": 1552,
-        "activeCalories": 207,
-        "heartRateAvg": 67,
+        "steps": 8039,
+        "distanceKm": 5.79,
+        "totalCalories": 2253,
+        "activeCalories": 575,
+        "heartRateAvg": 70,
         "heartRateMin": 46,
-        "heartRateMax": 110,
+        "heartRateMax": 123,
         "restingHeartRate": 58,
         "hrvMs": 52.5,
         "hrvDeepMs": 50.0,
@@ -6203,6 +6203,14 @@
         },
         "exercises": [
           {
+            "name": "Walk",
+            "startTime": "16:23",
+            "durationMin": 69,
+            "calories": 440,
+            "distanceKm": 3.75,
+            "avgHr": 93
+          },
+          {
             "name": "Playing music",
             "startTime": "09:21",
             "durationMin": 36,
@@ -6210,7 +6218,13 @@
             "distanceKm": null,
             "avgHr": 97
           }
-        ]
+        ],
+        "activeZoneMinutes": 2,
+        "activeZoneBreakdown": {
+          "fatBurn": 2,
+          "cardio": 0,
+          "peak": 0
+        }
       },
       {
         "date": "2026-12-25",
